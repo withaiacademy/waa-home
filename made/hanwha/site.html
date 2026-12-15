@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>홍길동 수석팀장 | 한화생명금융서비스 대경퍼펙트지점</title>
+<meta property="og:title" content="홍길동 수석팀장 | 한화생명금융서비스 대경퍼펙트지점">
+<meta property="og:description" content="소개 · 상담 안내 · 문의 남기기 — 홍길동 수석팀장 미니사이트">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --ink:#16233F; --ink-soft:#2C3E5E; --paper:#EFF2F6; --surface:#FFFFFF;
+  --coral:#E2574C; --amber:#C9922E; --muted:#6B7A90; --line:#D9E0E9;
+  --rule:#C3CDDA; --maxw:560px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  background:var(--paper);color:var(--ink);line-height:1.65;font-size:16px;letter-spacing:-.01em;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:var(--maxw);margin:0 auto;background:var(--surface);min-height:100vh;
+  box-shadow:0 0 60px rgba(22,35,63,.07)}
+.pad{padding:0 26px}
+
+/* 작성 대기 표시 — 실제 내용으로 교체하는 자리 */
+.ph{display:inline;color:var(--coral);font-weight:700;
+  background:rgba(226,87,76,.09);padding:0 3px;border-radius:2px}
+.hero .ph,.recruit .ph,.dark .ph{color:#FFC0B6;background:rgba(255,192,182,.15)}
+
+/* HERO */
+.hero{background:var(--ink);color:#fff;padding:36px 26px 30px;position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;right:-70px;top:-70px;width:220px;height:220px;
+  border:1px solid rgba(255,255,255,.09);border-radius:50%}
+.hero::before{content:'';position:absolute;right:-30px;top:-30px;width:140px;height:140px;
+  border:1px solid rgba(201,146,46,.28);border-radius:50%}
+.hero>*{position:relative;z-index:2}
+.eyebrow{font-size:12px;letter-spacing:.18em;color:var(--amber);font-weight:600;margin-bottom:16px}
+.photo{width:82px;height:82px;border-radius:50%;background:linear-gradient(160deg,#2C3E5E,#16233F);
+  border:2px solid rgba(201,146,46,.5);display:flex;align-items:center;justify-content:center;
+  font-size:11px;color:rgba(255,255,255,.5);text-align:center;margin-bottom:18px}
+.hero h1{font-size:31px;font-weight:700;line-height:1.25;letter-spacing:-.03em}
+.hero h1 .role{font-size:16px;font-weight:500;color:rgba(255,255,255,.62);margin-left:8px;letter-spacing:-.01em}
+.hero .org{font-size:14px;color:rgba(255,255,255,.62);margin-top:8px}
+.tagline{margin-top:20px;padding-top:18px;border-top:1px solid rgba(255,255,255,.13);
+  font-size:16.5px;line-height:1.7;color:rgba(255,255,255,.92)}
+
+/* 두 개의 문 */
+.doors{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
+.door{padding:26px 18px 24px;text-align:center;text-decoration:none;color:inherit;display:block;
+  transition:background .25s ease}
+.door:first-child{border-right:1px solid var(--line)}
+.door .num{font-family:'Gowun Batang',serif;font-size:13px;color:var(--muted);display:block;
+  margin-bottom:10px;letter-spacing:.1em}
+.door .icon{width:38px;height:38px;margin:0 auto 12px;border-radius:50%;display:flex;
+  align-items:center;justify-content:center;font-size:18px}
+.door:nth-child(1) .icon{background:rgba(226,87,76,.1);color:var(--coral)}
+.door:nth-child(2) .icon{background:rgba(201,146,46,.13);color:var(--amber)}
+.door strong{display:block;font-size:16.5px;font-weight:700;letter-spacing:-.02em;margin-bottom:5px}
+.door span.sub{font-size:12.5px;color:var(--muted);line-height:1.5;display:block}
+.door .arrow{margin-top:12px;font-size:12px;color:var(--muted);letter-spacing:.05em}
+.door:active{background:var(--paper)}
+@media(hover:hover){.door:hover{background:var(--paper)}.door:hover .arrow{color:var(--coral)}}
+
+/* 큰 숫자 시그니처 */
+.big{padding:34px 26px 30px;border-bottom:1px solid var(--line);text-align:center;background:var(--paper)}
+.big .num{font-family:'Gowun Batang',serif;font-size:74px;line-height:.95;color:var(--coral);
+  letter-spacing:-.04em;display:block;white-space:nowrap}
+.big .num em{font-style:normal;font-size:25px;color:var(--ink);margin-left:2px}
+.big .cap{font-size:14.5px;color:var(--ink-soft);margin-top:14px;line-height:1.7}
+.big .cap strong{color:var(--ink)}
+
+section{padding:36px 0 6px}
+.label{font-size:11.5px;letter-spacing:.16em;color:var(--amber);font-weight:700;margin-bottom:10px}
+h2{font-size:21px;font-weight:700;letter-spacing:-.03em;line-height:1.35;margin-bottom:16px}
+p.lead{font-size:15px;color:var(--ink-soft);line-height:1.75}
+
+/* 숫자 3칸 — 단위가 줄바꿈되지 않도록 고정 */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);
+  border:1px solid var(--line);margin-top:20px}
+.stat{background:var(--surface);padding:18px 6px;text-align:center}
+.stat .v{font-family:'Gowun Batang',serif;display:block;font-size:26px;color:var(--ink);
+  line-height:1.15;white-space:nowrap}
+.stat .v em{font-style:normal;font-size:14px;color:var(--muted);margin-left:2px}
+.stat .k{display:block;font-size:11.5px;color:var(--muted);margin-top:7px}
+
+/* 항목 목록 */
+.fields{margin-top:18px;border-top:1px solid var(--line)}
+.field{display:flex;gap:14px;padding:15px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.field .k{font-family:'Gowun Batang',serif;font-size:14px;color:var(--coral);flex:0 0 26px;padding-top:2px}
+.field .b strong{display:block;font-size:15.5px;font-weight:700;margin-bottom:3px;letter-spacing:-.02em}
+.field .b span{font-size:13.5px;color:var(--muted);line-height:1.6}
+
+/* 단계 — 세로 연결선을 border로 확실히 그림 */
+.steps{margin-top:20px;padding-left:24px;border-left:1px solid var(--rule);margin-left:5px}
+.step{position:relative;padding:0 0 22px 0}
+.step:last-child{padding-bottom:4px}
+.step::before{content:'';position:absolute;left:-29px;top:6px;width:9px;height:9px;border-radius:50%;
+  background:var(--surface);border:2px solid var(--coral)}
+.step strong{display:block;font-size:15.5px;font-weight:700;letter-spacing:-.02em}
+.step span{font-size:13.5px;color:var(--muted)}
+
+/* 자가 점검 (FC) */
+.check{margin-top:20px;border:1px solid var(--line);background:var(--paper)}
+.check .ch{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;
+  border-bottom:1px solid var(--line);cursor:pointer}
+.check .ch:last-of-type{border-bottom:none}
+.check .ch input{margin-top:2px;width:18px;height:18px;flex:0 0 auto;accent-color:var(--coral)}
+.check .ch span{font-size:14.5px;line-height:1.55}
+.result{padding:18px 16px;background:var(--ink);color:#fff;font-size:14.5px;line-height:1.7}
+.result b{color:var(--amber);font-size:19px;font-family:'Gowun Batang',serif}
+.result a{display:inline-block;margin-top:10px;color:#fff;font-weight:700;text-decoration:none;
+  border-bottom:2px solid var(--coral);padding-bottom:2px;font-size:15px}
+
+/* 어두운 블록 */
+.recruit,.dark{background:var(--ink);color:#fff;padding:32px 26px;margin-top:34px}
+.recruit .label,.dark .label{color:var(--amber)}
+.recruit h2,.dark h2{color:#fff}
+.recruit p,.dark p{font-size:14.5px;color:rgba(255,255,255,.8);line-height:1.75}
+.rlist{margin-top:18px;display:grid;gap:10px}
+.rItem{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:rgba(255,255,255,.92)}
+.rItem i{color:var(--amber);font-style:normal;flex:0 0 auto;font-size:13px;padding-top:2px}
+
+/* 인용 */
+.quote{background:var(--ink);color:#fff;padding:32px 26px;margin-top:34px}
+.quote .q{font-family:'Gowun Batang',serif;font-size:19px;line-height:1.8}
+.quote .by{margin-top:16px;font-size:12.5px;color:var(--amber);letter-spacing:.06em}
+
+/* 폼 */
+.form{margin-top:22px;display:grid;gap:13px}
+.f label{display:block;font-size:12.5px;font-weight:600;color:var(--ink-soft);margin-bottom:6px}
+.f input,.f select,.f textarea{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:6px;
+  font-family:inherit;font-size:15px;background:var(--surface);color:var(--ink)}
+.f textarea{min-height:84px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{outline:2px solid var(--coral);outline-offset:1px;border-color:transparent}
+.consent{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--muted);line-height:1.55}
+.consent input{margin-top:3px;width:16px;height:16px;flex:0 0 auto;accent-color:var(--coral)}
+button.submit{width:100%;padding:15px;background:var(--coral);color:#fff;border:none;border-radius:6px;
+  font-family:inherit;font-size:16px;font-weight:700;letter-spacing:-.02em;cursor:pointer;transition:background .2s}
+button.submit:active{background:#C8483E}
+@media(hover:hover){button.submit:hover{background:#C8483E}}
+.formNote{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+.okMsg{display:none;margin-top:14px;padding:14px;background:rgba(201,146,46,.1);
+  border-left:3px solid var(--amber);font-size:14px}
+
+/* 연락 바 */
+.contactbar{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:34px}
+.contactbar a{background:var(--surface);padding:17px 8px;text-align:center;text-decoration:none;
+  color:var(--ink);font-size:14.5px;font-weight:600;letter-spacing:-.02em}
+.contactbar a small{display:block;font-size:11px;color:var(--muted);font-weight:400;margin-top:3px}
+.contactbar a:active{background:var(--paper)}
+
+footer{background:var(--paper);padding:26px;font-size:11.5px;color:var(--muted);line-height:1.75}
+footer .fname{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:8px}
+footer .compl{margin-top:14px;padding-top:13px;border-top:1px solid var(--line);font-size:11px}
+.waa{margin-top:14px;font-size:11px;color:var(--muted);opacity:.85}
+.waa b{color:var(--coral)}
+
+@media(max-width:360px){
+  .hero h1{font-size:27px}.big .num{font-size:60px}
+  .doors{grid-template-columns:1fr}
+  .door:first-child{border-right:none;border-bottom:1px solid var(--line)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">HANWHA LIFE FINANCIAL SERVICES</div>
+    <div class="photo" style="background-image: url(&quot;data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI0RDRTNFRSIvPjxwYXRoIGQ9Ik0zMCAyMDBjMC00NCAzMC02NiA3MC02NnM3MCAyMiA3MCA2NnoiIGZpbGw9IiMxNjIzM0YiLz48cmVjdCB4PSI4OCIgeT0iMTEyIiB3aWR0aD0iMjQiIGhlaWdodD0iMzAiIHJ4PSIxMCIgZmlsbD0iI0U5Q0JCMCIvPjxlbGxpcHNlIGN4PSIxMDAiIGN5PSI4MCIgcng9IjM0IiByeT0iNDAiIGZpbGw9IiNFOUNCQjAiLz48cGF0aCBkPSJNNjIgNzBjMC0yNiAxNi00MCAzOC00MHMzOCAxNCAzOCA0MGMtNi0xNC0xOC0yMC0zOC0yMHMtMzIgNi0zOCAyMHoiIGZpbGw9IiMzQTJFMkEiLz48L3N2Zz4=&quot;); background-size: cover; background-position: center center;"></div>
+    <h1>홍길동<span class="role">수석팀장</span></h1>
+    <div class="org">한화생명금융서비스 대경퍼펙트지점</div>
+    <p class="tagline">성실함을 바탕으로 —<br>믿음을 드리는 사람이 되겠습니다.</p>
+  </header>
+
+  <section class="pad">
+    <div class="label">INTRODUCTION</div>
+    <h2>어떤 사람인지 먼저 말씀드립니다.</h2>
+    <p class="lead">백화점에서 10년간 하루에도 수십 명의 고객을 만났습니다. 그러다 가족의 보험을 준비하면서 보험이 정말 필요한 것이라는 걸 알게 되었고, 가까운 분들께 도움이 되는 일이라는 생각에 이 길로 들어섰습니다. 화려한 말보다 성실함으로 신뢰를 쌓아 왔습니다.</p>
+    <div class="stats"><div class="stat"><span class="v">10<em>년</em></span><span class="k">고객 응대 경험</span></div><div class="stat"><span class="v">15<em>년</em></span><span class="k">보험 경력</span></div><div class="stat"><span class="v">책임감<em></em></span><span class="k">가족을 생각하는</span></div></div>
+  </section>
+
+  <div class="dark">
+    <div class="label">BEFORE THIS</div>
+    <h2>제가 여기 오기까지</h2>
+    <p>백화점 매장에서 10년을 일했습니다. 하루에도 수십 명의 서로 다른 고객을 만나며, 사람마다 원하는 것이 얼마나 다른지를 몸으로 배웠습니다. 그 시간이 지금 고객을 대하는 저의 바탕이 되었습니다.</p>
+    <div class="rlist"><div class="rItem"><i>—</i><span>이전 직업: <strong>백화점 근무 (10년)</strong></span></div><div class="rItem"><i>—</i><span>그때 배운 것 중 지금도 쓰는 것: <strong>다양한 고객을 만나며 익힌 대화법과 소통. 신뢰를 쌓는 데 그대로 쓰고 있습니다.</strong></span></div></div>
+  </div>
+
+  <section class="pad">
+    <div class="label">WHAT I DO</div>
+    <h2>이런 이야기를 나눕니다.</h2>
+    <div class="fields"><div class="field"><div class="k">01</div><div class="b"><strong>먼저 관계부터</strong><span>상담을 서두르지 않습니다. 편하게 이야기 나누며 고객님의 상황을 충분히 파악하는 것부터 시작합니다.</span></div></div><div class="field"><div class="k">02</div><div class="b"><strong>기존 보장 살펴보기</strong><span>이미 가입하신 내용을 함께 펼쳐 놓고, 무엇이 준비되어 있는지 차분히 확인해 드립니다.</span></div></div><div class="field"><div class="k">03</div><div class="b"><strong>부족한 부분 보완</strong><span>확인한 내용을 바탕으로 비어 있는 곳을 찾아, 무리 없는 선에서 어떻게 채울지 함께 의논합니다.</span></div></div></div>
+  </section>
+
+  <section class="pad">
+    <div class="label">HOW IT WORKS</div>
+    <h2>상담은 이렇게 진행됩니다.</h2>
+    <div class="steps">
+      <div class="step"><strong>1. 신청</strong><span>아래 양식 또는 전화. 30초면 됩니다.</span></div>
+      <div class="step"><strong>2. 사전 확인 (10분, 통화)</strong><span>무엇이 궁금하신지 미리 여쭙니다.</span></div>
+      <div class="step"><strong>3. 상담 (40~60분)</strong><span>편하신 장소에서 뵙습니다. 가입 권유는 이 자리에서 하지 않습니다.</span></div>
+      <div class="step"><strong>4. 정리본 전달</strong><span>상담 내용을 문서로 정리해 보내드립니다.</span></div>
+    </div>
+  </section>
+
+  <section class="pad" id="consult">
+    <div class="label">CONTACT</div>
+    <h2>편하게 남겨 주십시오.</h2>
+    <p class="lead">남기신 내용은 저에게만 전달되며, 영업 목적의 반복 연락은 드리지 않습니다.</p>
+
+    <form action="#" method="POST" onsubmit="alert('견본 화면이라 전송되지 않습니다.');return false;">
+      <input type="hidden" name="담당FC" value="홍길동 수석팀장">
+      <div class="f"><label for="nm">성함</label><input id="nm" name="성함" type="text" placeholder="홍길동" required=""></div>
+      <div class="f"><label for="tel">연락처</label><input id="tel" name="연락처" type="tel" inputmode="numeric" placeholder="010-0000-0000" required=""></div>
+      <div class="f"><label for="tp">문의 유형</label>
+        <select id="tp" name="문의유형">
+          <option>보장 점검</option>
+          <option>청구·보상 문의</option>
+          <option>가족 보장 상담</option>
+          <option>함께 일하기 (지원 문의)</option>
+          <option>기타</option>
+        </select>
+      </div>
+      <div class="f"><label for="ms">남기실 말씀 (선택)</label><textarea id="ms" name="남기실말씀" placeholder="편하게 적어 주세요."></textarea></div>
+      <label class="consent"><input type="checkbox" id="cs" name="개인정보동의" value="동의" required="">
+        <span>개인정보(성함·연락처) 수집·이용에 동의합니다. 수집한 정보는 상담 목적으로만 사용하며,
+        종료 후 6개월 이내 파기합니다.</span></label>
+      <button type="submit" class="submit">보내기</button>
+      <div class="okMsg" id="ok"><strong>1영업일 이내</strong>에 연락드리겠습니다.</div>
+    </form>
+  </section>
+
+  <div class="contactbar">
+    <a href="tel:01000000000">전화하기<small>010-0000-0000</small></a>
+    <a href="mailto:hong@example.com">메일 보내기<small>hong@example.com</small></a>
+  </div>
+
+  <footer>
+    <div class="fname">홍길동 수석팀장 · 한화생명금융서비스 대경퍼펙트지점</div>
+    <div>010-0000-0000 · hong@example.com</div>
+    <div>대구광역시 ○○구 ○○로 000 · 053-000-0000</div>
+
+    <div class="compl">
+      본 페이지는 보험 계약 체결을 권유하는 광고가 아니며, 상담 안내를 목적으로 합니다. 보험 계약 체결 전 상품설명서 및 약관을 반드시 확인하시기 바랍니다. 기존 계약을 해지하고 새로운 계약을 체결할 경우 손해가 발생할 수 있습니다.<br>준법감시인 심의 절차 진행 중이며, 상품·보장 관련 내용은 심의 완료 후 게재됩니다.
+    </div>
+    <div class="waa">Built with <b>WAA</b> · With AI Academy</div>
+  </footer>
+
+</div>
+
+</body></html>

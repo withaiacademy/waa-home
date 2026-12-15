@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>북세통 | 홍보카드 3종</title>
+<meta property="og:title" content="북세통 — 책으로 사람을 읽는 독서회">
+<meta property="og:description" content="人卽書, 사람이 곧 책이다. 북세통 홍보카드 3종과 복사용 문구">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://waa.ai.kr/chris/photo.jpg?v=1">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="800">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Serif+KR:wght@600;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--c3:#123E66;--hanji:#F5F1E6;--hanji-deep:#EAE3D2;--muk:#1F1C17;--muk-soft:#4A443A;--inju:#A9321E;--ochre:#BA7516;--muted:#8A8273;--line:#DDD4C1}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Pretendard Variable',Pretendard,sans-serif;background:#E4DCCB;padding:32px 16px;word-break:keep-all;color:var(--muk)}
+.wrap{display:flex;flex-direction:column;align-items:center;gap:30px}
+.page-title{font-size:13px;letter-spacing:.14em;color:var(--muted);text-align:center}
+.card{width:100%;max-width:480px;border-radius:6px;overflow:hidden;position:relative}
+.sig{font-size:12px;letter-spacing:.04em;line-height:1.75}
+.seal{display:inline-grid;grid-template-columns:1fr 1fr;place-items:center;width:44px;height:44px;padding:4px;background:var(--inju);
+  color:#F8EBDD;border-radius:3px;font-family:'Noto Serif KR',serif;font-weight:900;font-size:14px;line-height:1}
+.seal i{font-style:normal}
+.mseal{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:24px;height:24px;vertical-align:middle;
+  background:var(--inju);color:#F8EBDD;border-radius:3px;font-family:'Noto Serif KR',serif;font-weight:900;font-size:9px;line-height:1.05;transform:rotate(-4deg);margin-left:6px}
+
+/* ── 카드 1: 人卽書 (한지 바탕, 세로 한자) ── */
+.card1{background:var(--hanji);border-top:8px solid var(--inju);padding:40px 34px 34px;
+  background-image:radial-gradient(rgba(150,130,90,.06) 1px,transparent 1px);background-size:5px 5px}
+.card1 .tag{font-size:11px;letter-spacing:.3em;color:var(--muted);font-weight:600}
+.card1 .grid{display:grid;grid-template-columns:70px 1fr;gap:20px;margin-top:22px;align-items:center}
+.card1 .hanja{font-family:'Noto Serif KR',serif;font-weight:900;font-size:56px;line-height:1.08;text-align:center}
+.card1 .hanja span{display:block}
+.card1 .hanja span:nth-child(2){color:var(--inju)}
+.card1 .head{font-family:'Gowun Batang',serif;font-size:25px;font-weight:700;line-height:1.45}
+.card1 .head em{font-style:normal;color:var(--inju)}
+.card1 .body{font-size:14px;line-height:1.85;color:var(--muk-soft);margin-top:16px}
+.card1 .sig{color:var(--muted);border-top:1px solid var(--line);padding-top:16px;margin-top:28px}
+
+/* ── 카드 2: 함께는 지혜다 (먹 바탕) ── */
+.card2{background:var(--muk);color:var(--hanji);padding:42px 34px 36px}
+.card2 .tag{font-size:11px;letter-spacing:.3em;color:#D98C70;font-weight:600}
+.card2 .head{font-family:'Gowun Batang',serif;font-size:32px;font-weight:700;line-height:1.35;margin-top:18px}
+.card2 .story{font-size:14px;line-height:1.85;color:rgba(245,241,230,.78);margin-top:16px}
+.card2 .nums{display:grid;grid-template-columns:1fr 1fr;margin-top:22px;border:1px solid rgba(245,241,230,.18)}
+.card2 .nums div{padding:16px 14px 14px;text-align:center}
+.card2 .nums div+div{border-left:1px solid rgba(245,241,230,.18)}
+.card2 .nums .v{display:block;font-family:'Gowun Batang',serif;font-size:34px;line-height:1.1}
+.card2 .nums .v em{font-style:normal;font-size:13px;margin-left:2px;color:#B9AE98}
+.card2 .nums div:last-child .v{color:#E08A6E}
+.card2 .nums .k{display:block;font-size:11.5px;color:#B9AE98;margin-top:6px}
+.card2 .punch{font-family:'Gowun Batang',serif;font-size:16.5px;line-height:1.8;margin-top:22px;padding-left:14px;border-left:3px solid var(--inju)}
+.card2 .sig{color:rgba(245,241,230,.45);margin-top:28px}
+
+/* ── 카드 3: 북세통이 문을 엽니다 (인주 바탕) ── */
+.card3{background:var(--c3);color:#FBF1E8;padding:42px 34px 36px}
+.card3 .tag{font-size:11px;letter-spacing:.3em;color:rgba(251,241,232,.65);font-weight:600}
+.card3 .head{font-family:'Gowun Batang',serif;font-size:30px;font-weight:700;line-height:1.4;margin-top:18px}
+.card3 .verse{margin-top:20px;padding:20px 22px;background:rgba(31,28,23,.18);display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.card3 .verse .l{font-family:'Gowun Batang',serif;font-size:17px;line-height:1.95}
+.card3 .verse .seal{background:var(--inju);color:#F8EBDD;flex:0 0 auto}
+.card3 .how{margin-top:20px;display:grid;gap:9px}
+.card3 .how div{display:flex;gap:10px;font-size:14px;line-height:1.65}
+.card3 .how b{flex:0 0 104px;white-space:nowrap;font-weight:700;color:#E3AE5C}
+.card3 .how span{color:rgba(251,241,232,.85)}
+.card3 .sig{color:rgba(251,241,232,.6);margin-top:28px;border-top:1px solid rgba(251,241,232,.25);padding-top:16px}
+
+/* 복사 영역 */
+.copy-area{width:100%;max-width:480px;background:#FBF9F3;border-radius:6px;border:1px solid var(--line);padding:20px 24px}
+.copy-area h3{font-size:12px;letter-spacing:.1em;color:var(--muted);font-weight:600;margin-bottom:14px}
+.copy-text{font-size:13.5px;line-height:1.85;color:var(--muk-soft);white-space:pre-line;margin-bottom:14px}
+.copy-btn{padding:8px 18px;background:var(--muk);color:var(--hanji);border:none;border-radius:4px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+.copy-btn:active{background:#3A342A}
+.copied{color:var(--inju);font-size:12px;margin-left:10px;display:none}
+
+.usage{width:100%;max-width:480px;background:var(--hanji);border:1px solid #CDBF9F;border-radius:6px;padding:18px 22px}
+.usage h3{font-size:12px;letter-spacing:.1em;color:var(--ochre);font-weight:700;margin-bottom:10px}
+.usage li{font-size:13px;line-height:1.85;color:var(--muk-soft);margin-left:16px}
+.sig .lk{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.foot{font-size:11.5px;color:var(--muted);text-align:center;line-height:1.7}
+@media(max-width:400px){.card1,.card2,.card3{padding-left:26px;padding-right:26px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="page-title">북세통지기 박근오 · 북세통 홍보카드 3종</p>
+
+<!-- 카드 1 -->
+<div class="card card1">
+  <div class="tag">북세통 「사람책」 01</div>
+  <div class="grid">
+    <div class="hanja"><span>人</span><span>卽</span><span>書</span></div>
+    <div>
+      <div class="head">당신이라는 책을<br><em>읽고 싶습니다.</em></div>
+      <div class="body">좌우명 한 줄, 아끼는 시 한 편, 살아오며 겪은 이야기. 우리는 저마다 수십 년을 써 온 한 권의 책입니다.</div>
+    </div>
+  </div>
+  <div class="sig">책으로 소통하다<br>북세통지기 박근오. 010.2836.9495 <a href="https://waa.ai.kr/waa-북세통.html" class="lk">waa.ai.kr</a></div>
+</div>
+
+<!-- 카드 2 -->
+<div class="card card2">
+  <div class="tag">북세통 「사람책」 02</div>
+  <div class="head">함께는<br>지혜다.</div>
+  <div class="story">신영복 선생의 『담론』에 나오는 이야기입니다. 1906년 영국의 한 가축 품평회. 800명 가까운 사람이 소 한 마리의 무게를 짐작해 적어 냈습니다. 정확히 맞힌 사람은 없었습니다. 그런데 무효표를 뺀 787장의 평균을 내 보니 —</div>
+  <div class="nums">
+    <div><span class="v">1,197<em>lb</em></span><span class="k">787장 짐작의 평균</span></div>
+    <div><span class="v">1,198<em>lb</em></span><span class="k">실제 소의 무게</span></div>
+  </div>
+  <div class="punch">한 사람의 짐작은 빗나가더라도,<br>여럿이 모이면 지혜가 됩니다.</div>
+  <div class="sig">먼저 저마다의 책을 펼치고, 함께 읽습니다<br>북세통지기 박근오. 010.2836.9495 <a href="https://waa.ai.kr/waa-북세통.html" class="lk">waa.ai.kr</a></div>
+</div>
+
+<!-- 카드 3 -->
+<div class="card card3">
+  <div class="tag">북세통 「사람책」 03</div>
+  <div class="head">북세통이<br>문을 엽니다.</div>
+  <div class="verse">
+    <div class="l">책으로 소통하며<br>나를 펼치고<br>서로를 읽으며<br>더불어 익어간다</div>
+    <span class="seal"><i>生</i><i>生</i><i>不</i><i>息</i></span>
+  </div>
+  <div class="how">
+    <div><b>매달 두 번</b><span>주제 토론 · 책과 추천의 변</span></div>
+    <div><b>계절마다 한 번</b><span>사람책의 날 '나탐시'</span></div>
+    <div><b>준비물</b><span>아끼는 시·좌우명·명언 한 줄</span></div>
+  </div>
+  <div class="sig">1월 16일(토) 오전 10시 · 국채보상운동기념도서관<br>북세통지기 박근오. 010.2836.9495 <a href="https://waa.ai.kr/waa-북세통.html" class="lk">waa.ai.kr</a></div>
+</div>
+
+<!-- 복사용 문구 ① -->
+<div class="copy-area">
+  <h3>복사용 문구 ① — 첫 초대 (함께 책 읽어 온 분께)</h3>
+  <div class="copy-text" id="txt1">○○님, 북세통지기 박근오입니다.
+
+책을 덮고 나면 문장보다 사람이 더 오래 남더군요.
+그래서 책으로 사람을 읽는 독서회, 북세통의 문을 엽니다.
+첫걸음을 ○○님과 함께 내딛고 싶습니다.
+
+https://waa.ai.kr/chris/book-card</div>
+  <button class="copy-btn" onclick="copyText('txt1','c1')">복사하기</button><span class="copied" id="c1">✓ 복사됨</span>
+</div>
+
+<!-- 복사용 문구 ② -->
+<div class="copy-area">
+  <h3>복사용 문구 ② — 소개</h3>
+  <div class="copy-text" id="txt2">북세통은 책(Book)으로 세상(世)과 통(通)한다는 뜻입니다.
+처음 펼칠 주제는 「사람책」 — 人卽書, 사람이 곧 책이다.
+
+1906년, 800명 가까운 사람이 소 한 마리의 무게를 짐작했습니다.
+맞힌 사람은 없었지만, 평균은 실제 무게와 단 1파운드 차이였습니다.
+함께는 지혜입니다.
+
+https://waa.ai.kr/chris/book-site</div>
+  <button class="copy-btn" onclick="copyText('txt2','c2')">복사하기</button><span class="copied" id="c2">✓ 복사됨</span>
+</div>
+
+<!-- 복사용 문구 ③ -->
+<div class="copy-area">
+  <h3>복사용 문구 ③ — 모임 안내</h3>
+  <div class="copy-text" id="txt3">북세통이 문을 엽니다.
+· 1월 16일(토) 10:00~12:00 — 북세통 오픈 행사
+· 1월 30일(토) 10:00~12:00 — 첫 독서토론 『프레임』(최인철)
+· 장소 — 국채보상운동기념도서관
+
+매달 두 번 모입니다. 한 번은 주제 토론, 한 번은 한 권의 책을 함께 읽습니다.
+계절마다 한 분이 사람책이 됩니다.
+준비물은 내가 아끼는 시·좌우명·명언 한 줄.
+
+신청은 홈페이지 회원 가입 후, 또는 문자로 받습니다.
+https://waa.ai.kr/waa-북세통.html
+
+천천히 가도 좋습니다. 함께라서 즐거운 여정!
+— 북세통지기 박근오 · 010.2836.9495</div>
+  <button class="copy-btn" onclick="copyText('txt3','c3')">복사하기</button><span class="copied" id="c3">✓ 복사됨</span>
+</div>
+
+<div class="usage">
+  <h3>이렇게 쓰십시오</h3>
+  <ul>
+    <li>카드는 <b>화면을 캡처</b>해 이미지로 보냅니다. 카드 1장 + 문구 1개면 충분합니다.</li>
+    <li>순서는 <b>① 첫 초대 → ② 소개 → ③ 모임 안내</b>. 반응을 보며 나눠 보냅니다.</li>
+    <li>문구 ①의 <b>○○님</b>은 받는 분 성함으로 바꿉니다.</li>
+  </ul>
+</div>
+
+<div class="foot">Built with WAA · With AI Academy</div>
+
+</div>
+<script>
+function copyText(id,cId){
+  var t=document.getElementById(id).innerText,el=document.getElementById(cId);
+  function ok(){el.style.display='inline';setTimeout(function(){el.style.display='none'},2000);}
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok);}
+  else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);ok();}
+}
+</script>
+</body>
+</html>
