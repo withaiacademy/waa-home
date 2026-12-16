@@ -83,7 +83,18 @@ body{font-family:'Pretendard Variable',Pretendard,sans-serif;background:#E4DCCB;
 .sig .lk{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .foot{font-size:11.5px;color:var(--muted);text-align:center;line-height:1.7}
 @media(max-width:400px){.card1,.card2,.card3{padding-left:26px;padding-right:26px}}
+
+/* 카드 이미지 복사 · 보내기 */
+.img-bar{width:100%;max-width:480px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:-18px}
+.img-bar .copy-btn.alt{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px currentColor}
+.img-msg{font-size:12px;margin-left:4px;display:none;opacity:.85}
 </style>
+<script>
+/* 카카오톡 안에서 열리면 기본 브라우저로 넘겨서 이미지 복사·보내기가 되도록 함 */
+(function(){try{var ua=navigator.userAgent||'';if(ua.indexOf('KAKAOTALK')===-1)return;if(location.search.indexOf('ext=1')!==-1)return;
+var t=location.protocol+'//'+location.host+location.pathname+(location.search?location.search+'&ext=1':'?ext=1')+location.hash;
+location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(t);}catch(e){}})();
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -102,6 +113,8 @@ body{font-family:'Pretendard Variable',Pretendard,sans-serif;background:#E4DCCB;
   </div>
   <div class="sig">책으로 소통하다<br>북세통지기 박근오. 010.2836.9495 <a href="https://waa.ai.kr/waa-북세통.html" class="lk">waa.ai.kr</a></div>
 </div>
+<div class="img-bar"><button class="copy-btn" onclick="copyImg(1)">이미지 복사</button><button class="copy-btn alt img-send" onclick="sendImg(1)">이미지 저장</button><span class="img-msg" id="im1"></span></div>
+
 
 <!-- 카드 2 -->
 <div class="card card2">
@@ -115,6 +128,8 @@ body{font-family:'Pretendard Variable',Pretendard,sans-serif;background:#E4DCCB;
   <div class="punch">한 사람의 짐작은 빗나가더라도,<br>여럿이 모이면 지혜가 됩니다.</div>
   <div class="sig">먼저 저마다의 책을 펼치고, 함께 읽습니다<br>북세통지기 박근오. 010.2836.9495 <a href="https://waa.ai.kr/waa-북세통.html" class="lk">waa.ai.kr</a></div>
 </div>
+<div class="img-bar"><button class="copy-btn" onclick="copyImg(2)">이미지 복사</button><button class="copy-btn alt img-send" onclick="sendImg(2)">이미지 저장</button><span class="img-msg" id="im2"></span></div>
+
 
 <!-- 카드 3 -->
 <div class="card card3">
@@ -131,6 +146,8 @@ body{font-family:'Pretendard Variable',Pretendard,sans-serif;background:#E4DCCB;
   </div>
   <div class="sig">1월 16일(토) 오전 10시 · 국채보상운동기념도서관<br>북세통지기 박근오. 010.2836.9495 <a href="https://waa.ai.kr/waa-북세통.html" class="lk">waa.ai.kr</a></div>
 </div>
+<div class="img-bar"><button class="copy-btn" onclick="copyImg(3)">이미지 복사</button><button class="copy-btn alt img-send" onclick="sendImg(3)">이미지 저장</button><span class="img-msg" id="im3"></span></div>
+
 
 <!-- 복사용 문구 ① -->
 <div class="copy-area">
@@ -182,7 +199,7 @@ https://waa.ai.kr/waa-북세통.html
 <div class="usage">
   <h3>이렇게 쓰십시오</h3>
   <ul>
-    <li>카드는 <b>화면을 캡처</b>해 이미지로 보냅니다. 카드 1장 + 문구 1개면 충분합니다.</li>
+    <li>카드는 아래 버튼으로 보냅니다. PC는 <b>[이미지 복사]</b> 후 카톡 대화창에 붙여 넣기(Ctrl+V), 휴대폰은 <b>[카톡으로 보내기]</b>. 카드 1장 + 문구 1개면 충분합니다.</li>
     <li>순서는 <b>① 첫 초대 → ② 소개 → ③ 모임 안내</b>. 반응을 보며 나눠 보냅니다.</li>
     <li>문구 ①의 <b>○○님</b>은 받는 분 성함으로 바꿉니다.</li>
   </ul>
@@ -197,6 +214,38 @@ function copyText(id,cId){
   function ok(){el.style.display='inline';setTimeout(function(){el.style.display='none'},2000);}
   if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok);}
   else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);ok();}
+}
+</script>
+<script>
+/* 카드 이미지: 미리 만들어 둔 그림 파일(chris/img/)을 복사하거나 휴대폰 공유창으로 보냄 */
+var IMG_BASE='/chris/img/book-promo-',IMG_VER='?v=1',IMG_BLOB={};
+function imgUrl(n){return IMG_BASE+n+'.png'+IMG_VER;}
+function imgName(n){return 'book-promo-'+n+'.png';}
+function imgSay(n,t){var m=document.getElementById('im'+n);if(!m)return;m.textContent=t;m.style.display='inline';clearTimeout(m._t);m._t=setTimeout(function(){m.style.display='none'},3500);}
+function imgLoad(n){if(!IMG_BLOB[n]){IMG_BLOB[n]=fetch(imgUrl(n)).then(function(r){if(!r.ok)throw new Error('load');return r.blob();}).then(function(b){return b.type==='image/png'?b:new Blob([b],{type:'image/png'});});}return IMG_BLOB[n];}
+var IMG_SHARE=false;
+try{IMG_SHARE=!!(navigator.canShare&&window.matchMedia&&matchMedia('(pointer:coarse)').matches&&navigator.canShare({files:[new File(['x'],'t.png',{type:'image/png'})]}));}catch(e){}
+document.addEventListener('DOMContentLoaded',function(){
+  [1,2,3].forEach(function(n){imgLoad(n).then(function(b){IMG_BLOB[n+'_ready']=b;}).catch(function(){});});
+  var bs=document.querySelectorAll('.img-send');for(var i=0;i<bs.length;i++){bs[i].textContent=IMG_SHARE?'카톡으로 보내기':'이미지 저장';}
+});
+function copyImg(n){
+  var fail=function(){imgSay(n,'이 기기에서는 이미지 복사가 안 됩니다. 옆 버튼을 써 주세요.');};
+  try{
+    if(!(navigator.clipboard&&navigator.clipboard.write&&window.ClipboardItem))return fail();
+    var data=IMG_BLOB[n+'_ready']||imgLoad(n);
+    navigator.clipboard.write([new ClipboardItem({'image/png':data})]).then(function(){imgSay(n,'✓ 이미지 복사됨 — 카톡 대화창에 붙여 넣으세요');},fail);
+  }catch(e){fail();}
+}
+function sendImg(n){
+  var go=function(b){
+    var f=new File([b],imgName(n),{type:'image/png'});
+    if(IMG_SHARE){navigator.share({files:[f]}).catch(function(e){if(e&&e.name!=='AbortError')imgSay(n,'보내기가 안 되어 이미지로 저장합니다.'),save(b);});return;}
+    save(b);
+  };
+  var save=function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=imgName(n);document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(a.href);},4000);imgSay(n,'✓ 이미지 저장됨');};
+  if(IMG_BLOB[n+'_ready'])go(IMG_BLOB[n+'_ready']);
+  else imgLoad(n).then(go).catch(function(){imgSay(n,'이미지를 불러오지 못했습니다. 잠시 뒤 다시 눌러 주세요.');});
 }
 </script>
 </body>
