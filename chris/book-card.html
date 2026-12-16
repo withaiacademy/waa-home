@@ -87,6 +87,16 @@ footer a{color:var(--muted);text-decoration:none}
 .mk-sh figcaption{display:flex;justify-content:space-between;align-items:baseline;padding:8px 2px 0;font-size:11px;color:var(--muted)}
 .mk-sh figcaption span{font-family:'Gowun Batang',serif;letter-spacing:.04em}
 .mk-sh figcaption a{color:var(--inju);text-decoration:none;font-weight:600}
+
+/* 박근오의 다른 명함 — 세 명함 잇기 */
+.faces{margin:26px 22px 0;text-align:center}
+.faces .hd{font-family:'Gowun Batang',serif;font-size:12px;letter-spacing:.14em;color:var(--muted);margin-bottom:12px}
+.faces .fr{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.faces a,.faces span.on{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:64px;padding:10px 4px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--muk);font-size:12.5px;font-weight:600;line-height:1.3;word-break:keep-all}
+.faces i{width:8px;height:8px;border-radius:50%;display:block}
+.faces span.on{background:var(--hanji-deep);color:var(--muted);font-weight:500}
+.faces span.on small{font-size:10.5px;letter-spacing:.04em}
+.faces a:active{background:var(--hanji-deep)}
 </style>
 <script>
 /* 카카오톡 안에서 열리면 기본 브라우저로 넘겨서 연락처 저장이 되도록 함 */
@@ -135,6 +145,12 @@ location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(t);}catch(e
     <div class="l">책으로 소통하며 나를 펼치고<br>서로를 읽으며 더불어 익어간다</div>
     <div class="sm"><span class="big-seal"><i>生</i><i>生</i><i>不</i><i>息</i></span><span>생생불식</span></div>
   </div>
+
+  <!-- 박근오의 다른 명함: 세 명함을 서로 잇는 줄 -->
+  <nav class="faces">
+    <div class="hd">박근오의 세 명함</div>
+    <div class="fr"><span class="on"><i style="background:#A9321E"></i>북세통지기<small>지금 보는 명함</small></span><a href="https://waa.ai.kr/chris/waa-card"><i style="background:#5A4FC4"></i>WAA 대표</a><a href="https://waa.ai.kr/chris/coach-card"><i style="background:#E2574C"></i>보험마케팅<br>코치</a></div>
+  </nav>
 
   <footer>
     <b>북세통지기</b>

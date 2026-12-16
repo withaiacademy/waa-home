@@ -75,6 +75,16 @@ footer{padding:18px 20px 22px;text-align:center;font-size:12px;color:var(--muted
 footer b{display:block;color:var(--ink-soft);font-weight:600;font-size:13px;margin-bottom:2px}
 footer a{color:var(--muted);text-decoration:none}
 .mk-ws1 svg{display:block;margin:0 auto}.mk-ws1 .cap{font-size:12.5px;color:var(--lav);letter-spacing:.08em;margin-top:8px}
+
+/* 박근오의 다른 명함 — 세 명함 잇기 */
+.faces{margin:26px 22px 0;text-align:center}
+.faces .hd{font-size:12px;letter-spacing:.14em;color:var(--muted);margin-bottom:12px}
+.faces .fr{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.faces a,.faces span.on{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:64px;padding:10px 4px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--ink);font-size:12.5px;font-weight:600;line-height:1.3;word-break:keep-all}
+.faces i{width:8px;height:8px;border-radius:50%;display:block}
+.faces span.on{background:var(--mist);color:var(--muted);font-weight:500}
+.faces span.on small{font-size:10.5px;letter-spacing:.04em}
+.faces a:active{background:var(--mist)}
 </style>
 <script>
 /* 카카오톡 안에서 열리면 기본 브라우저로 넘겨서 연락처 저장이 되도록 함 */
@@ -124,6 +134,12 @@ location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(t);}catch(e
     <div class="l"><b>AI라는 거인의 어깨 위에서,</b><br>창의와 공존으로<br>함께 풍요로운 사회를 꿈꿉니다.</div>
     <div class="sig"><em>★</em>WITH AI ACADEMY</div>
   </div>
+
+  <!-- 박근오의 다른 명함: 세 명함을 서로 잇는 줄 -->
+  <nav class="faces">
+    <div class="hd">박근오의 세 명함</div>
+    <div class="fr"><a href="https://waa.ai.kr/chris/book-card"><i style="background:#A9321E"></i>북세통지기</a><span class="on"><i style="background:#5A4FC4"></i>WAA 대표<small>지금 보는 명함</small></span><a href="https://waa.ai.kr/chris/coach-card"><i style="background:#E2574C"></i>보험마케팅<br>코치</a></div>
+  </nav>
 
   <footer>
     010-2836-9495 · <a href="mailto:info@waa.ai.kr">info@waa.ai.kr</a><br>

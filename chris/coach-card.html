@@ -79,6 +79,16 @@ footer a{color:var(--muted);text-decoration:none}
 .mk-ca .num{text-align:left;line-height:1}.mk-ca .num b{display:block;font-size:54px;font-weight:800;color:var(--star);letter-spacing:-.02em}
 .mk-ca .num span{display:block;font-size:10.5px;letter-spacing:.32em;color:var(--lav);margin-top:6px}
 .mk-ca .cap{font-size:12.5px;color:var(--lav);letter-spacing:.08em;margin-top:12px}
+
+/* 박근오의 다른 명함 — 세 명함 잇기 */
+.faces{margin:26px 22px 0;text-align:center}
+.faces .hd{font-size:12px;letter-spacing:.14em;color:var(--muted);margin-bottom:12px}
+.faces .fr{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.faces a,.faces span.on{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:64px;padding:10px 4px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--ink);font-size:12.5px;font-weight:600;line-height:1.3;word-break:keep-all}
+.faces i{width:8px;height:8px;border-radius:50%;display:block}
+.faces span.on{background:var(--mist);color:var(--muted);font-weight:500}
+.faces span.on small{font-size:10.5px;letter-spacing:.04em}
+.faces a:active{background:var(--mist)}
 </style>
 <script>
 /* 카카오톡 안에서 열리면 기본 브라우저로 넘겨서 연락처 저장이 되도록 함 */
@@ -130,6 +140,12 @@ location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(t);}catch(e
     <div class="l"><b>AI로 앞서가는 FC</b><br>다른 성과를 만듭니다.</div>
     <div class="sig"><em>●</em>INSURANCE MARKETING COACH</div>
   </div>
+
+  <!-- 박근오의 다른 명함: 세 명함을 서로 잇는 줄 -->
+  <nav class="faces">
+    <div class="hd">박근오의 세 명함</div>
+    <div class="fr"><a href="https://waa.ai.kr/chris/book-card"><i style="background:#A9321E"></i>북세통지기</a><a href="https://waa.ai.kr/chris/waa-card"><i style="background:#5A4FC4"></i>WAA 대표</a><span class="on"><i style="background:#E2574C"></i>보험마케팅<br>코치<small>지금 보는 명함</small></span></div>
+  </nav>
 
   <footer>
     010-2836-9495 · <a href="mailto:info@waa.ai.kr">info@waa.ai.kr</a><br>
