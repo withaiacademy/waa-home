@@ -114,7 +114,7 @@ location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(t);}catch(e
     </nav>
 
     <button class="save" onclick="saveContact()">연락처 저장하기</button>
-    <div class="saveNote">누르면 연락처 파일(.vcf)이 내려받아집니다.<br>열어서 저장하면 휴대폰 주소록에 바로 등록됩니다.</div>
+    <div class="saveNote">누르면 '연락처 추가' 화면이 열립니다.<br>저장만 누르시면 사진과 함께 등록됩니다.</div>
 
     <!-- 지역 북세통: 문을 열 때마다 아래 목록에 한 줄씩 추가 -->
     <div class="branch">
@@ -138,8 +138,10 @@ location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(t);}catch(e
 
 <script>
 function saveContact(){
-  var v=['BEGIN:VCARD','VERSION:3.0','N:박근오;;;;','FN:박근오','ORG:북세통','TITLE:북세통지기',
-    'TEL;TYPE=CELL:010-2836-9495','EMAIL:info@waa.ai.kr','URL:https://waa.ai.kr/waa-북세통.html',
+  /* 휴대폰에서는 연락처 파일을 바로 열어 '연락처 추가' 화면이 뜨게 함 */
+  if(location.protocol.indexOf('http')===0){location.href='https://waa.ai.kr/chris/book.vcf';return;}
+  var v=['BEGIN:VCARD','VERSION:3.0','N:박;근오;;;','FN:박근오','ORG:북세통','TITLE:북세통지기',
+    'TEL;TYPE=CELL:010-2836-9495','EMAIL;TYPE=INTERNET:info@waa.ai.kr','URL:https://waa.ai.kr/chris/book-card',
     'NOTE:북세통지기 — 책으로 세상과 소통하다','END:VCARD'].join('\r\n');
   var b=new Blob([v],{type:'text/vcard;charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');
   a.href=u;a.download='박근오_북세통지기.vcf';document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(u);
