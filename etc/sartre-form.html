@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>사르트르 카페 — 책 이야기를 들려주세요</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="책 이야기를 들려주세요">
+<meta property="og:description" content="사르트르 카페 · 전자명함과 미니사이트, 홍보카드를 만들기 위한 질문">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://waa.ai.kr/etc/img/sartre-form-og.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="600">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script>
+/* 카카오톡 안에서 열리면 기본 브라우저로 넘김 */
+(function(){try{if(navigator.userAgent.indexOf('KAKAOTALK')===-1||location.search.indexOf('ext=1')!==-1)return;
+location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.origin+location.pathname+(location.search?location.search+'&ext=1':'?ext=1'));}catch(e){}})();
+</script>
+<style>
+/* 분위기 다섯 가지 — 하늘 / 차양 / 포인트 / 잎 / 글씨 / 바탕 */
+:root,.m1{--sky:#BFE3F2;--awn:#1C6FA8;--sun:#FFD54A;--leaf:#3E8E5A;--ink:#12395A;--floor:#F3EBD6}
+.m2{--sky:#D5EBCB;--awn:#2F6B45;--sun:#F6E27A;--leaf:#4F9A55;--ink:#1D402B;--floor:#EFEBD8}
+.m3{--sky:#EFE3CF;--awn:#7A2433;--sun:#E9B949;--leaf:#4B6B4A;--ink:#3B1B20;--floor:#DCC7A6}
+.m4{--sky:#FBCBA4;--awn:#C4553A;--sun:#FFF0B8;--leaf:#6E7F45;--ink:#5A2620;--floor:#F2DCC3}
+.m5{--sky:#D6DEE6;--awn:#33465C;--sun:#FFFFFF;--leaf:#6F8791;--ink:#22303F;--floor:#EEF0F1}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:17px/1.7 'Pretendard Variable',Pretendard,-apple-system,sans-serif;color:#12395A;background:#DDF0F7;word-break:keep-all;letter-spacing:-.01em}
+.wrap{max-width:560px;margin:0 auto;background:#fff}
+h1,h2{font-family:'Gowun Batang',serif;line-height:1.4}
+.scene{display:block;width:100%;height:auto}
+.intro{padding:30px 24px 38px;text-align:center}
+.intro h1{font-size:29px}
+.intro p{margin-top:14px;text-wrap:balance}.cap{text-wrap:balance}.intro .cafe{margin:0 0 8px;color:#1C6FA8;font-weight:600}
+.intro .s{font-size:15px;color:#4C6A80}
+section{padding:40px 24px 44px}
+section:nth-of-type(even){background:#F1F9FC}
+h2{font-size:23px}
+.sub{font-size:15px;color:#4C6A80;margin-top:4px}
+.q{margin-top:28px;border:0;display:block}
+div.q>label,.q>legend{display:block;font-weight:700;padding:0}
+.req{color:#B4431F;font-size:14px;font-weight:600;margin-left:6px}
+.h{display:block;font-size:15px;line-height:1.6;color:#4C6A80;margin-top:2px}
+input[type=text],input[type=tel],input[type=email],textarea{width:100%;margin-top:10px;padding:13px 14px;font:inherit;color:inherit;background:#fff;border:1px solid #9FBFD0;border-radius:8px}
+textarea{min-height:92px;resize:vertical;line-height:1.6}
+::placeholder{color:#7890A0;opacity:1}
+:focus-visible{outline:3px solid #FFD54A;outline-offset:1px}
+.o{display:flex;align-items:center;gap:12px;min-height:50px;margin-top:8px;padding:10px 14px;background:#fff;border:1px solid #9FBFD0;border-radius:8px;cursor:pointer;line-height:1.5}
+.o input{flex:none;width:20px;height:20px;accent-color:#1C6FA8}
+.o:has(input:checked){border-color:#1C6FA8;box-shadow:0 0 0 1px #1C6FA8}
+.sw{flex:none;display:flex;width:66px;height:30px;border-radius:5px;overflow:hidden;margin-left:auto;border:1px solid #0002}
+.sw i{flex:1}
+.bad{border-color:#B4431F!important;box-shadow:0 0 0 1px #B4431F}
+.pv{margin:22px auto 0;max-width:300px;background:#fff;color:var(--ink);border-radius:10px;overflow:hidden;box-shadow:0 10px 28px #12395a33;text-align:center}
+.pv div{padding:18px 20px 24px}
+.pv b{display:block;font:700 25px/1.4 'Gowun Batang',serif;overflow-wrap:anywhere}
+.pv span{display:block;font-size:14px;overflow-wrap:anywhere}
+.pv p{font:16px/1.7 'Gowun Batang',serif;margin-top:12px;padding-top:12px;border-top:2px solid var(--awn);overflow-wrap:anywhere}
+.cap{font-size:14px;color:#4C6A80;text-align:center;margin-top:12px}
+ul{margin:14px 0 0 20px}li{margin-top:6px}
+.send{background:#1C6FA8!important;color:#fff}
+.send .o{color:#12395A}.send .sub{color:#E4F3FA}
+.send :focus-visible{outline-color:#FFD54A}
+button{display:block;width:100%;min-height:56px;margin-top:12px;border:0;border-radius:8px;font:700 18px 'Pretendard Variable',Pretendard,sans-serif;cursor:pointer;background:#FFD54A;color:#12395A}
+button.b2{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #fff}
+#msg{min-height:28px;margin-top:14px;font-weight:600;text-align:center}
+#out{display:none;margin-top:6px;min-height:240px;font-size:15px}
+footer{padding:22px;text-align:center;font-size:14px;color:#4C6A80}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="cafe" viewBox="0 0 400 250">
+<rect width="400" height="250" fill="var(--sky)"/><circle cx="346" cy="98" r="27" fill="var(--sun)"/>
+<path d="M0 206h400v44H0z" fill="var(--floor)"/>
+<g fill="#fff"><path d="M0 0h400v40H0z"/><path id="w" d="M50 38h50a25 20 0 0 1-50 0z"/><path d="M150 38h50a25 20 0 0 1-50 0zM250 38h50a25 20 0 0 1-50 0zM350 38h50a25 20 0 0 1-50 0z"/></g>
+<path fill="var(--awn)" d="M0 0h50v38a25 20 0 0 1-50 0zM100 0h50v38a25 20 0 0 1-50 0zM200 0h50v38a25 20 0 0 1-50 0zM300 0h50v38a25 20 0 0 1-50 0z"/>
+<g fill="var(--leaf)"><path d="M48 176c-26-14-30-44-22-62 16 14 24 36 22 62zM50 176c-4-34 8-60 26-72 6 24-4 56-26 72zM52 178c4-22 20-36 42-38-4 22-20 36-42 38z"/></g>
+<path d="M30 174h42l-6 44H36z" fill="var(--awn)"/>
+<path d="M205 176h8v52h-8z" fill="var(--ink)"/><path d="M176 232q33-12 66 0z" fill="var(--ink)"/>
+<ellipse cx="209" cy="177" rx="98" ry="11" fill="var(--ink)"/><ellipse cx="209" cy="173" rx="98" ry="11" fill="#fff"/>
+<path d="M190 169c-14-10-36-11-54-6l-8-38c20-6 46-4 62 9 16-13 42-15 62-9l-8 38c-18-5-40-4-54 6z" fill="var(--awn)"/>
+<path d="M190 163c-14-9-34-10-50-6l-7-34c20-5 42-3 57 9 15-12 37-14 57-9l-7 34c-16-4-36-3-50 6z" fill="#fff"/>
+<path d="M190 132v31M144 133q22-3 38 6M147 144q20-3 35 5M236 133q-22-3-38 6M233 144q-20-3-35 5" fill="none" stroke="var(--ink)" stroke-width="1.6" opacity=".55"/>
+<path d="M264 126h26l-4 46h-18z" fill="#fff" opacity=".6"/><path d="M265.500 142h23l-2.500 30h-18z" fill="var(--sun)"/><path d="M264 126h26l-4 46h-18z" fill="none" stroke="var(--ink)" stroke-width="1.6"/>
+<path d="M280 136l10-24" stroke="var(--awn)" stroke-width="3"/><circle cx="265" cy="126" r="9" fill="var(--sun)" stroke="#fff" stroke-width="2.500"/>
+</symbol></svg>
+
+<div class="wrap">
+<svg class="scene" viewBox="0 0 400 250" role="img" aria-label="파란 차양 아래 책이 펼쳐진 여름 카페"><use href="#cafe"/></svg>
+<div class="intro">
+  <p class="cafe" id="cafeName"></p>
+  <h1><span id="hi"></span>책 이야기를<br>들려주세요</h1>
+  <p>적어 주신 이야기로 전자명함, 미니사이트,<br>홍보카드를 만들어 드립니다.</p>
+  <p class="s"><b class="req" style="margin:0">꼭</b> 표시만 채우셔도 됩니다. 나머지는 떠오르는 것만 짧게 적으셔도 충분합니다.</p>
+  <p class="s">쓰던 글은 이 기기에 남습니다.<br>나중에 이어서 쓰셔도 됩니다.</p>
+</div>
+<form id="f" autocomplete="off" novalidate></form>
+<section class="send">
+  <h2>보내기</h2>
+  <p class="sub">적은 내용은 저절로 전송되지 않습니다. 아래 버튼을 눌러 크리스(박근오)에게 카톡으로 보내 주세요.</p>
+  <label class="o" style="margin-top:18px"><input type="checkbox" id="ok"><span>확인하고 동의합니다. <b class="req">꼭</b><br><small>적은 내용과 사진은 세 가지를 만드는 데만 씁니다. 완성본은 주소를 아는 사람이면 누구나 볼 수 있으며, 공개 전에 먼저 보여 드립니다. 말씀하시면 언제든 고치거나 지웁니다. 동의하지 않으셔도 되며, 그 경우 제작만 하지 않습니다.</small></span></label>
+  <button id="share">카톡으로 보내기</button>
+  <button id="copy" class="b2">글 복사하기</button>
+  <p id="msg" role="status"></p>
+  <textarea id="out" readonly aria-label="보낼 내용"></textarea>
+</section>
+<footer>만드는 사람 · 박근오 010-2836-9495</footer>
+</div>
+
+<script>
+/* ===== 고쳐 쓰는 곳 =====
+   CAFE: 모임 이름 / WHO: 주소 꼬리표별 받는 분 (예: ?m=summer). 닉네임만 적고 실명은 적지 않음 */
+var CAFE='사르트르 카페';
+var WHO={summer:{nick:'여름',role:'리드'}};
+
+/* 질문: [이름표, 질문, 종류(t 한 줄·a 여러 줄·r 하나 고르기·c 여러 개·tel·email), 꼭?, 도움말, 예시 또는 고를 것] */
+var MOODS=['한여름 바닷빛','여름 숲 그늘','오래된 파리 카페','늦여름 노을','겨울 서재'];
+var S=[
+ {t:'나',s:'명함의 얼굴이 되는 내용입니다.',q:[
+  ['role','모임에서 맡은 역할','r',1,'',['리드','회원']],
+  ['name','이름','t',1,'',''],
+  ['nick','닉네임','t',1,'',''],
+  ['show','명함에는 어떻게 적을까요?','r',1,'',['닉네임만','닉네임과 이름 함께','이름만']],
+  ['nickwhy','닉네임에 담긴 뜻','a',0,'왜 그 이름을 골랐는지, 언제부터 썼는지 들려주세요.',''],
+  ['line','나를 한 줄로 소개한다면','t',1,'명함 한가운데 들어갑니다. 20자 안팎이 좋습니다.','예: 그늘을 찾아 책을 펴는 사람']]},
+ {t:'책',s:'미니사이트의 중심이 되는 이야기입니다.',q:[
+  ['book','내 인생의 책 한 권','t',1,'제목과 지은이를 함께 적어 주세요.',''],
+  ['why','그 책이 내게 남긴 것','a',0,'두세 문장이면 됩니다.',''],
+  ['now','요즘 읽고 있는 책','t',0,'',''],
+  ['quote','아끼는 한 줄','a',0,'좌우명, 시, 책 속 문장 모두 좋습니다. 남의 글은 한두 줄만, 지은이와 책 이름을 함께 적어 주세요.',''],
+  ['place','책이 가장 잘 읽히는 때와 곳','t',0,'','예: 토요일 아침, 부엌 창가'],
+  ['gift','이 모임에서 만난 것','a',0,'기억에 남는 책이나 대화, 달라진 점이 있다면 적어 주세요.',''],
+  ['like','책 말고 좋아하는 것','t',0,'','예: 걷기, 필름 사진, 첼로 소리']]},
+ {t:'분위기',s:'고르시면 아래 견본의 색이 바로 바뀝니다.',mood:1,q:[
+  ['mood','나와 어울리는 색','r',1,'',MOODS],
+  ['scene','나를 닮은 풍경이나 물건, 소리','t',0,'배경 그림을 정할 때 참고합니다.','예: 소나기 지난 골목, 유리컵 속 얼음'],
+  ['avoid','피하고 싶은 색이나 느낌','t',0,'','예: 꽃무늬, 너무 어두운 색']]},
+ {t:'연결',s:'적어 주신 것만 명함에 버튼으로 나옵니다. 알리고 싶지 않은 것은 비워 두세요.',q:[
+  ['tel','공개할 전화번호','tel',0,'',''],
+  ['mail','공개할 이메일','email',0,'',''],
+  ['sns','블로그, 인스타그램 등의 주소','a',0,'',''],
+  ['to','홍보카드를 누구에게 보내고 싶으세요?','c',0,'여러 개 고르셔도 됩니다.',['모임에 초대하고 싶은 분','오랜 벗과 지인','이미 함께하는 회원','SNS에서 만나는 분들']],
+  ['say','그분께 전하고 싶은 말','a',0,'홍보카드의 문구가 됩니다.','']]},
+ {t:'모임',s:'리드께만 여쭙니다. 회원 모두의 세트에 함께 쓰입니다.',lead:1,q:[
+  ['cname','모임 이름의 정확한 표기','t',1,'띄어쓰기까지 평소 쓰시는 그대로 적어 주세요.',''],
+  ['origin','모임 이름을 사르트르로 지은 까닭','a',0,'명함 그림과 모임 소개에 참고합니다.',''],
+  ['intro','모임을 한 문장으로 소개한다면','t',0,'',''],
+  ['meet','모이는 날과 시간, 장소','a',0,'',''],
+  ['how','모임의 진행 방식','a',0,'책은 어떻게 고르는지, 발제는 누가 하는지 등',''],
+  ['next','다음 모임의 책과 날짜','t',0,'',''],
+  ['join','새 회원을 받고 있나요?','r',0,'',['받고 있습니다','자리가 나면 받습니다','받지 않습니다']],
+  ['common','회원 모두의 명함에 똑같이 넣고 싶은 것','t',0,'','예: 모임 이름, 표어, 로고'],
+  ['link','모임 카페나 단체방 주소','t',0,'공개해도 되는 주소만 적어 주세요.','']]},
+ {t:'사진',s:'사진은 이 양식에 붙지 않습니다. 글을 보낸 뒤 같은 카톡방에 따로 보내 주세요.',photo:1,q:[
+  ['pic','명함에 쓸 사진','r',1,'카톡으로 명함을 보낼 때 미리보기에도 나옵니다.',['얼굴이 보이는 사진','옆모습이나 뒷모습 사진','사진 대신 그림']]]}
+];
+var KEY='sartre-form-',m=(location.search.match(/[?&]m=(\w+)/)||[])[1],P=WHO[m]||{},$=function(i){return document.getElementById(i)};
+KEY+=m||'all';$('cafeName').textContent=CAFE;
+if(P.nick)$('hi').innerHTML=P.nick+'님,<br>';
+
+$('f').innerHTML=S.map(function(s){
+ return '<section'+(s.lead?' id="lead"':'')+'><h2>'+s.t+'</h2><p class="sub">'+s.s+'</p>'+s.q.map(function(q){
+  var id=q[0],k=q[2],r=q[3]?'<span class="req">꼭</span>':'',h=q[4]?'<span class="h">'+q[4]+'</span>':'';
+  if(k==='r'||k==='c')return '<fieldset class="q" id="q-'+id+'"><legend>'+q[1]+r+'</legend>'+h+q[5].map(function(o,i){
+    return '<label class="o"><input type="'+(k==='r'?'radio':'checkbox')+'" name="'+id+'" value="'+o+'"><span>'+o+'</span>'+
+     (id==='mood'?'<span class="sw m'+(i+1)+'"><i style="background:var(--sky)"></i><i style="background:var(--awn)"></i><i style="background:var(--sun)"></i></span>':'')+'</label>'}).join('')+'</fieldset>'+
+     (id==='mood'?'<div class="pv m1" id="pv"><svg class="scene" viewBox="0 0 400 250" aria-hidden="true"><use href="#cafe"/></svg><div><b id="pn"></b><span id="pc"></span><p id="pl"></p></div></div><p class="cap">색과 분위기를 보는 견본입니다. 완성본의 그림은 사람마다 다릅니다.</p>':'');
+  var a=' id="'+id+'" name="'+id+'" placeholder="'+q[5]+'"';
+  return '<div class="q" id="q-'+id+'"><label for="'+id+'">'+q[1]+r+'</label>'+h+(k==='a'?'<textarea'+a+'></textarea>':'<input type="'+(k==='t'?'text':k)+'"'+a+'>')+'</div>';
+ }).join('')+(s.photo?'<ul class="h"><li>밝은 곳에서 찍은 것으로 2~3장</li><li>책과 함께 있는 사진이 한 장 있으면 좋습니다</li><li>카톡으로 보낼 때 <b>원본</b> 화질을 골라 주세요</li><li>다른 분이 함께 나온 사진은 빼 주세요</li></ul>':'')+'</section>'}).join('');
+
+var F=$('f');
+function val(id){var e=[].slice.call(F.querySelectorAll('[name="'+id+'"]'));
+ return /radio|checkbox/.test(e[0].type)?e.filter(function(x){return x.checked}).map(function(x){return x.value}).join(', '):e[0].value.trim();}
+function set(id,v){[].forEach.call(F.querySelectorAll('[name="'+id+'"]'),function(e){
+ if(/radio|checkbox/.test(e.type))e.checked=v.split(', ').indexOf(e.value)>-1;else e.value=v;});}
+function each(fn){S.forEach(function(s){s.q.forEach(function(q){fn(q,s)})});}
+function view(){
+ $('lead').hidden=val('role')!=='리드';
+ var i=MOODS.indexOf(val('mood')),show=val('show');$('pv').className='pv m'+(i<0?1:i+1);
+ $('pn').textContent=(show==='이름만'?val('name'):show==='닉네임과 이름 함께'?[val('nick'),val('name')].filter(Boolean).join(' · '):val('nick'))||'닉네임';
+ $('pc').textContent=(val('cname')&&val('role')==='리드'?val('cname'):CAFE)+(val('role')==='리드'?' 리드':'');
+ $('pl').textContent=val('line')||'나를 소개하는 한 줄';
+}
+var d={};try{d=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+if(P.nick){set('nick',P.nick);set('role',P.role)}
+if(m==='summer')set('mood',MOODS[0]);
+Object.keys(d).forEach(function(k){if(F.querySelector('[name="'+k+'"]')&&d[k])set(k,d[k])});
+view();
+F.addEventListener('input',function(e){
+ var w=e.target.closest('.q');if(w)mark(w,false);view();
+ var o={};each(function(q){o[q[0]]=val(q[0])});try{localStorage.setItem(KEY,JSON.stringify(o))}catch(x){}
+});
+F.addEventListener('submit',function(e){e.preventDefault()});
+$('ok').onchange=function(){$('ok').parentNode.classList.remove('bad');$('msg').textContent=''};
+function mark(w,on){[].forEach.call(w.querySelectorAll('.o,input[type=text],textarea'),function(x){x.classList.toggle('bad',on)})}
+
+function check(){
+ var first=null,n=0,lead=val('role')==='리드';
+ each(function(q,s){if(q[3]&&(!s.lead||lead)&&!val(q[0])){var w=$('q-'+q[0]);mark(w,true);n++;first=first||w}});
+ if(first){$('msg').textContent='';first.scrollIntoView({block:'center'});
+  var i=first.querySelector('input,textarea');i.focus({preventScroll:true});return false}
+ if(!$('ok').checked){$('ok').parentNode.classList.add('bad');$('msg').textContent='위의 동의 칸을 눌러 주세요.';return false}
+ return true;
+}
+function text(){
+ var lead=val('role')==='리드';
+ return '[3종 세트 정보] '+CAFE+' · '+val('nick')+'\n'+S.filter(function(s){return !s.lead||lead}).map(function(s){
+  var l=s.q.map(function(q){var v=val(q[0]);return v?'· '+q[1].replace(/\?$/,'')+': '+v:''}).filter(Boolean);
+  return l.length?'\n■ '+s.t+'\n'+l.join('\n'):''}).filter(Boolean).join('\n')+'\n\n■ 제작과 공개 안내를 확인하고 동의함';
+}
+function copy(){
+ var t=text(),o=$('out');
+ var done=function(){$('msg').textContent='복사했습니다. 크리스와의 카톡방에 붙여 넣어 주세요.'};
+ var hand=function(){o.style.display='block';o.value=t;o.focus();o.select();var k=false;try{k=document.execCommand('copy')}catch(e){}
+  if(k){o.style.display='none';done()}else $('msg').textContent='아래 글을 길게 눌러 모두 복사해 주세요.'};
+ if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(done,hand);else hand();
+}
+$('copy').onclick=function(){if(check())copy()};
+$('share').onclick=function(){
+ if(!check())return;
+ if(!navigator.share)return copy();
+ navigator.share({text:text()}).then(function(){$('msg').textContent='고맙습니다. 이어서 사진도 보내 주세요.'},function(e){if(e.name!=='AbortError')copy()});
+};
+if(!navigator.share){$('share').textContent='글 복사해서 카톡으로 보내기';$('copy').hidden=true}
+</script>
+</body>
+</html>
