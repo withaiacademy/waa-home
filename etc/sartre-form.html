@@ -41,7 +41,6 @@ h2{font-size:23px}
 .sub{font-size:15px;color:#4C6A80;margin-top:4px}
 .q{margin-top:28px;border:0;display:block}
 div.q>label,.q>legend{display:block;font-weight:700;padding:0}
-.req{color:#B4431F;font-size:14px;font-weight:600;margin-left:6px}
 .h{display:block;font-size:15px;line-height:1.6;color:#4C6A80;margin-top:2px}
 input[type=text],input[type=tel],input[type=email],textarea{width:100%;margin-top:10px;padding:13px 14px;font:inherit;color:inherit;background:#fff;border:1px solid #9FBFD0;border-radius:8px}
 textarea{min-height:92px;resize:vertical;line-height:1.6}
@@ -52,7 +51,7 @@ textarea{min-height:92px;resize:vertical;line-height:1.6}
 .o:has(input:checked){border-color:#1C6FA8;box-shadow:0 0 0 1px #1C6FA8}
 .sw{flex:none;display:flex;width:66px;height:30px;border-radius:5px;overflow:hidden;margin-left:auto;border:1px solid #0002}
 .sw i{flex:1}
-.bad{border-color:#B4431F!important;box-shadow:0 0 0 1px #B4431F}
+.bad{border-color:#FFD54A!important;box-shadow:0 0 0 3px #FFD54A}
 .pv{margin:22px auto 0;max-width:300px;background:#fff;color:var(--ink);border-radius:10px;overflow:hidden;box-shadow:0 10px 28px #12395a33;text-align:center}
 .pv div{padding:18px 20px 24px}
 .pv b{display:block;font:700 25px/1.4 'Gowun Batang',serif;overflow-wrap:anywhere}
@@ -64,7 +63,8 @@ ul{margin:14px 0 0 20px}li{margin-top:6px}
 .send .o{color:#12395A}.send .sub{color:#E4F3FA}
 .send :focus-visible{outline-color:#FFD54A}
 button{display:block;width:100%;min-height:56px;margin-top:12px;border:0;border-radius:8px;font:700 18px 'Pretendard Variable',Pretendard,sans-serif;cursor:pointer;background:#FFD54A;color:#12395A}
-button.b2{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #fff}
+.tip{font-size:15px;color:#E4F3FA;text-align:center;margin:6px 0 20px}
+button.b3{background:#fff}
 #msg{min-height:28px;margin-top:14px;font-weight:600;text-align:center}
 #out{display:none;margin-top:6px;min-height:240px;font-size:15px}
 footer{padding:22px;text-align:center;font-size:14px;color:#4C6A80}
@@ -94,16 +94,18 @@ footer{padding:22px;text-align:center;font-size:14px;color:#4C6A80}
   <p class="cafe" id="cafeName"></p>
   <h1><span id="hi"></span>책 이야기를<br>들려주세요</h1>
   <p>적어 주신 이야기로 전자명함, 미니사이트,<br>홍보카드를 만들어 드립니다.</p>
-  <p class="s"><b class="req" style="margin:0">꼭</b> 표시만 채우셔도 됩니다. 나머지는 떠오르는 것만 짧게 적으셔도 충분합니다.</p>
+  <p class="s">다 채우지 않으셔도 보낼 수 있습니다.<br>떠오르는 것만 짧게 적어 주세요.</p>
   <p class="s">쓰던 글은 이 기기에 남습니다.<br>나중에 이어서 쓰셔도 됩니다.</p>
 </div>
 <form id="f" autocomplete="off" novalidate></form>
 <section class="send">
   <h2>보내기</h2>
-  <p class="sub">적은 내용은 저절로 전송되지 않습니다. 아래 버튼을 눌러 크리스(박근오)에게 카톡으로 보내 주세요.</p>
-  <label class="o" style="margin-top:18px"><input type="checkbox" id="ok"><span>확인하고 동의합니다. <b class="req">꼭</b><br><small>적은 내용과 사진은 세 가지를 만드는 데만 씁니다. 완성본은 주소를 아는 사람이면 누구나 볼 수 있으며, 공개 전에 먼저 보여 드립니다. 말씀하시면 언제든 고치거나 지웁니다. 동의하지 않으셔도 되며, 그 경우 제작만 하지 않습니다.</small></span></label>
+  <p class="sub">적은 내용은 저절로 전송되지 않습니다. 카톡과 문자 가운데 편한 쪽을 골라 크리스(박근오)에게 보내 주세요.</p>
+  <label class="o" style="margin-top:18px"><input type="checkbox" id="ok"><span><b>확인하고 동의합니다.</b><br><small>적은 내용과 사진은 세 가지를 만드는 데만 씁니다. 완성본은 주소를 아는 사람이면 누구나 볼 수 있으며, 공개 전에 먼저 보여 드립니다. 말씀하시면 언제든 고치거나 지웁니다. 동의하지 않으셔도 되며, 그 경우 제작만 하지 않습니다.</small></span></label>
   <button id="share">카톡으로 보내기</button>
-  <button id="copy" class="b2">글 복사하기</button>
+  <p class="tip">앱을 고르는 창이 뜨면 카카오톡을 누르고, 크리스를 골라 주세요.</p>
+  <button id="sms" class="b3">문자로 보내기</button>
+  <p class="tip">문자 창이 열리면 전송만 누르시면 됩니다.</p>
   <p id="msg" role="status"></p>
   <textarea id="out" readonly aria-label="보낼 내용"></textarea>
 </section>
@@ -116,7 +118,7 @@ footer{padding:22px;text-align:center;font-size:14px;color:#4C6A80}
 var CAFE='사르트르 카페';
 var WHO={summer:{nick:'여름',role:'리드'}};
 
-/* 질문: [이름표, 질문, 종류(t 한 줄·a 여러 줄·r 하나 고르기·c 여러 개·tel·email), 꼭?, 도움말, 예시 또는 고를 것] */
+/* 질문: [이름표, 질문, 종류(t 한 줄·a 여러 줄·r 하나 고르기·c 여러 개·tel·email), 중요?(비면 보낸 글 끝에 알려 줌), 도움말, 예시 또는 고를 것] */
 var MOODS=['한여름 바닷빛','여름 숲 그늘','오래된 파리 카페','늦여름 노을','겨울 서재'];
 var S=[
  {t:'나',s:'명함의 얼굴이 되는 내용입니다.',q:[
@@ -154,7 +156,7 @@ var S=[
   ['join','새 회원을 받고 있나요?','r',0,'',['받고 있습니다','자리가 나면 받습니다','받지 않습니다']],
   ['common','회원 모두의 명함에 똑같이 넣고 싶은 것','t',0,'','예: 모임 이름, 표어, 로고'],
   ['link','모임 카페나 단체방 주소','t',0,'공개해도 되는 주소만 적어 주세요.','']]},
- {t:'사진',s:'사진은 이 양식에 붙지 않습니다. 글을 보낸 뒤 같은 카톡방에 따로 보내 주세요.',photo:1,q:[
+ {t:'사진',s:'사진은 이 양식에 붙지 않습니다. 글을 보낸 뒤 카톡이나 문자로 따로 보내 주세요.',photo:1,q:[
   ['pic','명함에 쓸 사진','r',1,'카톡으로 명함을 보낼 때 미리보기에도 나옵니다.',['얼굴이 보이는 사진','옆모습이나 뒷모습 사진','사진 대신 그림']]]}
 ];
 var KEY='sartre-form-',m=(location.search.match(/[?&]m=(\w+)/)||[])[1],P=WHO[m]||{},$=function(i){return document.getElementById(i)};
@@ -163,14 +165,14 @@ if(P.nick)$('hi').innerHTML=P.nick+'님,<br>';
 
 $('f').innerHTML=S.map(function(s){
  return '<section'+(s.lead?' id="lead"':'')+'><h2>'+s.t+'</h2><p class="sub">'+s.s+'</p>'+s.q.map(function(q){
-  var id=q[0],k=q[2],r=q[3]?'<span class="req">꼭</span>':'',h=q[4]?'<span class="h">'+q[4]+'</span>':'';
-  if(k==='r'||k==='c')return '<fieldset class="q" id="q-'+id+'"><legend>'+q[1]+r+'</legend>'+h+q[5].map(function(o,i){
+  var id=q[0],k=q[2],h=q[4]?'<span class="h">'+q[4]+'</span>':'';
+  if(k==='r'||k==='c')return '<fieldset class="q" id="q-'+id+'"><legend>'+q[1]+'</legend>'+h+q[5].map(function(o,i){
     return '<label class="o"><input type="'+(k==='r'?'radio':'checkbox')+'" name="'+id+'" value="'+o+'"><span>'+o+'</span>'+
      (id==='mood'?'<span class="sw m'+(i+1)+'"><i style="background:var(--sky)"></i><i style="background:var(--awn)"></i><i style="background:var(--sun)"></i></span>':'')+'</label>'}).join('')+'</fieldset>'+
      (id==='mood'?'<div class="pv m1" id="pv"><svg class="scene" viewBox="0 0 400 250" aria-hidden="true"><use href="#cafe"/></svg><div><b id="pn"></b><span id="pc"></span><p id="pl"></p></div></div><p class="cap">색과 분위기를 보는 견본입니다. 완성본의 그림은 사람마다 다릅니다.</p>':'');
   var a=' id="'+id+'" name="'+id+'" placeholder="'+q[5]+'"';
-  return '<div class="q" id="q-'+id+'"><label for="'+id+'">'+q[1]+r+'</label>'+h+(k==='a'?'<textarea'+a+'></textarea>':'<input type="'+(k==='t'?'text':k)+'"'+a+'>')+'</div>';
- }).join('')+(s.photo?'<ul class="h"><li>밝은 곳에서 찍은 것으로 2~3장</li><li>책과 함께 있는 사진이 한 장 있으면 좋습니다</li><li>카톡으로 보낼 때 <b>원본</b> 화질을 골라 주세요</li><li>다른 분이 함께 나온 사진은 빼 주세요</li></ul>':'')+'</section>'}).join('');
+  return '<div class="q" id="q-'+id+'"><label for="'+id+'">'+q[1]+'</label>'+h+(k==='a'?'<textarea'+a+'></textarea>':'<input type="'+(k==='t'?'text':k)+'"'+a+'>')+'</div>';
+ }).join('')+(s.photo?'<ul class="h"><li>밝은 곳에서 찍은 것으로 2~3장</li><li>책과 함께 있는 사진이 한 장 있으면 좋습니다</li><li>카톡으로 보낼 때는 <b>원본</b> 화질을 골라 주세요. 문자보다 사진이 또렷합니다</li><li>다른 분이 함께 나온 사진은 빼 주세요</li></ul>':'')+'</section>'}).join('');
 
 var F=$('f');
 function val(id){var e=[].slice.call(F.querySelectorAll('[name="'+id+'"]'));
@@ -191,41 +193,45 @@ if(m==='summer')set('mood',MOODS[0]);
 Object.keys(d).forEach(function(k){if(F.querySelector('[name="'+k+'"]')&&d[k])set(k,d[k])});
 view();
 F.addEventListener('input',function(e){
- var w=e.target.closest('.q');if(w)mark(w,false);view();
+ view();
  var o={};each(function(q){o[q[0]]=val(q[0])});try{localStorage.setItem(KEY,JSON.stringify(o))}catch(x){}
 });
 F.addEventListener('submit',function(e){e.preventDefault()});
 $('ok').onchange=function(){$('ok').parentNode.classList.remove('bad');$('msg').textContent=''};
-function mark(w,on){[].forEach.call(w.querySelectorAll('.o,input[type=text],textarea'),function(x){x.classList.toggle('bad',on)})}
 
 function check(){
- var first=null,n=0,lead=val('role')==='리드';
- each(function(q,s){if(q[3]&&(!s.lead||lead)&&!val(q[0])){var w=$('q-'+q[0]);mark(w,true);n++;first=first||w}});
- if(first){$('msg').textContent='';first.scrollIntoView({block:'center'});
-  var i=first.querySelector('input,textarea');i.focus({preventScroll:true});return false}
- if(!$('ok').checked){$('ok').parentNode.classList.add('bad');$('msg').textContent='위의 동의 칸을 눌러 주세요.';return false}
+ if(!$('ok').checked){$('ok').parentNode.classList.add('bad');$('ok').parentNode.scrollIntoView({block:'center'});$('msg').textContent='위의 동의 칸을 눌러 주시면 보낼 수 있습니다.';return false}
  return true;
 }
 function text(){
- var lead=val('role')==='리드';
- return '[3종 세트 정보] '+CAFE+' · '+val('nick')+'\n'+S.filter(function(s){return !s.lead||lead}).map(function(s){
+ var lead=val('role')==='리드',no=[];
+ each(function(q,s){if(q[3]&&(!s.lead||lead)&&!val(q[0]))no.push(q[1].replace(/\?$/,''))});
+ return '[3종 세트 정보] '+CAFE+(val('nick')?' · '+val('nick'):'')+'\n'+S.filter(function(s){return !s.lead||lead}).map(function(s){
   var l=s.q.map(function(q){var v=val(q[0]);return v?'· '+q[1].replace(/\?$/,'')+': '+v:''}).filter(Boolean);
-  return l.length?'\n■ '+s.t+'\n'+l.join('\n'):''}).filter(Boolean).join('\n')+'\n\n■ 제작과 공개 안내를 확인하고 동의함';
+  return l.length?'\n■ '+s.t+'\n'+l.join('\n'):''}).filter(Boolean).join('\n')+(no.length?'\n\n■ 아직 비어 있는 것\n'+no.join(', '):'')+'\n\n■ 제작과 공개 안내를 확인하고 동의함';
 }
 function copy(){
  var t=text(),o=$('out');
- var done=function(){$('msg').textContent='복사했습니다. 크리스와의 카톡방에 붙여 넣어 주세요.'};
+ var done=function(){$('msg').textContent='복사했습니다. 카톡이나 문자에 붙여 넣어 주세요.'};
  var hand=function(){o.style.display='block';o.value=t;o.focus();o.select();var k=false;try{k=document.execCommand('copy')}catch(e){}
   if(k){o.style.display='none';done()}else $('msg').textContent='아래 글을 길게 눌러 모두 복사해 주세요.'};
  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(done,hand);else hand();
 }
-$('copy').onclick=function(){if(check())copy()};
 $('share').onclick=function(){
  if(!check())return;
- if(!navigator.share)return copy();
+ if(!PHONE||!navigator.share)return copy();
  navigator.share({text:text()}).then(function(){$('msg').textContent='고맙습니다. 이어서 사진도 보내 주세요.'},function(e){if(e.name!=='AbortError')copy()});
 };
-if(!navigator.share){$('share').textContent='글 복사해서 카톡으로 보내기';$('copy').hidden=true}
+/* 문자: 아이폰은 &body=, 그 밖은 ?body= / 글이 안 옮겨질 때를 위해 복사도 함께 해 둠 */
+var TEL='01028369495',PHONE=window.matchMedia&&matchMedia('(pointer:coarse)').matches;
+$('sms').onclick=function(){
+ if(!check())return;
+ if(!PHONE)return copy();
+ var t=text(),i=/iPhone|iPad|iPod/i.test(navigator.userAgent);
+ try{navigator.clipboard.writeText(t).catch(function(){})}catch(e){}
+ $('msg').textContent='문자 창에 글이 비어 있으면 길게 눌러 붙여 넣어 주세요. 사진도 이어서 보내 주세요.';
+ location.href='sms:'+TEL+(i?'&':'?')+'body='+encodeURIComponent(t);
+};
 </script>
 </body>
 </html>
