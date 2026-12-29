@@ -535,7 +535,8 @@ const load=async more=>{const r=await store.list(more?posts[posts.length-1].id:0
   if(!r.ok){$('f-none').hidden=posts.length>0;$('f-none').textContent=r.msg;return;}
   $('f-none').textContent='첫 글을 기다립니다.';posts=more?posts.concat(r.posts):r.posts;$('f-more').hidden=!r.more;act=null;draw();
   if(r.sitekey&&!guard){guard=r.sitekey;const s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=bstGuard';s.async=true;window.bstGuard=()=>turnstile.render('#f-guard',{sitekey:guard,language:'ko',size:'flexible'});document.head.appendChild(s);}};
-const HELD='북세통지기가 확인한 뒤에 올라갑니다. 다시 올리지 않으셔도 됩니다.';
+const ADDR=/https?:|www\.|\b[a-z0-9-]+\.(?:com|net|org|kr|io|me|ly|shop|xyz|site|top|info|link|page|gg|cc|co)\b/i;
+const held=t=>(ADDR.test(t)?'인터넷 주소가 든 글은 북세통지기가 먼저 살펴보고 올립니다.':'이 글은 북세통지기가 먼저 살펴보고 올립니다.')+' ‘함께 쓰는 약속’에 맞지 않으면 올리지 않을 수 있습니다. 다시 올리지 않으셔도 됩니다.';
 /* 안내 창: 글이 올라가지 않았거나 확인을 기다릴 때 화면 가운데에 띄웁니다. */
 const NO='글이 아직 올라가지 않았습니다';
 const tell=(head,msg,back)=>{const d=$('note');$('n-head').textContent=head;$('n-msg').textContent=msg;
@@ -549,8 +550,9 @@ $('freeForm').addEventListener('submit',async e=>{e.preventDefault();const name=
   $('f-go').disabled=true;$('f-say').textContent='올리고 있습니다.';
   const token=guard&&window.turnstile?turnstile.getResponse():'',r=await store.add({name,text,pw,site:$('f-site').value,token});
   $('f-go').disabled=false;if(guard&&window.turnstile)turnstile.reset();
-  if(!r.ok){$('f-say').textContent=r.msg;tell(NO,r.msg,$('f-text'));return;}
-  $('f-text').value='';$('f-pw').value='';if(r.state==='hold')tell('글을 잘 받았습니다',HELD,$('f-go'));$('f-say').textContent=r.state==='hold'?'글을 잘 받았습니다. '+HELD:'글을 올렸습니다. 고치거나 지우실 때는 글 아래 단추를 누르고 비밀번호를 적어 주십시오.';await load();
+  if(!r.ok){const twin=/^같은 글/.test(r.msg),m=twin?'한 번만 올리시면 됩니다. 글이 보이지 않으면 북세통지기의 확인을 기다리는 글일 수 있습니다.':r.msg;
+    $('f-say').textContent=(twin?'이미 받은 글입니다. ':'')+m;tell(twin?'이미 받은 글입니다':NO,m,$('f-text'));return;}
+  $('f-text').value='';$('f-pw').value='';if(r.state==='hold')tell('글을 잘 받았습니다',held(text),$('f-go'));$('f-say').textContent=r.state==='hold'?'글을 잘 받았습니다. '+held(text):'글을 올렸습니다. 고치거나 지우실 때는 글 아래 단추를 누르고 비밀번호를 적어 주십시오.';await load();
   if(r.state!=='hold'&&matchMedia('(max-width:760px)').matches)$('f-list').scrollIntoView({block:'center'});});
 $('f-list').addEventListener('click',async e=>{const b=e.target.closest('[data-do]');if(!b)return;const l=b.closest('li'),id=+l.dataset.id,k=b.dataset.do;
   if(k==='stop'){act=null;draw();return;}
@@ -560,7 +562,7 @@ $('f-list').addEventListener('click',async e=>{const b=e.target.closest('[data-d
   b.disabled=true;let r;
   if(k==='wipe')r=await store.del(id,pw);else{const v=l.querySelector('textarea').value.trim();if(!v){b.disabled=false;oops('하고 싶은 말을 적어 주십시오.');return;}r=await store.edit(id,pw,v);}
   if(!r.ok){b.disabled=false;oops(r.msg);return;}
-  if(r.state==='hold')tell('고친 글을 잘 받았습니다',HELD);$('f-say').textContent=k==='wipe'?'글을 지웠습니다.':r.state==='hold'?'고친 글을 잘 받았습니다. '+HELD:'글을 고쳤습니다.';await load();});
+  if(r.state==='hold')tell('고친 글을 잘 받았습니다',held(l.querySelector('textarea').value));$('f-say').textContent=k==='wipe'?'글을 지웠습니다.':r.state==='hold'?'고친 글을 잘 받았습니다. '+held(l.querySelector('textarea').value):'글을 고쳤습니다.';await load();});
 $('f-more').addEventListener('click',()=>load(true));
 load();
 const menu=$('menu'),nav=$('nav'),fold=v=>{nav.hidden=!v;menu.setAttribute('aria-expanded',v);menu.lastElementChild.textContent=v?'닫기':'전체';};
