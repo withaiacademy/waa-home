@@ -347,6 +347,8 @@ details p{padding:0 40px 22px 0;color:var(--soft)}
 .free{margin-top:40px}.rules{margin-top:22px;border:0!important;background:var(--deep)}.rules summary{padding:17px 48px 17px 20px!important;font-size:18px!important}.rules summary::after{right:16px!important;top:10px!important}.rules summary span{display:inline-block;margin-right:9px;padding:1px 10px;background:var(--inju);color:#fff;border-radius:3px;font-size:16px}.rules ol{list-style:decimal;padding:0 22px 22px 44px}.rules li{padding:7px 0;color:var(--soft)}.rules li b{color:var(--muk)}.rules .keepnote{margin:0 22px;padding:14px 0 20px;border-top:1px solid #C6BA9F;font-size:16px;color:var(--mute)}
 #freeForm label small{display:block;font:500 16px/1.5 var(--sans);color:var(--soft)}.trap{position:absolute!important;left:-9999px}#f-guard:not(:empty){margin-top:18px}
 .pwline{display:block;margin-top:12px;font-weight:700}.pwline input{display:block;width:100%;max-width:320px;margin-top:6px;padding:12px 15px;border:1.5px solid #9C8F73;border-radius:4px;background:#fff;color:var(--muk);font:400 18px/1.5 var(--sans)}
+#note{width:min(460px,calc(100vw - 40px));padding:30px 28px 26px;border:0;border-top:6px solid var(--inju);border-radius:4px;background:#FBF9F3;color:var(--muk);box-shadow:0 18px 60px rgba(31,28,23,.35)}#note::backdrop{background:rgba(31,28,23,.6)}
+#note h3{margin:0 0 12px;font-size:25px;line-height:1.4}#note p{margin:0;font-size:19px;line-height:1.7;color:var(--muk)}#note .btn{width:100%;margin-top:24px}
 #f-list .oops{margin-top:10px;color:var(--inju);font-weight:600}.staff{display:inline-block;padding:1px 9px;margin-right:4px;background:var(--inju);color:#fff;border-radius:3px;font-weight:700}
 .newsroom{margin-top:64px}
 .freegrid{display:grid;grid-template-columns:1fr 1.25fr;gap:32px 64px;margin-top:24px;align-items:start}
@@ -408,6 +410,7 @@ details p{padding:0 40px 22px 0;color:var(--soft)}
     <div class="room" id="works" data-room="works"><h3>회원작품</h3><p>회원이 쓰고 그리고 찍은 것</p></div>
   </div>
 </div></section>
+<dialog id="note" aria-labelledby="n-head" aria-describedby="n-msg"><h3 id="n-head"></h3><p id="n-msg"></p><button type="button" class="btn ink" id="n-ok">닫기</button></dialog>
 </main>
 
 <style>
@@ -532,25 +535,32 @@ const load=async more=>{const r=await store.list(more?posts[posts.length-1].id:0
   if(!r.ok){$('f-none').hidden=posts.length>0;$('f-none').textContent=r.msg;return;}
   $('f-none').textContent='첫 글을 기다립니다.';posts=more?posts.concat(r.posts):r.posts;$('f-more').hidden=!r.more;act=null;draw();
   if(r.sitekey&&!guard){guard=r.sitekey;const s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=bstGuard';s.async=true;window.bstGuard=()=>turnstile.render('#f-guard',{sitekey:guard,language:'ko',size:'flexible'});document.head.appendChild(s);}};
-const HELD='글을 받았습니다. 북세통지기가 확인한 뒤에 올라갑니다.';
+const HELD='북세통지기가 확인한 뒤에 올라갑니다. 다시 올리지 않으셔도 됩니다.';
+/* 안내 창: 글이 올라가지 않았거나 확인을 기다릴 때 화면 가운데에 띄웁니다. */
+const NO='글이 아직 올라가지 않았습니다';
+const tell=(head,msg,back)=>{const d=$('note');$('n-head').textContent=head;$('n-msg').textContent=msg;
+  if(!d.showModal){alert(head+'\n\n'+msg);if(back)back.focus();return;}
+  d.onclose=()=>{if(back&&back.isConnected)back.focus();};if(!d.open)d.showModal();$('n-ok').focus();};
+$('n-ok').addEventListener('click',()=>$('note').close());
 $('freeForm').addEventListener('submit',async e=>{e.preventDefault();const name=$('f-name').value.trim(),text=$('f-text').value.trim(),pw=$('f-pw').value;
   const miss=!name?['f-name','별명을 적어 주십시오.']:!text?['f-text','하고 싶은 말을 적어 주십시오.']:pw.length<4?['f-pw','비밀번호를 네 자 이상으로 정해 주십시오.']:null;
-  if(miss){$('f-say').textContent=miss[1];$(miss[0]).focus();return;}
+  if(miss){$('f-say').textContent=miss[1];tell(NO,miss[1],$(miss[0]));return;}
+  if(guard&&!(window.turnstile&&turnstile.getResponse())){const m='비밀번호 아래의 확인 칸에 성공 표시가 나온 뒤 ‘올리기’를 다시 눌러 주십시오. 계속 나오지 않으면 적으신 글을 복사해 두고 화면을 새로 고쳐 주십시오.';$('f-say').textContent=m;tell(NO,m,$('f-go'));return;}
   $('f-go').disabled=true;$('f-say').textContent='올리고 있습니다.';
   const token=guard&&window.turnstile?turnstile.getResponse():'',r=await store.add({name,text,pw,site:$('f-site').value,token});
   $('f-go').disabled=false;if(guard&&window.turnstile)turnstile.reset();
-  if(!r.ok){$('f-say').textContent=r.msg;return;}
-  $('f-text').value='';$('f-pw').value='';$('f-say').textContent=r.state==='hold'?HELD:'글을 올렸습니다. 고치거나 지우실 때는 글 아래 단추를 누르고 비밀번호를 적어 주십시오.';await load();
+  if(!r.ok){$('f-say').textContent=r.msg;tell(NO,r.msg,$('f-text'));return;}
+  $('f-text').value='';$('f-pw').value='';if(r.state==='hold')tell('글을 잘 받았습니다',HELD,$('f-go'));$('f-say').textContent=r.state==='hold'?'글을 잘 받았습니다. '+HELD:'글을 올렸습니다. 고치거나 지우실 때는 글 아래 단추를 누르고 비밀번호를 적어 주십시오.';await load();
   if(r.state!=='hold'&&matchMedia('(max-width:760px)').matches)$('f-list').scrollIntoView({block:'center'});});
 $('f-list').addEventListener('click',async e=>{const b=e.target.closest('[data-do]');if(!b)return;const l=b.closest('li'),id=+l.dataset.id,k=b.dataset.do;
   if(k==='stop'){act=null;draw();return;}
   if(k==='edit'||k==='del'){act={id,do:k};draw();$('f-list').querySelector('textarea,input').focus();return;}
-  const pw=l.querySelector('input').value,oops=m=>{const o=l.querySelector('.oops');o.textContent=m;o.hidden=false;};
-  if(!pw){oops('글을 올릴 때 정한 비밀번호를 적어 주십시오.');l.querySelector('input').focus();return;}
+  const pw=l.querySelector('input').value,oops=m=>{const o=l.querySelector('.oops');o.textContent=m;o.hidden=false;tell(k==='wipe'?'글을 지우지 못했습니다':'글을 고치지 못했습니다',m,l.querySelector(/비밀번호/.test(m)?'input':'textarea,input'));};
+  if(!pw){oops('글을 올릴 때 정한 비밀번호를 적어 주십시오.');return;}
   b.disabled=true;let r;
   if(k==='wipe')r=await store.del(id,pw);else{const v=l.querySelector('textarea').value.trim();if(!v){b.disabled=false;oops('하고 싶은 말을 적어 주십시오.');return;}r=await store.edit(id,pw,v);}
   if(!r.ok){b.disabled=false;oops(r.msg);return;}
-  $('f-say').textContent=k==='wipe'?'글을 지웠습니다.':r.state==='hold'?HELD:'글을 고쳤습니다.';await load();});
+  if(r.state==='hold')tell('고친 글을 잘 받았습니다',HELD);$('f-say').textContent=k==='wipe'?'글을 지웠습니다.':r.state==='hold'?'고친 글을 잘 받았습니다. '+HELD:'글을 고쳤습니다.';await load();});
 $('f-more').addEventListener('click',()=>load(true));
 load();
 const menu=$('menu'),nav=$('nav'),fold=v=>{nav.hidden=!v;menu.setAttribute('aria-expanded',v);menu.lastElementChild.textContent=v?'닫기':'전체';};
