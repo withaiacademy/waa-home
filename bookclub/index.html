@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko">
-<!-- 북세통 홈페이지 v14 (2026-12-30) -->
+<!-- 북세통 홈페이지 v16 (2026-12-30) -->
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -87,7 +87,9 @@ header .in{position:static}
 .next b{display:block;font:700 25px/1.45 var(--serif)}
 .next span{display:block;font-size:17px;line-height:1.6;color:var(--soft)}
 .next .btn{width:100%;margin-top:18px}
+.appbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 24px;padding:18px 20px;background:var(--muk);color:var(--hanji);text-align:center}.appbar p{font-weight:600}.appbar .btn{min-height:50px;background:var(--hanji);color:var(--muk);border-color:var(--hanji);font-size:17px}
 @media(max-width:760px){
+  .appbar .btn{width:100%}
   .hero picture img{height:auto;aspect-ratio:1/.86;object-position:50% 40%}
   .mark{position:relative;left:auto;width:auto;margin:-46px 16px 0;padding:58px 24px 28px}
   .mark h1{font-size:clamp(30px,8.6vw,38px)}.hero{padding-bottom:34px}
@@ -102,6 +104,7 @@ header .in{position:static}
     <div class="next" id="next"></div>
   </div>
 </section>
+<div class="appbar" id="appBar" hidden><p>북세통을 휴대전화에 앱으로 설치해 두면 편리합니다.</p><button class="btn ink" type="button" data-app>북세통 앱 설치</button></div>
 
 <style>
 .name{display:grid;grid-template-columns:repeat(3,1fr);gap:30px 44px;margin-top:44px}
@@ -448,7 +451,7 @@ footer .bye{font:400 22px/1.8 var(--serif)}footer .c{margin-top:18px;font-size:1
   <img src="img_logo.jpg" alt="북세통" width="640" height="189">
   <p class="bye">천천히 가도 좋습니다.<br>함께라서 즐거운 여정!</p>
   <p class="c">북세통지기 박근오 · <a href="tel:01028369495">010-2836-9495</a><br><a href="mailto:info@waa.ai.kr">info@waa.ai.kr</a> · <a href="https://blog.naver.com/bravo_1963">블로그</a> · <a href="https://waa.ai.kr">With AI Academy</a></p>
-  <button class="btn" type="button" id="appBtn">휴대전화 홈 화면에 북세통 넣기</button>
+  <button class="btn" type="button" id="appBtn">북세통 앱 설치</button>
 </footer>
 <div class="bar" id="bar"><a class="btn ink" href="#join">참가 신청</a><a class="btn" href="sms:01028369495">문자</a><a class="btn" href="tel:01028369495">전화</a></div>
 
@@ -562,7 +565,7 @@ go(town[0]?town[0].sido:'대구');
 const RULES=(typeof BOARD==='undefined'?{}:BOARD).rules||[];
 $('rules').hidden=!RULES.length;$('rules').innerHTML=`<summary><span>공지</span>북세통 홈페이지를 함께 쓰는 약속</summary><ol>${RULES.map(x=>{const [a,b]=x.split('|');return `<li><b>${esc(a)}</b>${b?'<br>'+esc(b):''}</li>`;}).join('')}</ol><p class="keepnote">게시판에는 별명과 글이 보관됩니다. 도배를 막으려고 접속 정보를 알아볼 수 없게 바꾸어 하루 동안만 둡니다.</p>`;
 const APPN=(typeof BOARD==='undefined'?{}:BOARD).app||[];
-$('appnote').hidden=!APPN.length;$('appnote').innerHTML=`<summary><span>공지</span>북세통을 휴대전화 홈 화면에 넣는 방법</summary><ol>${APPN.map(x=>{const [a,b]=x.split('|');return `<li><b>${esc(a)}</b>${b?'<br>'+esc(b):''}</li>`;}).join('')}</ol><p class="keepnote"><button class="btn ink" type="button" data-app>지금 홈 화면에 넣기</button></p>`;
+$('appnote').hidden=!APPN.length;$('appnote').innerHTML=`<summary><span>공지</span>북세통 앱 설치 방법</summary><ol>${APPN.map(x=>{const [a,b]=x.split('|');return `<li><b>${esc(a)}</b>${b?'<br>'+esc(b):''}</li>`;}).join('')}</ol><p class="keepnote"><button class="btn ink" type="button" data-app>북세통 앱 설치</button></p>`;
 /* 자유게시판 — 올리기 · 고치기 · 지우기 · 댓글
    BOARD_API가 비어 있으면 시안(이 기기에만 저장), 주소가 있으면 실제 게시판입니다. */
 const BOARD_API='api';
@@ -637,13 +640,14 @@ $('f-list').addEventListener('click',async e=>{const b=e.target.closest('[data-d
   if(r.state==='hold')tell(`고친 ${w}을 잘 받았습니다`,held(v,w));$('f-say').textContent=k==='wipe'?`${w}을 지웠습니다.`:r.state==='hold'?`고친 ${w}을 잘 받았습니다. `+held(v,w):`${w}을 고쳤습니다.`;await refresh();});
 $('f-more').addEventListener('click',()=>load(true));
 load();
-/* 홈 화면에 넣기(앱처럼 쓰기): 이미 앱으로 열었으면 단추를 숨깁니다 */
-let ask=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;});addEventListener('appinstalled',()=>document.querySelectorAll('#appBtn,[data-app]').forEach(x=>x.hidden=true));
+/* 앱 설치: 이미 앱으로 열었으면 단추를 숨깁니다. 첫 화면 아래 띠는 휴대전화에서 보입니다(시안에서는 컴퓨터에서도 보임) */
+let ask=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;});addEventListener('appinstalled',()=>document.querySelectorAll('#appBtn,[data-app],#appBar').forEach(x=>x.hidden=true));
 if(matchMedia('(display-mode:standalone)').matches||navigator.standalone===true)document.querySelectorAll('#appBtn,[data-app]').forEach(x=>x.hidden=true);
+else $('appBar').hidden=!(BOARD_API===''||matchMedia('(pointer:coarse)').matches);
 document.addEventListener('click',async e=>{const ab=e.target.closest('#appBtn,[data-app]');if(!ab)return;if(ask){const a=ask;ask=null;try{await a.prompt();}catch(e){}return;}
   const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/i.test(ua),kakao=/KAKAOTALK/i.test(ua);
-  tell('홈 화면에 넣는 방법',(kakao?'지금은 카카오톡 안에서 열려 있습니다. 먼저 화면 구석의 메뉴(점 세 개)에서 ‘다른 브라우저로 열기’를 눌러 주십시오.\n\n':'')+(ios?'아이폰은 사파리(Safari)에서 이 누리집을 열고, 공유 단추(네모에서 화살표가 나가는 그림)를 누른 뒤 ‘홈 화면에 추가’를 고르십시오.'
-    :(/NAVER|EdgA|KAKAOTALK/i.test(ua)?'표시 없는 북세통 그림을 바라시면 크롬에서 이 누리집을 열어 주십시오.\n\n':'')+'크롬 오른쪽 위의 점 세 개 → ‘홈 화면에 추가’ → ‘앱 설치’를 차례로 눌러 주십시오. 삼성 인터넷은 아래쪽 메뉴(줄 세 개)에서 홈 화면에 추가하는 항목을 찾으시면 됩니다.')+'\n\n주소: waa.ai.kr/bookclub',ab);});
+  tell('앱 설치 방법',(kakao?'지금은 카카오톡 안에서 열려 있습니다. 먼저 화면 구석의 메뉴(점 세 개)에서 ‘다른 브라우저로 열기’를 눌러 주십시오.\n\n':'')+(ios?'아이폰은 사파리(Safari)에서 이 누리집을 열고, 공유 단추(네모에서 화살표가 나가는 그림)를 누른 뒤 ‘홈 화면에 추가’를 고르십시오.'
+    :'지금 쓰시는 앱의 메뉴(점 세 개 또는 줄 세 개)에서 ‘홈 화면에 추가’를 눌러 주십시오.\n\n크롬은 오른쪽 위의 점 세 개 → ‘홈 화면에 추가’ → ‘앱 설치’ 차례입니다.')+'\n\n주소: waa.ai.kr/bookclub',ab);});
 const menu=$('menu'),nav=$('nav'),fold=v=>{nav.hidden=!v;menu.setAttribute('aria-expanded',v);menu.lastElementChild.textContent=v?'닫기':'전체';};
 menu.addEventListener('click',()=>fold(nav.hidden));
 document.addEventListener('click',e=>{if(!nav.hidden&&(e.target.closest('header a')||!e.target.closest('header')))fold(false);});
