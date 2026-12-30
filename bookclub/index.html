@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko">
-<!-- 북세통 홈페이지 v16 (2026-12-30) -->
+<!-- 북세통 홈페이지 v17 (2026-12-30) -->
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -48,6 +48,7 @@ header{position:sticky;top:0;z-index:5;background:var(--hanji);border-top:6px so
 header .in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:9px 20px;max-width:1240px}
 header img{width:148px;mix-blend-mode:multiply}
 header .in{position:static}
+.towaa{flex:none;margin-left:2px;padding:11px 12px 11px 16px;border-left:1px solid #C6BA9F;font:600 16px/1.3 var(--sans);color:var(--mute);text-decoration:none;white-space:nowrap}.towaa:hover,.towaa:focus-visible{color:var(--inju)}
 .core{display:flex;gap:2px;margin-left:auto}.core a{padding:10px 15px;font-size:18px;font-weight:600;text-decoration:none;color:var(--soft);white-space:nowrap}.core a:hover{color:var(--inju)}.core a[aria-current]{color:var(--inju);box-shadow:inset 0 -3px 0 var(--inju)}
 .menu{display:flex;align-items:center;gap:9px;min-height:48px;padding:6px 14px;border:0;background:none;color:var(--muk);font:700 17px/1 var(--sans);cursor:pointer;white-space:nowrap}
 .menu i,.menu i::before,.menu i::after{display:block;width:24px;height:2.5px;background:currentColor;border-radius:2px}.menu i{position:relative}.menu i::before,.menu i::after{content:"";position:absolute;left:0}.menu i::before{top:-7.5px}.menu i::after{top:7.5px}
@@ -56,13 +57,16 @@ header .in{position:static}
 .map>div{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 40px;max-width:1240px;margin:auto;padding:34px 20px 40px}
 .map b{display:block;padding-bottom:10px;border-bottom:2px solid var(--muk);font:700 21px/1.4 var(--serif)}
 .map a{display:block;padding:10px 0;font-size:18px;text-decoration:none;color:var(--soft)}.map a:hover{color:var(--inju)}
-@media(max-width:800px){header .in{flex-wrap:wrap;gap:0 12px;padding:7px 16px 0}header img{width:122px}.menu{margin-left:auto;padding-right:4px}
+@media(max-width:800px){header .in{flex-wrap:wrap;gap:0 12px;padding:7px 16px 0}header img{width:122px}.towaa{margin-left:0;padding:12px 4px 12px 12px;font-size:15px}
+  @media(max-width:400px){.towaa{padding:12px 2px 12px 10px}}@media(max-width:340px){header img{width:100px}.towaa{font-size:14px;padding-left:8px}}
+ .menu{margin-left:auto;padding-right:4px}
   .core{order:3;width:calc(100% + 32px);margin:5px -16px 0;padding:0 8px;justify-content:space-between;border-top:1px solid var(--line)}.core a{padding:10px 7px;font-size:16px;color:var(--muk)}
   .map{max-height:calc(100vh - 116px);max-height:calc(100dvh - 116px)}.map>div{grid-template-columns:1fr 1fr;gap:24px 26px;padding:24px 20px 34px}html{scroll-padding-top:122px}}
 </style>
 <a class="skip" href="#about">본문으로 바로 가기</a>
 <header><div class="in">
   <a href="#top" aria-label="북세통 처음으로"><img src="img_logo.jpg" alt="북세통" width="640" height="189"></a>
+  <a class="towaa" href="https://waa.ai.kr/" aria-label="WAA 누리집 첫 화면으로 돌아가기">← WAA 홈</a>
   <nav class="core" aria-label="주요 메뉴"><a href="#about">북세통은</a><a href="#month">이달의 모임</a><a href="#join">참가 신청</a><a href="#talk">소통공간</a></nav>
   <button class="menu" id="menu" aria-expanded="false" aria-controls="nav"><i aria-hidden="true"></i><span>전체</span></button>
 </div>
