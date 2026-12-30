@@ -109,7 +109,7 @@ footer a{color:#B9AE98;text-decoration:none}
   <!-- ① 북세통 -->
   <section class="band paper">
     <div class="head"><span class="no">하나 · 북세통</span><h2>책으로 세상과 소통하다</h2></div>
-    <p class="lead">처음 펼칠 주제는 「사람책」입니다.<br><b>人卽書, 사람이 곧 책이다.</b><br><br>매달 두 번 모입니다.<br>한 번은 주제를 정해 토론하고,<br>한 번은 한 권의 책을 함께 읽습니다.<br>계절마다 한 분이 사람책이 됩니다.</p>
+    <p class="lead">북세통은 「사람책」에서 시작합니다.<br><b>人卽書, 사람이 곧 책이다.</b><br><br>매달 두 번 모입니다.<br>한 번은 주제를 정해 토론하고,<br>한 번은 한 권의 책을 함께 읽습니다.<br>계절마다 한 분이 사람책이 됩니다.</p>
   </section>
 
   <!-- ② 이달의 북세통 · 참가 신청 -->
@@ -123,23 +123,23 @@ footer a{color:#B9AE98;text-decoration:none}
     <div class="apply" id="join">
       <div class="steplabel"><span>②</span>신청하기</div>
       <div class="chosen" id="chosen"></div>
-      <a class="btn main" id="webApply" href="https://waa.ai.kr/waa-북세통.html#join">홈페이지에서 신청하기</a>
+      <a class="btn main" id="webApply" href="https://waa.ai.kr/bookclub/#join">홈페이지에서 신청하기</a>
       <a class="btn sub" href="#" onclick="return smsApply()">문자로 신청하기</a>
-      <div class="note">참가 신청은 회원이면 누구나 할 수 있습니다.<br>처음이신 분은 홈페이지에서 회원 가입부터 해 주세요.</div>
+      <div class="note">책 그리고 사람과의 만남에 함께하실 분, 누구나 환영합니다.<br>참가비는 없습니다. 정원은 12명이고, 넘으면 대기로 받습니다.</div>
     </div>
   </section>
 
   <!-- ③ 지역 북세통 -->
   <section class="band deep recruit">
     <div class="head" style="margin-bottom:10px"><span class="no">셋 · 지역 북세통</span><h2>동네마다 북세통</h2></div>
-    <p class="lead">대구 9개 구·군에 하나씩 문을 열어 갑니다.</p>
+    <p class="lead">대구에서 1호를 시작해, 동네마다 하나씩 전국으로 문을 열어 갑니다.</p>
     <div class="gu" id="gu"></div>
     <a href="sms:01028369495">우리 동네 북세통지기를 기다립니다 ›</a>
   </section>
 
   <!-- 바로가기 -->
   <section class="band paper links" style="padding-top:36px;padding-bottom:36px">
-    <a href="https://waa.ai.kr/waa-북세통.html"><span>홈페이지</span><small>waa.ai.kr ↗</small></a>
+    <a href="https://waa.ai.kr/bookclub/"><span>홈페이지</span><small>waa.ai.kr/bookclub ↗</small></a>
     <a href="https://m.blog.naver.com/bravo_1963"><span>블로그</span><small>인생 2막, Bravo My Life! ↗</small></a>
   </section>
 
@@ -188,7 +188,7 @@ function refresh(){
   var b=sel();
   document.getElementById('chosen').innerHTML='선택한 북세통: <b>'+b.no+' · '+b.area+'</b>';
   /* 홈페이지 신청서에 고른 북세통을 넘겨줌 (홈페이지 수정 후 사용) */
-  document.getElementById('webApply').href='https://waa.ai.kr/waa-북세통.html?branch='+encodeURIComponent(b.no)+'#join';
+  document.getElementById('webApply').href='https://waa.ai.kr/bookclub/?branch='+encodeURIComponent(b.no)+'#join';
 }
 box.addEventListener('change',refresh);refresh();
 
