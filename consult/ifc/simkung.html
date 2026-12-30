@@ -298,39 +298,9 @@ const MONTHS = {
    2) FC 명단  (사람이 늘면 여기에 한 줄씩 추가)
    ───────────────────────────────────────── */
 const FCS = {
-  // 왼쪽 따옴표 안 영문(lsy)이 주소 꼬리표(?fc=lsy)로 쓰입니다.
+  // 왼쪽 따옴표 안 영문(sjk)이 주소 꼬리표(?fc=sjk)로 쓰입니다.
   // 한글로 두면 주소가 세 배로 길어져 카카오톡에서 지저분하게 보입니다.
   // 사람이 늘면 이름 첫 글자들을 딴 영문 세 글자를 새로 정해 한 줄 추가하시면 됩니다.
-  "lsy":{                                   // 이서연
-    name:"이서연", role:"FC", org:"한화금융서비스 현빈지사",
-    tel:"000-0000-0000", mail:"insure00@naver.com",
-    card:""
-  },
-  "lhj":{                                   // 이현주
-    name:"이현주", role:"지점장", org:"한화삼성금융서비스 대경퍼펙트지점",
-    tel:"010-2816-2900", mail:"tm3008@hanmail.net",
-    card:""
-  },
-  "hjy":{                                   // 한주연
-    name:"한주연", role:"지점장", org:"한화삼성금융서비스 대경퍼펙트지점",
-    tel:"010-5509-5770", mail:"julianne44@naver.com",
-    card:""
-  },
-  "pok":{                                   // 박옥경
-    name:"박옥경", role:"수석팀장", org:"한화생명금융서비스 대경퍼펙트지점",
-    tel:"010-3517-9435", mail:"pok952@naver.com",
-    card:""
-  },
-  "lyw":{                                   // 이연우
-    name:"이연우", role:"수석팀장", org:"한화생명금융서비스 대경퍼펙트지점",
-    tel:"010-2916-2828", mail:"lyw9384@naver.com",
-    card:""
-  },
-  "jsc":{                                   // 정상철
-    name:"정상철", role:"대표", org:"한화생명금융서비스 대경퍼펙트지점",
-    tel:"010-5036-9111", mail:"Jschel0108@naver.com",
-    card:""
-  },
   "sjk":{                                   // 송주권
     name:"송주권", role:"단장", org:"아이에프씨 그룹 더모아사업단",
     tel:"010-2590-1863", mail:"a1950534@naver.com",
@@ -376,7 +346,7 @@ if(wParam >= 1 && wParam <= 5) week = wParam;
 const setIndex = Math.min(week, 4) - 1;
 const SET = M.sets[setIndex];
 
-// FC 정하기 (?fc=이서연)
+// FC 정하기 (?fc=sjk)
 const fcKey = params.get('fc');
 const FC = (fcKey && FCS[fcKey]) ? FCS[fcKey] : null;
 
