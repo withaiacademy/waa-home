@@ -1,7 +1,7 @@
 /* 누리집 정비 알림 (2026-12-29 넣음)
    내리는 법: 아래 SHOW 를 false 로 바꿔 이 파일 하나만 다시 올리면 됩니다. */
 (function () {
-  var SHOW = true;
+  var SHOW = false;
   var KEY = 'waa-notice-202701-closed';
   if (!SHOW) return;
   /* 정비하는 동안에는 쪽에 원래 있던 알림(2026 파일럿 알림)을 띄우지 않습니다.
