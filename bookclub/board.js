@@ -35,6 +35,8 @@ const BOARD = {
   ],
   review: [],   /* 모임후기 */
   works:  [     /* 회원작품 */
+    { title:'더모아 더모아', text:'아침조회 트롯, 노랫말 영상입니다. 3분 41초.', by:'chris_park', date:'2026. 12. 31.', link:'https://waa.ai.kr/bookclub/deomoa_trot_lyric_720.mp4' },
+    { title:'우리단장 송주권', text:'더모아사업단 응원송, 노랫말 영상입니다. 3분 22초.', by:'chris_park', date:'2026. 12. 31.', link:'https://waa.ai.kr/bookclub/uridanjang_lyric_720.mp4' },
     { title:'어쩌다 새길', text:'노랫말 영상입니다. 2분 57초.', by:'chris_park', date:'2026. 12. 31.', link:'https://waa.ai.kr/bookclub/eojjeoda_saegil_lyric_720.mp4' },
     { title:'문풍지', text:'노랫말 영상입니다. 3분 6초.', by:'chris_park', date:'2026. 12. 31.', link:'https://waa.ai.kr/bookclub/munpungji_lyric_720.mp4' }
   ]
