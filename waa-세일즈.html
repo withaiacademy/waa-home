@@ -176,7 +176,7 @@ section[id],div[id]{scroll-margin-top:86px}
    2) 두 칸 안의 글은 그 칸을 끝까지 씁니다.
    3) 본문 문단은 양쪽 끝을 맞춥니다(책과 같은 편집). */
 .wrap .note,.hero-sub{max-width:none}
-.wrap .note,.hero-sub{text-align:justify;word-break:normal;line-break:normal;overflow-wrap:break-word}
+.wrap .note,.hero-sub{text-align:left;word-break:keep-all;line-break:normal;overflow-wrap:break-word}
 </style>
 <style>
 /* ── 이 페이지만의 것 ─────────────────────────
@@ -252,7 +252,7 @@ section[id],div[id]{scroll-margin-top:86px}
 .ba h3{font-size:1.02rem;font-weight:700;color:var(--ink-55);letter-spacing:-.01em}
 .ba>div.after h3{color:var(--coral)}
 .ba p{margin-top:12px;color:var(--ink-70);line-height:1.85;
-  text-align:justify;word-break:normal;overflow-wrap:break-word}
+  text-align:left;word-break:keep-all;overflow-wrap:break-word}
 @media (max-width:720px){ .ba{grid-template-columns:1fr} }
 
 /* 도입 절차 */
@@ -270,7 +270,7 @@ section[id],div[id]{scroll-margin-top:86px}
 /* 준법 — 어두운 칸의 목록 */
 .rules{margin-top:clamp(26px,3vw,36px);display:grid;gap:18px;max-width:880px}
 .rules li{position:relative;padding-left:22px;color:var(--paper-70);line-height:1.85;
-  text-align:justify;word-break:normal;overflow-wrap:break-word}
+  text-align:left;word-break:keep-all;overflow-wrap:break-word}
 .rules li::before{content:"";position:absolute;left:0;top:.75em;width:10px;height:3px;
   border-radius:2px;background:var(--amber)}
 .rules li b{color:var(--paper)}

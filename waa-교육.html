@@ -269,7 +269,7 @@ section[id],div[id]{scroll-margin-top:86px}
    2) 두 칸 안의 글은 그 칸을 끝까지 씁니다.
    3) 본문 문단은 양쪽 끝을 맞춥니다(책과 같은 편집). */
 .wrap .note,.hero-sub,.prose,.essay,.essay-head,.shot,.sign,.hole>p,.after,.book .say,.book .hand{max-width:none}
-.prose p,.essay p,.wrap .note,.hero-sub,.motto-close p,.three p,.after p,.book .hand,.hole>p,.hole ol li,.panel ul li,.subs p,.next p,.fork p{text-align:justify;word-break:normal;line-break:normal;overflow-wrap:break-word}
+.prose p,.essay p,.wrap .note,.hero-sub,.motto-close p,.three p,.after p,.book .hand,.hole>p,.hole ol li,.panel ul li,.subs p,.next p,.fork p{text-align:left;word-break:keep-all;line-break:normal;overflow-wrap:break-word}
 
 /* ── 안내 팝업 (2026 파일럿) ────────────────────
    닫으면 이번 방문 동안만 닫힙니다. 다음에 들어오시면 다시 뜹니다.
@@ -283,7 +283,7 @@ section[id],div[id]{scroll-margin-top:86px}
   padding:clamp(28px,4vw,42px);box-shadow:0 24px 60px rgba(27,31,42,.3)}
 .notice-box h2{margin-top:10px;font-size:clamp(1.3rem,2.6vw,1.72rem);font-weight:700;letter-spacing:-.028em;line-height:1.35}
 .notice-box p{margin-top:14px;color:var(--ink-70);line-height:1.85;
-  text-align:justify;word-break:normal;overflow-wrap:break-word}
+  text-align:left;word-break:keep-all;overflow-wrap:break-word}
 .notice-box .tail{margin-top:20px;padding-top:16px;border-top:1px solid var(--ink-14);
   font-size:.94rem;color:var(--ink-55)}
 .notice-act{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px}

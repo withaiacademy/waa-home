@@ -180,7 +180,7 @@ section[id],div[id]{scroll-margin-top:86px}
    2) 두 칸 안의 글은 그 칸을 끝까지 씁니다.
    3) 본문 문단은 양쪽 끝을 맞춥니다(책과 같은 편집). */
 .wrap .note,.hero-sub{max-width:none}
-.wrap .note,.hero-sub{text-align:justify;word-break:normal;line-break:normal;overflow-wrap:break-word}
+.wrap .note,.hero-sub{text-align:left;word-break:keep-all;line-break:normal;overflow-wrap:break-word}
 </style>
 <style>
 /* ── 이 페이지만의 것 ─────────────────── */
@@ -188,7 +188,7 @@ section[id],div[id]{scroll-margin-top:86px}
 /* 찾기 상자와 「전부 펼치기」. 좁은 화면에서는 저절로 접힙니다. */
 .qa-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:clamp(28px,3.4vw,44px)}
 .qa-search{display:flex;align-items:center;gap:12px;border:2px solid var(--ink);border-radius:8px;
-  padding:0 16px;flex:1 1 320px;max-width:540px}
+  padding:0 16px;flex:1 1 320px;min-width:0;max-width:min(540px,100%)}
 .qa-search svg{width:19px;height:19px;flex:0 0 auto;color:var(--ink-55)}
 .qa-search input{flex:1;border:0;background:none;font:inherit;color:inherit;padding:15px 0;outline:none;min-width:0}
 .qa-search input::placeholder{color:var(--ink-55)}
@@ -228,7 +228,7 @@ section[id],div[id]{scroll-margin-top:86px}
 .nav a.ask[aria-current="page"]{background:var(--coral)}
 
 /* 편집지침 04장 — 본문 문단은 양쪽 끝을 맞춥니다. */
-.qa-a{max-width:none;text-align:justify;word-break:normal;line-break:normal;overflow-wrap:break-word}
+.qa-a{max-width:none;text-align:left;word-break:keep-all;line-break:normal;overflow-wrap:break-word}
 
 @media (max-width:560px){
   .qa-toggle{flex:1 1 auto;text-align:center}
@@ -249,7 +249,7 @@ section[id],div[id]{scroll-margin-top:86px}
   padding:clamp(28px,4vw,42px);box-shadow:0 24px 60px rgba(27,31,42,.3)}
 .notice-box h2{margin-top:10px;font-size:clamp(1.3rem,2.6vw,1.72rem);font-weight:700;letter-spacing:-.028em;line-height:1.35}
 .notice-box p{margin-top:14px;color:var(--ink-70);line-height:1.85;
-  text-align:justify;word-break:normal;overflow-wrap:break-word}
+  text-align:left;word-break:keep-all;overflow-wrap:break-word}
 .notice-box .tail{margin-top:20px;padding-top:16px;border-top:1px solid var(--ink-14);
   font-size:.94rem;color:var(--ink-55)}
 .notice-act{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px}
