@@ -34,5 +34,8 @@ const BOARD = {
     { title:'『담론』', by:'신영복', text:'‘함께는 지혜다’의 소 무게 이야기가 실린 책입니다.' }
   ],
   review: [],   /* 모임후기 */
-  works:  []    /* 회원작품 */
+  works:  [     /* 회원작품 */
+    { title:'어쩌다 새길', text:'노랫말 영상입니다. 2분 57초.', by:'chris_park', date:'2026. 12. 31.', link:'https://waa.ai.kr/bookclub/eojjeoda_saegil_lyric_720.mp4' },
+    { title:'문풍지', text:'노랫말 영상입니다. 3분 6초.', by:'chris_park', date:'2026. 12. 31.', link:'https://waa.ai.kr/bookclub/munpungji_lyric_720.mp4' }
+  ]
 };
