@@ -284,6 +284,13 @@ section[id],div[id]{scroll-margin-top:86px}
 /* Q&A 단추 좌우 여백 — .nav a 의 padding 에 덮이지 않게 */
 @media (min-width:861px){ .nav a.ask{padding:10px 20px} }
 </style>
+<style>.skrow{display:grid;grid-template-columns:1fr 1fr;gap:24px 28px;margin-top:24px}
+.sk{display:flex;gap:14px;align-items:flex-start}
+.sk svg{flex:0 0 52px;width:52px;height:52px;fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;filter:url(#skr);overflow:visible}
+.sk .am{stroke:var(--amber)}.sk .co{stroke:var(--coral)}
+.sk b{display:block;font-weight:700;letter-spacing:-.02em}
+.sk p{margin-top:4px;font-size:.93rem;line-height:1.65;color:var(--ink-70);word-break:keep-all}
+@media(max-width:600px){.skrow{grid-template-columns:1fr;gap:20px}}</style>
 </head>
 <body>
 
@@ -443,7 +450,7 @@ section[id],div[id]{scroll-margin-top:86px}
     <div class="body-grid">
       <div class="prose">
         <p>늦었다고 생각한 적은 있어도, 못 하겠다고 생각한 적은 없습니다. 그림 한 장 그려 본 적 없던 제가 이제는 무언가를 만듭니다.</p>
-        <p>스무 해가 넘는 동안 강의를 했습니다. 리더십과 마케팅, 금융을 가르치는 내내 새로운 것을 어떻게 쉽게 풀어낼지가 늘 저의 과제였습니다. 그 앞에는 보험과 금융 현장이 있었습니다. 영업으로 시작해 교육을 맡고, 조직을 관리하는 자리까지 스물다섯 해를 보냈습니다.</p>
+        <p>스무 해가 넘는 동안 강의를 했습니다. 리더십과 마케팅, 금융을 가르치는 내내 새로운 것을 어떻게 쉽게 풀어낼지가 늘 저의 과제였습니다. 그 앞에는 금융 현장이 있었습니다. 영업으로 시작해 교육을 맡고, 조직을 관리하는 자리까지 스물다섯 해를 보냈습니다.</p>
         <p>강의실에서 가장 많이 들은 말이 있습니다. “AI를 쓰고는 있는데, 그걸로 뭘 만들어 본 적은 없어요. 어디서부터 어떻게 써야 할지 모르겠어요.” 그 말이 이 일을 시작하게 했습니다.</p>
         <p>원칙은 하나입니다. 오늘 배워 오늘 씁니다.</p>
       </div>
@@ -453,20 +460,13 @@ section[id],div[id]{scroll-margin-top:86px}
           <ul>
             <li>With AI Academy 대표 — AI 활용 교육과 컨설팅</li>
             <li>마케팅 도구 개발과 활용 교육 — 전자명함, 미니사이트, 홍보 카드</li>
-            <li>「찾아가는 시니어 디지털 스쿨」 시니어티처 (2026)</li>
-          </ul>
+            <li>북세통지기 — 책으로 세상과 소통하다</li>
+                      </ul>
         </div>
         <div class="panel" style="--k:var(--ink)">
           <h3>걸어온 길</h3>
-          <ul>
-            <li>DG5060 AI리더스클럽 — 중장년 AI 학습회 (2026)</li>
-            <li>세일즈 아카데미 운영 — 보험 영업 교육 (2024)</li>
-            <li>범어도서관 「도서관밖도서관」 TF팀장 (2023)</li>
-            <li>NH농협생명 대구AM지점장 · 단장 — 대구·경북 법인대리점 관리 총괄 <span style="white-space:nowrap">(2012–2020)</span></li>
-            <li>한화생명 본사 경쟁력향상팀 CM, 지점장 <span style="white-space:nowrap">(2006–2012)</span></li>
-            <li>ING생명 — 대구지점 FC, 강북본부 차장 <span style="white-space:nowrap">(2001–2006)</span></li>
-            <li>경북대학교 전자공학과 졸업</li>
-          </ul>
+          <svg width="0" height="0" style="position:absolute"><defs><filter id="skr"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter></defs></svg>
+<div class="skrow"><div class="sk"><svg viewBox="0 0 64 64"><path d="M4 14 C 14 8, 24 8, 32 14 V 50 C 24 44, 14 44, 4 50 Z"/><path d="M60 14 C 50 8, 40 8, 32 14 V 50 C 40 44, 50 44, 60 50 Z"/><path class="am" d="M11 22 h14 M11 29 h14 M39 22 h14 M39 29 h14"/></svg><div><b>독서회</b><p>고교 시절부터 지금까지. 쉬어 간 때도 있었지만, 기회가 닿으면 독서회에 참여했습니다.</p></div></div><div class="sk"><svg viewBox="0 0 64 64"><path d="M3 54 L22 20 L32 36 L42 12 L61 54 Z"/><path class="co" d="M42 40 c-3 -6 -11 -3 -9 3 c1 4 5 6 9 9 c4 -3 8 -5 9 -9 c2 -6 -6 -9 -9 -3 z"/></svg><div><b>등산과 봉사</b><p>산을 좋아해 지금도 등산을 즐깁니다. 봉사는 평생 마음에 두고 있습니다.</p></div></div><div class="sk"><svg viewBox="0 0 64 64"><circle cx="20" cy="20" r="9"/><path d="M4 60 c0 -22 32 -22 32 0"/><path class="am" d="M36 8 h24 v18 h-14 l-6 7 v-7 h-4 z"/></svg><div><b>강의</b><p>리더십, 마케팅, 금융, 그리고 AI와 디지털 리터러시를 강의해 왔습니다.</p></div></div><div class="sk"><svg viewBox="0 0 64 64"><path d="M32 12 L60 26 L32 40 L4 26 Z"/><path d="M16 33 v12 c8 8 24 8 32 0 v-12"/><path class="am" d="M60 26 v16 M60 46 v4"/></svg><div><b>배움</b><p>능인고등학교 보리수독서회, 경북대학교 전자공학과.</p></div></div></div>
         </div>
       </div>
     </div>
@@ -484,6 +484,7 @@ section[id],div[id]{scroll-margin-top:86px}
       <div class="panel" style="--k:var(--amber)">
         <h3>이웃과 함께한 일</h3>
         <ul>
+          <li>성요셉재활원 봉사 (2000년대 초반)</li>
           <li>한국크리스토퍼리더십 봉사 강사 스물두 해 <span style="white-space:nowrap">(2002–2024)</span></li>
           <li>유니세프 정기후원 — 2021년 스무 해 감사장</li>
           <li>중장년내일센터 중장년 서포터즈 4기 (2025)</li>
