@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko">
-<!-- 북세통 홈페이지 v17 (2026-12-30) -->
+<!-- 북세통 홈페이지 v18 (2026-12-31) -->
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -379,6 +379,8 @@ details p{padding:0 40px 22px 0;color:var(--soft)}
 #f-list .cmts{margin-top:16px;padding:2px 0 2px 18px;border-left:3px solid var(--line)}#f-list .cmts ul{margin:0;padding:0;list-style:none}
 #f-list .cmts li{padding:12px 0;border-top:1px dashed #CFC4AC}#f-list .cmts li:first-child{border-top:0;padding-top:6px}#f-list .cmts p{font-size:17px}
 #f-list .ccount{font:700 16px/1.5 var(--sans);color:var(--mute)}#f-list .cmts .more{margin:4px 0 2px;padding:6px 0;min-height:44px;border:0;background:none;color:var(--inju);font:700 17px/1.4 var(--sans);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+#f-list .ctog{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 2px;border:0;background:none;color:var(--soft);font:700 16px/1.4 var(--sans);cursor:pointer}#f-list .ctog:hover{color:var(--inju)}#f-list .ctog i{font-style:normal;font-size:14px}
+#f-list .cmts.shut,#f-list .cmts.zero{margin-top:6px;padding:0;border-left:0}#f-list .cmts.zero .ctog{color:var(--mute);font-weight:600;text-decoration:underline;text-decoration-color:#B9AD92;text-underline-offset:4px}
 #f-list .cbtn{margin-top:10px;min-height:46px;padding:6px 18px;font-size:17px}
 #f-list .reply{margin-top:12px;padding:18px;background:var(--deep);border-radius:3px}#f-list .reply label{display:block;margin-top:12px;font-weight:700}#f-list .reply label:first-child{margin-top:0}
 #f-list .reply small{font:500 15px/1.5 var(--sans);color:var(--soft)}#f-list .reply input{display:block;width:100%;max-width:320px;margin-top:6px;padding:12px 15px;border:1.5px solid #9C8F73;border-radius:4px;background:#fff;color:var(--muk);font:400 18px/1.5 var(--sans)}
@@ -582,23 +584,27 @@ const store=BOARD_API?(()=>{const ask=async(m,b,q='')=>{let r;try{r=await fetch(
     edit:async(id,pw,text)=>{const p=one(id,pw);if(!p)return bad;p.text=text;p.edited=Date.now();keep();return {ok:true,state:'on'};},
     del:async(id,pw)=>{if(!one(id,pw))return bad;a=a.filter(x=>x.id!==id&&x.parent!==id);keep();return {ok:true};}};})();
 $('f-demo').hidden=!!BOARD_API;
-let posts=[],act=null,guard='',cw=null,fw=null,nick='';const opened=new Set(),SHOW=3;
+let posts=[],act=null,guard='',cw=null,fw=null,nick='';const opened=new Set(),shown=new Set(),SHOW=3;
 const when=t=>{const d=new Date(t);return `${d.getFullYear()}. ${d.getMonth()+1}. ${d.getDate()}. ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;};
 const linked=t=>esc(t).replace(/https?:\/\/[^\s<>"'「」『』()]+/g,u=>`<a href="${u}" target="_blank" rel="noopener noreferrer nofollow ugc">${u}</a>`);
 const PWL='<label class="pwline">비밀번호<input type="password" maxlength="40" autocomplete="off"></label>';
 /* 글 한 편이나 댓글 하나 — w는 '글' 또는 '댓글' */
 const body=(p,w)=>{const on=act&&act.id===p.id?act.do:'';
   if(on==='edit')return `<textarea aria-label="${w} 고치기" maxlength="${w==='글'?1000:300}">${esc(p.text)}</textarea>${PWL}<p class="oops" role="alert" hidden></p><div class="own"><button class="btn ink" data-do="save">고친 ${w} 올리기</button><button class="btn" data-do="stop">그만두기</button></div>`;
-  return `<p>${linked(p.text)}</p><div class="meta"><small>${p.staff?'<span class="staff">지기</span>':''}<b>${esc(p.name)}</b> · ${when(p.at)}${p.edited?' · 고침':''}</small>${on==='del'||p.staff?'':'<div class="own quiet"><button data-do="edit">고치기</button><button data-do="del">지우기</button></div>'}</div>${on==='del'?`${PWL}<p class="oops" role="alert" hidden></p><div class="own"><button class="btn ink" data-do="wipe">이 ${w} 지우기</button><button class="btn" data-do="stop">그만두기</button></div>`:''}`;};
+  return `<p>${linked(p.text)}</p><div class="meta"><small>${p.staff?'<span class="staff">지기</span>':''}<b>${esc(p.name)}</b> · ${when(p.at)}${p.edited?' · 고침':''}</small>${on==='del'||(p.staff&&w==='글')?'':`<div class="own quiet">${w==='댓글'?'<button data-do="re">답글</button>':''}${p.staff?'':'<button data-do="edit">고치기</button><button data-do="del">지우기</button>'}</div>`}</div>${on==='del'?`${PWL}<p class="oops" role="alert" hidden></p><div class="own"><button class="btn ink" data-do="wipe">이 ${w} 지우기</button><button class="btn" data-do="stop">그만두기</button></div>`:''}`;};
 const REPLY=`<div class="reply"><label>별명<input class="rn" type="text" maxlength="20" autocomplete="off"></label><label>댓글<textarea class="rt" maxlength="300"></textarea></label>
   <label>비밀번호 <small>네 자 이상. 댓글을 고치거나 지울 때 씁니다</small><input class="rp" type="password" maxlength="40" autocomplete="new-password"></label><div class="rg"></div>
   <p class="oops" role="alert" hidden></p><div class="own"><button class="btn ink" data-do="send">댓글 올리기</button><button class="btn" data-do="stop">그만두기</button></div></div>`;
 const talk=p=>{const cs=p.comments||[],cut=opened.has(p.id)||cs.length<=SHOW?0:cs.length-SHOW,mine=act&&act.do==='reply'&&act.id===p.id;
-  return `<div class="cmts">${cs.length?`<p class="ccount">댓글 ${cs.length}</p>`:''}${cut?`<button class="more" data-do="all">앞의 댓글 ${cut}개 더 보기</button>`:''}${cs.length?`<ul>${cs.slice(cut).map(c=>`<li data-id="${c.id}">${body(c,'댓글')}</li>`).join('')}</ul>`:''}
+  /* 댓글은 접어 두고, 누르면 펼칩니다. 댓글을 쓰거나 고치는 중이면 펼친 채로 둡니다 */
+  const busy=mine||(act&&cs.some(c=>c.id===act.id)),open=shown.has(p.id)||busy;
+  if(!cs.length&&!mine)return `<div class="cmts zero"><button class="ctog" data-do="reply">댓글 달기</button></div>`;
+  if(!open)return `<div class="cmts shut"><button class="ctog" data-do="show" aria-expanded="false">댓글 보기 <i aria-hidden="true">▾</i></button></div>`;
+  return `<div class="cmts">${cs.length?`<button class="ctog" data-do="hide" aria-expanded="true">댓글 접기 <i aria-hidden="true">▴</i></button>`:''}${cut?`<button class="more" data-do="all">앞의 댓글 ${cut}개 더 보기</button>`:''}${cs.length?`<ul>${cs.slice(cut).map(c=>`<li data-id="${c.id}">${body(c,'댓글')}</li>`).join('')}</ul>`:''}
   ${mine?REPLY:`<button class="btn cbtn" data-do="reply">댓글 달기</button>`}</div>`;};
 const draw=()=>{if(cw!==null&&window.turnstile){try{turnstile.remove(cw);}catch(e){}}cw=null;
   $('f-list').innerHTML=posts.map(p=>`<li data-id="${p.id}">${body(p,'글')}${talk(p)}</li>`).join('');
-  const r=$('f-list').querySelector('.reply');if(r){r.querySelector('.rn').value=nick||$('f-name').value.trim();if(guard&&window.turnstile){try{cw=turnstile.render(r.querySelector('.rg'),{sitekey:guard,language:'ko',size:'flexible'});}catch(e){}}}};
+  const r=$('f-list').querySelector('.reply');if(r){r.querySelector('.rn').value=nick||$('f-name').value.trim();if(act&&act.to)r.querySelector('.rt').value=act.to+' 님, ';if(guard&&window.turnstile){try{cw=turnstile.render(r.querySelector('.rg'),{sitekey:guard,language:'ko',size:'flexible'});}catch(e){}}}};
 const load=async more=>{const r=await store.list(more?posts[posts.length-1].id:0);
   if(!r.ok){$('f-none').textContent=r.msg;return;}
   $('f-none').textContent='책을 사랑하시는 분들의 소통공간입니다. 작은 관심과 격려가 큰 힘이 됩니다.';posts=more?posts.concat(r.posts):r.posts;$('f-more').hidden=!r.more;act=null;draw();
@@ -628,6 +634,9 @@ $('freeForm').addEventListener('submit',async e=>{e.preventDefault();const name=
 $('f-list').addEventListener('click',async e=>{const b=e.target.closest('[data-do]');if(!b)return;const l=b.closest('li'),id=+l.dataset.id,k=b.dataset.do,w=l.parentElement.closest('li')?'댓글':'글';
   if(k==='stop'){act=null;draw();return;}
   if(k==='all'){opened.add(id);draw();return;}
+  if(k==='show'){shown.add(id);draw();const u=$('f-list').querySelector(`li[data-id="${id}"] .ctog`);if(u)u.focus();return;}
+  if(k==='hide'){shown.delete(id);if(act&&act.do==='reply'&&act.id===id)act=null;draw();const u=$('f-list').querySelector(`li[data-id="${id}"] .ctog`);if(u)u.focus();return;}
+  if(k==='re'){const top=l.parentElement.closest('li'),pid=+top.dataset.id,c=(posts.find(p=>p.id===pid)?.comments||[]).find(c=>c.id===id);act={id:pid,do:'reply',to:c?c.name:''};shown.add(pid);draw();const x=$('f-list').querySelector(`li[data-id="${pid}"] .reply`),rt=x.querySelector('.rt');x.scrollIntoView({block:'nearest'});(x.querySelector('.rn').value?rt:x.querySelector('.rn')).focus();rt.setSelectionRange(rt.value.length,rt.value.length);return;}
   if(k==='edit'||k==='del'||k==='reply'){act={id,do:k};draw();const x=$('f-list').querySelector(`li[data-id="${id}"]`);(k==='reply'?x.querySelector(x.querySelector('.rn').value?'.rt':'.rn'):x.querySelector('textarea,input')).focus();return;}
   if(k==='send'){const f=l.querySelector('.reply'),name=f.querySelector('.rn').value.trim(),text=f.querySelector('.rt').value.trim(),pw=f.querySelector('.rp').value;
     const bad=(m,el)=>{const o=f.querySelector('.oops');o.textContent=m;o.hidden=false;tell('댓글이 아직 올라가지 않았습니다',m,el);};
@@ -635,7 +644,7 @@ $('f-list').addEventListener('click',async e=>{const b=e.target.closest('[data-d
     const token=guard&&window.turnstile&&cw!==null?turnstile.getResponse(cw):'';if(guard&&!token)return bad('댓글 아래의 '+WAIT,b);
     b.disabled=true;const r=await store.add({name,text,pw,parent:id,token});b.disabled=false;
     if(!r.ok){if(guard&&window.turnstile&&cw!==null)turnstile.reset(cw);const twin=/^같은/.test(r.msg);if(twin){const o=f.querySelector('.oops');o.textContent='이미 받은 댓글입니다.';o.hidden=false;return tell('이미 받은 댓글입니다','한 번만 다셔도 됩니다. 댓글이 보이지 않으면 북세통지기의 확인을 기다리는 댓글일 수 있습니다.',f.querySelector('.rt'));}return bad(r.msg,f.querySelector('.rt'));}
-    nick=name;opened.add(id);if(r.state==='hold')tell('댓글을 잘 받았습니다',held(text,'댓글'));$('f-say').textContent=r.state==='hold'?'댓글을 잘 받았습니다. '+held(text,'댓글'):'댓글을 달았습니다.';await refresh();return;}
+    nick=name;opened.add(id);shown.add(id);if(r.state==='hold')tell('댓글을 잘 받았습니다',held(text,'댓글'));$('f-say').textContent=r.state==='hold'?'댓글을 잘 받았습니다. '+held(text,'댓글'):'댓글을 달았습니다.';await refresh();return;}
   const pw=l.querySelector('input').value,oops=m=>{const o=l.querySelector('.oops');o.textContent=m;o.hidden=false;tell(k==='wipe'?`${w}을 지우지 못했습니다`:`${w}을 고치지 못했습니다`,m,l.querySelector(/비밀번호/.test(m)?'input':'textarea,input'));};
   if(!pw){oops(`${w}을 올릴 때 정한 비밀번호를 적어 주십시오.`);return;}
   b.disabled=true;let r,v='';
