@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko">
-<!-- 북세통 홈페이지 v21 (2027-01-01) -->
+<!-- 북세통 홈페이지 v22 (2027-01-01) -->
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -41,8 +41,15 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <style>
-/* 줄 맞춤 기준(2027-01-01, WAA 누리집·책과 같음): 여러 줄 본문 문단만 양쪽 끝 맞춤. 짧은 글은 왼쪽 맞춤, 낱말 단위 줄바꿈 */
-.human p,.wise .in>div>p,.keeper p:not(.who),.ease>div>p{text-align:justify;word-break:break-all;line-break:strict}
+/* 줄 맞춤 기준(2027-01-01, 책·WAA 누리집과 같음. v22부터 누리집 전체)
+   문장으로 된 글(문단, 설명 글, 문답의 답, 공지, 게시판 글)은 양쪽 끝 맞춤 — 한 줄이면 왼쪽 맞춤과 똑같이 보이고, 여러 줄이 되면(휴대전화) 오른쪽 끝이 가지런해짐.
+   제목, 단추, 날짜·장소·이름 같은 짧은 글, 짧은 목록, 가운데 맞춘 글은 왼쪽(또는 가운데) 그대로, 낱말 단위 줄바꿈. */
+main p,.ease ol span,.rules li .tx{text-align:justify;word-break:break-all;line-break:strict}
+.ease ol span,.rules li b,.rules li .tx{display:block}
+main .mark .sub,main .keeper .who,main .house dd p,main .src{text-align:start;word-break:keep-all;line-break:auto}
+main .say b{white-space:normal;word-break:keep-all}
+.rules .nb{white-space:nowrap}
+main .appbar p{text-align:center;word-break:keep-all;line-break:auto}
 </style>
 </head>
 <body>
@@ -586,9 +593,9 @@ $('townPick').addEventListener('change',e=>{const [s,g]=e.target.value.split('/'
 $('mapBack').addEventListener('click',()=>view(!inDg));
 go(town[0]?town[0].sido:'대구');
 const RULES=(typeof BOARD==='undefined'?{}:BOARD).rules||[];
-$('rules').hidden=!RULES.length;$('rules').innerHTML=`<summary><span>공지</span>북세통 홈페이지를 함께 쓰는 약속</summary><ol>${RULES.map(x=>{const [a,b]=x.split('|');return `<li><b>${esc(a)}</b>${b?'<br>'+esc(b):''}</li>`;}).join('')}</ol><p class="keepnote">게시판에는 별명과 글이 보관됩니다. 도배를 막으려고 접속 정보를 알아볼 수 없게 바꾸어 하루 동안만 둡니다.</p>`;
+$('rules').hidden=!RULES.length;$('rules').innerHTML=`<summary><span>공지</span>북세통 홈페이지를 함께 쓰는 약속</summary><ol>${RULES.map(x=>{const [a,b]=x.split('|');return `<li><b>${esc(a)}</b>${b?'<span class="tx">'+esc(b).replace(/[a-z0-9-]+(\.[a-z0-9-]+)+(\/[a-z0-9\/._-]*)?/gi,'<span class="nb">$&</span>')+'</span>':''}</li>`;}).join('')}</ol><p class="keepnote">게시판에는 별명과 글이 보관됩니다. 도배를 막으려고 접속 정보를 알아볼 수 없게 바꾸어 하루 동안만 둡니다.</p>`;
 const APPN=(typeof BOARD==='undefined'?{}:BOARD).app||[];
-$('appnote').hidden=!APPN.length;$('appnote').innerHTML=`<summary><span>공지</span>북세통 앱 설치 방법</summary><ol>${APPN.map(x=>{const [a,b]=x.split('|');return `<li><b>${esc(a)}</b>${b?'<br>'+esc(b):''}</li>`;}).join('')}</ol><p class="keepnote"><button class="btn ink" type="button" data-app>북세통 앱 설치</button></p>`;
+$('appnote').hidden=!APPN.length;$('appnote').innerHTML=`<summary><span>공지</span>북세통 앱 설치 방법</summary><ol>${APPN.map(x=>{const [a,b]=x.split('|');return `<li><b>${esc(a)}</b>${b?'<span class="tx">'+esc(b).replace(/[a-z0-9-]+(\.[a-z0-9-]+)+(\/[a-z0-9\/._-]*)?/gi,'<span class="nb">$&</span>')+'</span>':''}</li>`;}).join('')}</ol><p class="keepnote"><button class="btn ink" type="button" data-app>북세통 앱 설치</button></p>`;
 /* 자유게시판 — 올리기 · 고치기 · 지우기 · 댓글
    BOARD_API가 비어 있으면 시안(이 기기에만 저장), 주소가 있으면 실제 게시판입니다. */
 const BOARD_API='api';
