@@ -246,6 +246,12 @@ article[id]{scroll-margin-top:96px}
 .inbook .ttl{font-weight:600;font-size:1.04rem;line-height:1.5}
 .inbook .open{margin-top:0}.inbook .open a{text-decoration:none}
 @media(max-width:640px){.inbook .row{grid-template-columns:1fr auto;gap:2px 14px}.inbook .row.head{display:none}.inbook .cat{grid-column:1;font-size:.86rem}.inbook .ttl{grid-column:1}.inbook .open{grid-column:2;grid-row:1/span 2}}
+/* 카드 아래 단추: 같은 너비 두 칸, 옆 카드와 시작 높이 맞춤 */
+@supports(grid-template-rows:subgrid){.work{display:grid;grid-template-rows:subgrid;grid-row:span 5;row-gap:0;align-content:start}.work .shot{grid-row:1}.work h3{grid-row:2}.work>p{grid-row:3}.work .mask{grid-row:4}.work .open{grid-row:5;align-self:start}.works:not(:has(.mask)) .work{grid-row:span 4}.works:not(:has(.mask)) .work .open{grid-row:4}}
+.work .open{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.work .open a{justify-content:space-between;border:1px solid var(--ink-14);box-shadow:none;border-radius:8px;padding:10px 12px;background:#fff}
+.jump a{border:1px solid var(--ink-14);border-radius:8px;background:#fff;padding:10px 18px}
+.glance{border:1px solid var(--ink-14);background:#fff}.glance[open]{border-color:var(--ink)}
 </style>
 </head>
 <body>
