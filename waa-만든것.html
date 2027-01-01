@@ -234,6 +234,18 @@ article[id]{scroll-margin-top:96px}
 }
 /* Q&A 단추 좌우 여백 — .nav a 의 padding 에 덮이지 않게 */
 @media (min-width:861px){ .nav a.ask{padding:10px 20px} }
+@media(min-width:1000px){.works.two.tri{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.soonline{margin-top:clamp(26px,3vw,38px);padding:18px 20px;border:1px dashed var(--ink-14);border-radius:10px;color:var(--ink-55);font-weight:600}
+.open a{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--ink-14);border-radius:10px;background:#fff;box-shadow:0 1px 2px rgba(22,24,43,.06);padding:8px 12px 8px 14px}
+.open a::after{content:"";flex:none;width:6px;height:6px;border-top:2px solid var(--coral);border-right:2px solid var(--coral);transform:rotate(45deg);transition:border-color .15s}
+.open a:hover::after{border-color:var(--paper)}
+.inbook{margin-top:clamp(30px,3.6vw,46px);border-top:2px solid var(--ink)}
+.inbook .row{display:grid;grid-template-columns:minmax(150px,220px) 1fr auto;gap:8px 24px;align-items:center;padding:16px 4px;border-bottom:1px solid var(--ink-14)}
+.inbook .row.head{padding:10px 4px;font-size:.88rem;font-weight:700;color:var(--ink-55)}
+.inbook .cat{font-weight:700;font-size:.95rem;color:var(--ink-70)}
+.inbook .ttl{font-weight:600;font-size:1.04rem;line-height:1.5}
+.inbook .open{margin-top:0}.inbook .open a{text-decoration:none}
+@media(max-width:640px){.inbook .row{grid-template-columns:1fr auto;gap:2px 14px}.inbook .row.head{display:none}.inbook .cat{grid-column:1;font-size:.86rem}.inbook .ttl{grid-column:1}.inbook .open{grid-column:2;grid-row:1/span 2}}
 </style>
 </head>
 <body>
@@ -272,15 +284,21 @@ article[id]{scroll-margin-top:96px}
       <span>설명은 짧게 하고,</span>
       <span>만든 것을 펼쳐 놓습니다.</span>
     </h1>
-    <p class="hero-sub rise d2">AI와 함께 만든 것을 다섯 갈래로 모았습니다. 눌러서 직접 열어 보실 수 있습니다. 지금은 대표가 만든 것이 놓여 있고, 과정을 마치신 분들의 것도 이 자리에 놓을 예정입니다.</p>
+    <p class="hero-sub rise d2">AI와 함께 만든 것을 모았습니다. 맨 위에는 책 『나도 한다, AI』의 실습에 쓴 자료를, 그 아래에는 그 밖의 것을 다섯 갈래로 놓았습니다. 눌러서 직접 열어 보실 수 있습니다. 지금은 대표가 만든 것이 놓여 있고, 과정을 마치신 분들의 것도 이 자리에 놓을 예정입니다.</p>
     <div class="jump rise d3">
-      <a href="#tools">마케팅 도구</a><a href="#marks">상표와 로고</a><a href="#reels">영상</a><a href="#plans">기획안</a><a href="#papers">글과 문서</a>
+      <a href="#inbook">책 속 실습 자료</a><a href="#tools">마케팅 도구</a><a href="#marks">상표와 로고</a><a href="#reels">영상</a><a href="#plans">기획안</a><a href="#papers">글과 문서</a>
     </div>
 
     <details class="glance rise d3">
       <summary><span>한눈에 보기</span><i aria-hidden="true"></i></summary>
       <div class="glance-in">
         <p class="glance-by">만든 이 — 박근오, 그리고 AI(Claude · ChatGPT · Gemini). 2026년.</p>
+        <div class="g-group">
+          <p class="g-kind"><a href="#inbook">책 속 실습 자료</a></p>
+          <ul>
+            <li><a href="#inbook">책 속 실습 자료에 올라간 것</a><span>『나도 한다, AI』의 실습 열 가지에 쓴 자료</span></li>
+          </ul>
+        </div>
         <div class="g-group">
           <p class="g-kind"><a href="#tools">마케팅 도구</a></p>
           <ul>
@@ -292,7 +310,6 @@ article[id]{scroll-margin-top:96px}
           <p class="g-kind"><a href="#marks">상표와 로고</a></p>
           <ul>
             <li><a href="#w-waa">WAA 상표 견본</a><span>AI 교육과 학습동아리의 이름표</span></li>
-            <li><a href="#w-bst">북세통 상표 견본</a><span>독서모임과 책 펴내는 일의 이름표</span></li>
             <li><a href="#w-seal">복짓는 사람 낙관</a><span>대표 개인의 도장</span></li>
           </ul>
         </div>
@@ -305,21 +322,41 @@ article[id]{scroll-margin-top:96px}
         <div class="g-group">
           <p class="g-kind"><a href="#plans">기획안</a></p>
           <ul>
-            <li><a href="#w-candle">영남 캔들 토크 페스티벌 제안서</a><span>행사 · 지역 언론사와 함께 열자고 낸 제안</span></li>
+            <li><a href="#plans">영남 캔들 토크 페스티벌 제안서</a><span>행사 · 지역 언론사와 함께 열자고 낸 제안</span></li>
           </ul>
         </div>
         <div class="g-group">
           <p class="g-kind"><a href="#papers">글과 문서</a></p>
           <ul>
             <li><a href="#w-book">『나도 한다, AI』 차례와 프롤로그, 1장</a><span>AI가 처음인 중장년의 길잡이 책</span></li>
-            <li><a href="#w-taebaek">『태백산맥』 인물 정리</a><span>독서모임에서 펴 놓고 이야기하는 자료</span></li>
             <li><a href="#w-poem">시화 「바람이 인연을 스치면」</a><span>자작시에 어울리는 사진을 AI와 골라 붙임</span></li>
-            <li><a href="#w-eval">템플스테이 운영평가 관리표</a><span>글로 된 기준을 실무자가 쓰는 표로 바꿈</span></li>
             <li><a href="#w-apply">입사지원서 견본</a><span>AI와 함께 쓰는 지원 서류의 본보기</span></li>
           </ul>
         </div>
       </div>
     </details>
+  </div>
+</section>
+
+<div class="shoulder"><div class="wrap"><b style="--seg:var(--coral)"></b><b style="--seg:var(--amber)"></b></div></div>
+<section class="chapter" id="inbook">
+  <div class="wrap">
+    <p class="kind" style="--k:var(--coral)">책 속 실습 자료</p>
+    <p class="lead"><span>책 속 실습 자료에 올라간 것</span></p>
+    <p class="note">책 2부의 실습 열 가지에 쓴 자료입니다. 단추를 누르시면 「책 속 실습 자료」 화면의 그 자리로 갑니다.</p>
+      <div class="inbook">
+        <div class="row head"><span>분류</span><span>제목</span><span>열기</span></div>
+        <div class="row"><span class="cat">실습 1 · AI와 마주 앉기</span><span class="ttl">내 경험 노트 양식</span><div class="open"><a href="/book/#p1">보기</a></div></div>
+        <div class="row"><span class="cat">실습 2 · 글쓰기</span><span class="ttl">시 「내관지」와 「강」, 시를 고쳐 쓴 과정</span><div class="open"><a href="/book/#p2">보기</a></div></div>
+        <div class="row"><span class="cat">실습 3 · 이미지</span><span class="ttl">시화, 북세통 로고 세트, 홍보 3단 브로셔</span><div class="open"><a href="/book/#p3">보기</a></div></div>
+        <div class="row"><span class="cat">실습 4 · 음악과 음성</span><span class="ttl">내 목소리 녹음, 「내관지」 낭송, 노래 「강은 이름을 품는다」</span><div class="open"><a href="/book/#p4">보기</a></div></div>
+        <div class="row"><span class="cat">실습 5 · 영상</span><span class="ttl">영상 두 편, 릴스 세 편</span><div class="open"><a href="/book/#p5">보기</a></div></div>
+        <div class="row"><span class="cat">실습 6 · 글다듬기</span><span class="ttl">입사지원서 양식</span><div class="open"><a href="/book/#p6">보기</a></div></div>
+        <div class="row"><span class="cat">실습 7 · 기획서</span><span class="ttl">영남 캔들 토크 페스티벌 제안서, 이야기 책자 맛보기</span><div class="open"><a href="/book/#p7">보기</a></div></div>
+        <div class="row"><span class="cat">실습 8 · 강의자료</span><span class="ttl">도량 안내 세 가지, 『태백산맥』 인물 관계도</span><div class="open"><a href="/book/#p8">보기</a></div></div>
+        <div class="row"><span class="cat">실습 9 · 나를 알리는 3종 세트</span><span class="ttl">전자명함, 미니사이트, 홍보카드 세 벌</span><div class="open"><a href="/book/#p9">보기</a></div></div>
+        <div class="row"><span class="cat">실습 10 · AI에게 맡기기</span><span class="ttl">정산 장부, 템플스테이 운영평가 관리표</span><div class="open"><a href="/book/#p10">보기</a></div></div>
+      </div>
   </div>
 </section>
 
@@ -330,7 +367,7 @@ article[id]{scroll-margin-top:96px}
     <p class="kind" style="--k:var(--amber)">마케팅 도구</p>
     <p class="lead"><span>종이 명함 한 장을</span><span>주소 하나로 바꿨습니다.</span></p>
     <p class="note">전자명함, 미니사이트, 홍보카드를 한 묶음으로 만듭니다. 카카오톡으로 주소 하나를 보내면 받는 분이 전화, 문자, 연락처 저장까지 한 화면에서 하십니다. 보험 영업을 하시는 두 분께 만들어 드린 것과, 한 사찰을 두고 혼자 만들어 본 것을 놓았습니다.</p>
-    <div class="works two">
+    <div class="works two tri">
       <article id="w-hanwha" class="work" style="--k:var(--amber)">
         <a class="shot" href="made/hanwha/card.html" target="_blank" rel="noopener"><img src="made/img/thumb-hanwha.jpg" alt="한화생명금융서비스 · 수석팀장 화면" loading="lazy"></a>
         <h3>한화생명금융서비스 · 수석팀장</h3>
@@ -363,18 +400,12 @@ article[id]{scroll-margin-top:96px}
     <p class="kind" style="--k:var(--coral)">상표와 로고</p>
     <p class="lead"><span>이름에 얼굴을 입혔습니다.</span></p>
     <p class="note">상표 출원에 쓰려고 만든 견본과, 글 끝에 찍는 낙관입니다.</p>
-    <div class="works">
+    <div class="works two">
       <article id="w-waa" class="work" style="--k:var(--amber)">
         <a class="shot fit" href="made/img/waa-mark-1.jpg" target="_blank" rel="noopener"><img src="made/img/thumb-waa-mark-1.jpg" alt="WAA 상표 견본 화면" loading="lazy"></a>
         <h3>WAA 상표 견본</h3>
         <p>With AI Academy의 표장입니다. 기본형과 응용형을 한 장에 담았습니다.</p>
         <div class="open"><a href="made/img/waa-mark-1.jpg" target="_blank" rel="noopener">크게 보기</a></div>
-      </article>
-      <article id="w-bst" class="work" style="--k:var(--coral)">
-        <a class="shot fit" href="made/img/bookseitong-1.jpg" target="_blank" rel="noopener"><img src="made/img/thumb-bookseitong-1.jpg" alt="북세통 상표 견본 화면" loading="lazy"></a>
-        <h3>북세통 상표 견본</h3>
-        <p>「북세통」의 표장 시안 세 가지를 견주어 놓았습니다.</p>
-        <div class="open"><a href="made/img/bookseitong-1.jpg" target="_blank" rel="noopener">첫째 장</a><a href="made/img/bookseitong-2.jpg" target="_blank" rel="noopener">둘째 장</a></div>
       </article>
       <article id="w-seal" class="work" style="--k:var(--ink)">
         <a class="shot fit" href="made/img/nakgwan-1.jpg" target="_blank" rel="noopener"><img src="made/img/thumb-nakgwan-1.jpg" alt="복짓는 사람 낙관 화면" loading="lazy"></a>
@@ -392,23 +423,9 @@ article[id]{scroll-margin-top:96px}
   <div class="wrap">
     <p class="kind" style="--k:var(--ink)">영상</p>
     <p class="lead"><span>일 분 남짓한 이야기 세 편입니다.</span></p>
-    <p class="note">세로 화면에 맞춘 짧은 영상입니다. 음악은 무료 음원을 썼습니다. 가운데를 누르시면 재생됩니다.</p>
-    <div class="reels">
-      <article class="reel">
-        <video controls playsinline preload="none" poster="made/video/reel-1.jpg"><source src="made/video/reel-1.mp4" type="video/mp4"></video>
-        <h3>아이들 키를 키웁니다</h3>
-        <p>1분 13초</p>
-      </article>
-      <article class="reel">
-        <video controls playsinline preload="none" poster="made/video/reel-2.jpg"><source src="made/video/reel-2.mp4" type="video/mp4"></video>
-        <h3>열두 줄</h3>
-        <p>1분 24초</p>
-      </article>
-      <article class="reel">
-        <video controls playsinline preload="none" poster="made/video/reel-3.jpg"><source src="made/video/reel-3.mp4" type="video/mp4"></video>
-        <h3>시간이라는 자본</h3>
-        <p>54초</p>
-      </article>
+    <p class="note">세로 화면에 맞춘 짧은 영상입니다. 음악은 무료 음원을 썼습니다.</p>
+    <div class="inbook">
+      <div class="row"><span class="cat">실습 5 · 영상</span><span class="ttl">릴스 세 편 · 아이들 키를 키웁니다, 열두 줄, 시간이라는 자본</span><div class="open"><a href="/book/#p5">보기</a></div></div>
     </div>
   </div>
 </section>
@@ -420,13 +437,8 @@ article[id]{scroll-margin-top:96px}
     <p class="kind" style="--k:var(--amber)">기획안</p>
     <p class="lead"><span>생각을 문서로 옮겼습니다.</span></p>
     <p class="note">떠오른 구상을 받는 분이 바로 검토하실 수 있는 문서로 만들었습니다.</p>
-    <div class="works">
-      <article id="w-candle" class="work" style="--k:var(--ink)">
-        <a class="shot" href="made/doc/candle-talk-proposal.pdf" target="_blank" rel="noopener"><img src="made/img/thumb-candle.jpg" alt="영남 캔들 토크 페스티벌 공동 개최 제안서 화면" loading="lazy"></a>
-        <h3>영남 캔들 토크 페스티벌 공동 개최 제안서</h3>
-        <p>시민이 자기 삶의 이야기를 무대에서 들려주는 말하기 축제를 지역 언론사에 제안하는 글입니다. 공익을 위해 쓴 제안이니, 필요하신 곳에서 가져다 쓰셔도 좋습니다.</p>
-        <div class="open"><a href="made/doc/candle-talk-proposal.pdf" target="_blank" rel="noopener">제안서 열기</a></div>
-      </article>
+    <div class="inbook">
+      <div class="row"><span class="cat">실습 7 · 기획서</span><span class="ttl">영남 캔들 토크 페스티벌 공동 개최 제안서</span><div class="open"><a href="/book/#p7">보기</a></div></div>
     </div>
   </div>
 </section>
@@ -445,24 +457,11 @@ article[id]{scroll-margin-top:96px}
         <p>AI를 처음 만나는 중장년께 드리는 입문서입니다. 차례와 프롤로그, 첫 장을 먼저 보여 드립니다.</p>
         <div class="open"><a href="made/doc/ai-book-preview.pdf" target="_blank" rel="noopener">미리보기 열기</a></div>
       </article>
-      <article id="w-taebaek" class="work" style="--k:var(--coral)">
-        <a class="shot" href="made/doc/taebaek-characters.pdf" target="_blank" rel="noopener"><img src="made/img/thumb-taebaek.jpg" alt="『태백산맥』 인물 관계와 이념 지형 화면" loading="lazy"></a>
-        <h3>『태백산맥』 인물 관계와 이념 지형</h3>
-        <p>대하소설의 주요 인물 마흔 명을 성향별로 나누고 관계도 다섯 장으로 그린 독서토론 자료입니다.</p>
-        <div class="open"><a href="made/doc/taebaek-characters.pdf" target="_blank" rel="noopener">자료 열기</a></div>
-      </article>
       <article id="w-poem" class="work" style="--k:var(--ink)">
         <a class="shot fit" href="made/img/sihwa-1.jpg" target="_blank" rel="noopener"><img src="made/img/thumb-sihwa-1.jpg" alt="시화 「바람이 인연을 스치면」 화면" loading="lazy"></a>
         <h3>시화 「바람이 인연을 스치면」</h3>
         <p>직접 쓴 시에 산사의 사진을 받쳐 한 장으로 꾸몄습니다.</p>
         <div class="open"><a href="made/img/sihwa-1.jpg" target="_blank" rel="noopener">크게 보기</a></div>
-      </article>
-      <article id="w-eval" class="work" style="--k:var(--amber)">
-        <a class="shot fit" href="made/img/evaluation-1.jpg" target="_blank" rel="noopener"><img src="made/img/thumb-evaluation-1.jpg" alt="템플스테이 운영평가 관리표 화면" loading="lazy"></a>
-        <h3>템플스테이 운영평가 관리표</h3>
-        <p>공문의 평가 기준을 옮겨, 숫자만 넣으면 예상 점수가 계산되는 엑셀 표입니다. 시트 여덟 장.</p>
-        <p class="mask">절 이름은 가렸습니다.</p>
-        <div class="open"><a href="made/img/evaluation-1.jpg" target="_blank" rel="noopener">화면 보기</a><a href="made/doc/templestay-evaluation.xlsx" target="_blank" rel="noopener">엑셀 내려받기</a></div>
       </article>
       <article id="w-apply" class="work" style="--k:var(--coral)">
         <a class="shot" href="made/doc/application-sample.pdf" target="_blank" rel="noopener"><img src="made/img/thumb-application.jpg" alt="입사지원서 견본 화면" loading="lazy"></a>
