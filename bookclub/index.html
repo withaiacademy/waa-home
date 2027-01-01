@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko">
-<!-- 북세통 홈페이지 v25 (2027-01-01) -->
+<!-- 북세통 홈페이지 v26 (2027-01-01) -->
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -282,7 +282,8 @@ header .in{position:static}
 .pick button{flex:1 1 240px;text-align:center;padding:18px 20px;border:1.5px solid #B9AD92;border-radius:4px;background:var(--paper);color:var(--muk);font:600 18px/1.5 var(--sans);cursor:pointer}
 .pick button[aria-pressed=true]{border-color:var(--muk);box-shadow:inset 0 0 0 1.5px var(--muk);background:#fff}
 /* v25: 여러 모임을 함께 고를 수 있으므로 동그라미가 아니라 네모 칸(체크)으로 보임 */
-.pick button{display:flex;align-items:center;gap:12px;text-align:left}@media(max-width:760px){.pick button{padding-inline:14px}}
+/* v26: 고르는 단추의 글은 전과 같이 가운데(아래 신청 단추들과 같은 맞춤) */
+.pick button{display:flex;align-items:center;justify-content:center;gap:10px;text-align:center}@media(max-width:760px){.pick button{padding-inline:10px;gap:8px}}
 .pick button::before{content:"";flex:none;width:22px;height:22px;border:2px solid var(--mute);border-radius:3px;background:#fff;color:#fff;font:700 16px/18px var(--sans);text-align:center}.pick button[aria-pressed=true]::before{content:"✓";background:var(--inju);border-color:var(--inju)}
 .picknote{margin-top:10px;font-size:16px;color:var(--mute)}.ways .btn.off{opacity:.45}
 .ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:22px}.ways .btn{min-height:66px}
