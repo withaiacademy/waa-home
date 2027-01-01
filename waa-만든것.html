@@ -181,6 +181,9 @@ section[id],div[id]{scroll-margin-top:86px}
    3) 본문 문단은 양쪽 끝을 맞춥니다(책과 같은 편집). */
 .wrap .note,.hero-sub{max-width:none}
 .wrap .note,.hero-sub,.three .item>p,.three dd{text-align:left;word-break:keep-all;line-break:normal;overflow-wrap:break-word}
+/* 작은 화면 다듬기 */
+body{text-wrap:pretty}h1,h2,h3,h4,.head,.motto-say{text-wrap:balance}
+@media(max-width:560px){.acts{display:grid;grid-template-columns:1fr 1fr}.acts .btn{padding-left:8px;padding-right:8px;text-align:center}.acts .btn:last-child:nth-child(odd){grid-column:1/-1}}
 </style>
 <style>
 /* ── 이 페이지만의 것 : 만든 것 (2026-11-15) ─────────── */

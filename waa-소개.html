@@ -283,6 +283,10 @@ section[id],div[id]{scroll-margin-top:86px}
 
 /* Q&A 단추 좌우 여백 — .nav a 의 padding 에 덮이지 않게 */
 @media (min-width:861px){ .nav a.ask{padding:10px 20px} }
+/* 작은 화면 다듬기 */
+body{text-wrap:pretty}h1,h2,h3,h4,.head,.motto-say{text-wrap:balance}
+#motto .note.wide{text-align:justify!important;word-break:normal!important;line-break:strict}
+@media(max-width:560px){.acts{display:grid;grid-template-columns:1fr 1fr}.acts .btn{padding-left:8px;padding-right:8px;text-align:center}.acts .btn:last-child:nth-child(odd){grid-column:1/-1}}
 </style>
 <style>.skrow{display:grid;grid-template-columns:1fr 1fr;gap:24px 28px;margin-top:24px}
 .sk{display:flex;gap:14px;align-items:flex-start}
@@ -291,7 +295,7 @@ section[id],div[id]{scroll-margin-top:86px}
 .sk b{display:block;font-weight:700;letter-spacing:-.02em}
 .sk p{margin-top:4px;font-size:.93rem;line-height:1.65;color:var(--ink-70);word-break:keep-all}
 @media(max-width:600px){.skrow{grid-template-columns:1fr;gap:20px}}/* 여러 줄 본문 글: 책처럼 양쪽 끝을 맞춤(글자 단위로 줄바꿈). 짧은 글은 낱말 단위 그대로 */
-.prose>p,.essay>p{text-align:justify!important;word-break:break-all!important;line-break:strict}
+.prose>p,.essay>p{text-align:justify!important;word-break:normal!important;line-break:strict}
 </style>
 </head>
 <body>

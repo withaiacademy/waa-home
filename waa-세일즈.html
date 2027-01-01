@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>스마트 영업 시스템 — WAA 보험법인</title>
+<meta property="og:title" content="스마트 영업 시스템 — WAA 보험법인">
+<meta property="og:description" content="보험법인을 위한 스마트 영업 시스템. 신인 온보딩부터 고객 관리와 리크루팅까지, 다섯 덩어리가 하나로 돕니다.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://waa.ai.kr/img/waa-og.png">
 <meta name="description" content="보험법인을 위한 스마트 영업 시스템. 신인 온보딩부터 고객 관리와 리크루팅까지, 다섯 덩어리가 하나로 돕니다.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -177,6 +181,11 @@ section[id],div[id]{scroll-margin-top:86px}
    3) 본문 문단은 양쪽 끝을 맞춥니다(책과 같은 편집). */
 .wrap .note,.hero-sub{max-width:none}
 .wrap .note,.hero-sub{text-align:left;word-break:keep-all;line-break:normal;overflow-wrap:break-word}
+/* 작은 화면 다듬기 */
+body{text-wrap:pretty}h1,h2,h3,h4,.head,.motto-say{text-wrap:balance}
+@media(max-width:560px){.acts{display:grid;grid-template-columns:1fr 1fr}.acts .btn{padding-left:8px;padding-right:8px;text-align:center}.acts .btn:last-child:nth-child(odd){grid-column:1/-1}}
+.flow{gap:7px 0}.flow i{display:none}.flow span{position:relative;margin-right:22px}.flow span:last-child{margin-right:0}.flow span:not(:last-child)::after{content:"›";position:absolute;right:-16px;top:50%;transform:translateY(-50%);font-weight:400;color:var(--ink-55)}.dark .flow span:not(:last-child)::after{color:var(--paper-70)}
+@media(max-width:480px){.pick button{flex:1 1 100%}}
 </style>
 <style>
 /* ── 이 페이지만의 것 ─────────────────────────
@@ -286,7 +295,7 @@ section[id],div[id]{scroll-margin-top:86px}
   text-decoration:none;padding-bottom:1px}
 .home-link a:hover{color:var(--coral);border-bottom-color:var(--coral)}
 /* 여러 줄 본문 글: 책처럼 양쪽 끝을 맞춤(글자 단위로 줄바꿈). 짧은 글은 낱말 단위 그대로 */
-.ex>p.said,.ba p,.ask-box>p.ask-note{text-align:justify!important;word-break:break-all!important;line-break:strict}
+.ex>p.said,.ba p,.ask-box>p.ask-note{text-align:justify!important;word-break:normal!important;line-break:strict}
 </style>
 </head>
 <body>

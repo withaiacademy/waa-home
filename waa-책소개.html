@@ -299,9 +299,12 @@ section[id],div[id]{scroll-margin-top:86px}
 
 /* Q&A 단추 좌우 여백 — .nav a 의 padding 에 덮이지 않게 */
 @media (min-width:861px){ .nav a.ask{padding:10px 20px} }
+/* 작은 화면 다듬기 */
+body{text-wrap:pretty}h1,h2,h3,h4,.head,.motto-say{text-wrap:balance}
+@media(max-width:560px){.acts{display:grid;grid-template-columns:1fr 1fr}.acts .btn{padding-left:8px;padding-right:8px;text-align:center}.acts .btn:last-child:nth-child(odd){grid-column:1/-1}}
 </style>
 <style>.bi-meta{margin-top:18px;color:var(--ink-55);font-size:.95rem}.prose h3.bi-q{margin-top:1.9em;font-size:1.12rem;font-weight:700;letter-spacing:-.02em;color:var(--ink)}.prose h3.bi-q+p{margin-top:.7em}@media(min-width:900px){.next.three{grid-template-columns:repeat(3,1fr)}}/* 여러 줄 본문 글: 책처럼 양쪽 끝을 맞춤(글자 단위로 줄바꿈). 짧은 글은 낱말 단위 그대로 */
-.prose>p{text-align:justify!important;word-break:break-all!important;line-break:strict}
+.prose>p{text-align:justify!important;word-break:normal!important;line-break:strict}
 </style>
 </head>
 <body>

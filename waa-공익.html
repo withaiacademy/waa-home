@@ -181,6 +181,9 @@ section[id],div[id]{scroll-margin-top:86px}
    3) 본문 문단은 양쪽 끝을 맞춥니다(책과 같은 편집). */
 .wrap .note,.hero-sub{max-width:none}
 .wrap .note,.hero-sub,.three .item>p,.three dd{text-align:left;word-break:keep-all;line-break:normal;overflow-wrap:break-word}
+/* 작은 화면 다듬기 */
+body{text-wrap:pretty}h1,h2,h3,h4,.head,.motto-say{text-wrap:balance}
+@media(max-width:560px){.acts{display:grid;grid-template-columns:1fr 1fr}.acts .btn{padding-left:8px;padding-right:8px;text-align:center}.acts .btn:last-child:nth-child(odd){grid-column:1/-1}}
 </style>
 <style>
 /* ── 이 페이지만의 것 ─────────────────── */
@@ -259,7 +262,7 @@ section[id],div[id]{scroll-margin-top:86px}
 /* Q&A 단추 좌우 여백 — .nav a 의 padding 에 덮이지 않게 */
 @media (min-width:861px){ .nav a.ask{padding:10px 20px} }
 @media(max-width:480px){.pick button{flex:1 1 100%}}/* 여러 줄 본문 글: 책처럼 양쪽 끝을 맞춤(글자 단위로 줄바꿈). 짧은 글은 낱말 단위 그대로 */
-.ask-box>p.ask-note{text-align:justify!important;word-break:break-all!important;line-break:strict}
+.ask-box>p.ask-note{text-align:justify!important;word-break:normal!important;line-break:strict}
 </style>
 </head>
 <body>
