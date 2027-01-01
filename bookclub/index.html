@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="ko">
-<!-- 북세통 홈페이지 v26 (2027-01-01) -->
+<html lang="ko" data-page="home">
+<!-- 북세통 홈페이지 v27 (2027-01-01) -->
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -76,18 +76,19 @@ header .in{position:static}
   .core{order:3;width:calc(100% + 32px);margin:5px -16px 0;padding:0 8px;justify-content:space-between;border-top:1px solid var(--line)}.core a{padding:10px 7px;font-size:16px;color:var(--muk)}
   .map{max-height:calc(100vh - 116px);max-height:calc(100dvh - 116px)}.map>div{grid-template-columns:1fr 1fr;gap:24px 26px;padding:24px 20px 34px}html{scroll-padding-top:122px}}
 </style>
-<a class="skip" href="#about">본문으로 바로 가기</a>
+<a class="skip" href="#top">본문으로 바로 가기</a>
 <header><div class="in">
-  <a href="#top" aria-label="북세통 처음으로"><img src="img_logo.jpg" alt="북세통" width="640" height="189"></a>
+  <a href="./" aria-label="북세통 처음으로"><img src="img_logo.jpg" alt="북세통" width="640" height="189"></a>
   <a class="towaa" href="https://waa.ai.kr/" aria-label="WAA 누리집 첫 화면으로 돌아가기">← WAA 홈</a>
-  <nav class="core" aria-label="주요 메뉴"><a href="#about">북세통은</a><a href="#month">이달의 모임</a><a href="#join">참가 신청</a><a href="#talk">소통공간</a></nav>
+  <nav class="core" aria-label="주요 메뉴"><button type="button" data-g="1" aria-expanded="false" aria-controls="nav">북세통</button><button type="button" data-g="2" aria-expanded="false" aria-controls="nav">모임</button><button type="button" data-g="3" aria-expanded="false" aria-controls="nav">소통</button><button type="button" data-g="4" aria-expanded="false" aria-controls="nav">자료실</button><a href="ask">Q&amp;A</a></nav>
   <button class="menu" id="menu" aria-expanded="false" aria-controls="nav"><i aria-hidden="true"></i><span>전체</span></button>
 </div>
 <nav class="map" id="nav" aria-label="전체 메뉴" hidden><div>
-  <div><b>북세통</b><a href="#about">북세통은</a><a href="#keeper">북세통지기</a><a href="#how">모임 방식</a><a href="#ask">묻고 답하기</a></div>
-  <div><b>모임</b><a href="#month">이달의 모임</a><a href="#join">참가 신청</a><a href="#town">우리동네 북세통</a></div>
-  <div><b>소통공간</b><a href="#free">자유게시판</a><a href="#news">회원소식</a><a href="https://blog.naver.com/bravo_1963" target="_blank" rel="noopener">블로그</a></div>
-  <div><b>자료실</b><a href="#books">추천도서</a><a href="#review">모임후기</a><a href="#works">회원작품</a></div>
+  <div><b>북세통</b><a href="about">북세통은</a><a href="keeper">북세통지기</a><a href="town">우리동네 북세통</a></div>
+  <div><b>모임</b><a href="how">모임 안내</a><a href="month">이달의 모임</a><a href="join">참가 신청</a></div>
+  <div><b>소통공간</b><a href="free">자유게시판</a><a href="news">회원소식</a><a href="https://blog.naver.com/bravo_1963" target="_blank" rel="noopener">블로그</a></div>
+  <div><b>자료실</b><a href="books">추천도서</a><a href="review">모임후기</a><a href="works">회원작품</a></div>
+  <div><b>Q&amp;A</b><a href="ask">묻고 답하기</a></div>
 </div></nav>
 </header>
 
@@ -113,7 +114,7 @@ header .in{position:static}
 }
 </style>
 <main id="top">
-<section class="hero">
+<section class="hero" data-p="home">
   <picture><source media="(max-width:760px)" srcset="img_phone.jpg"><img src="img_wide.jpg" alt="서가 앞에 앉아 웃고 있는 북세통지기 박근오"></picture>
   <div class="mark">
     <h1>당신이라는 책을<br>읽고 싶습니다.</h1>
@@ -121,7 +122,7 @@ header .in{position:static}
     <div class="next" id="next"></div>
   </div>
 </section>
-<div class="appbar" id="appBar" hidden><p>북세통을 휴대전화에 앱으로 설치해 두면 편리합니다.</p><button class="btn ink" type="button" data-app>북세통 앱 설치</button></div>
+<div class="appbar" id="appBar" data-p="home" hidden><p>북세통을 휴대전화에 앱으로 설치해 두면 편리합니다.</p><button class="btn ink" type="button" data-app>북세통 앱 설치</button></div>
 
 <style>
 .name{display:grid;grid-template-columns:repeat(3,1fr);gap:30px 44px;margin-top:44px}
@@ -133,8 +134,8 @@ header .in{position:static}
 @media(min-width:761px){.human{grid-template-columns:auto auto;justify-content:center;column-gap:clamp(60px,8.2vw,104px)}.hj{font-size:clamp(70px,10vw,100px)}}
 @media(max-width:760px){.name{grid-template-columns:1fr}.name div{display:grid;grid-template-columns:70px 1fr;column-gap:12px}.name b{grid-row:1/3}.name h3{margin:0}.human{gap:24px;margin-top:60px;align-items:start}}
 </style>
-<section class="band" id="about"><div class="in">
-  <h2>책으로 세상과 소통하다,<br>책으로 세대 간 소통하다</h2>
+<section class="band" id="about" data-p="about"><div class="in">
+  <h2>책으로 통하다</h2>
   <div class="name">
     <div><b>북</b><h3>책으로</h3><p>그달의 이야깃거리가 될 만한 책이면 무엇이든 좋습니다.</p></div>
     <div><b>세</b><h3>세상과, 세대 간</h3><p>책 이야기를 각자 사는 자리로 끌고 와서 이야기합니다. 살아온 때가 다른 사람들이 같은 책을 펴고 마주 앉습니다.</p></div>
@@ -160,7 +161,7 @@ header .in{position:static}
 .verse small{font:500 16px/1.6 var(--sans);color:#C9C0AC;display:block}
 @media(max-width:760px){.wise .in{grid-template-columns:1fr}}
 </style>
-<section class="band wise"><div class="in">
+<section class="band wise" data-p="about"><div class="in">
   <div><h2>함께는 지혜다</h2>
     <p>신영복 선생의 『담론』에 나오는 이야기입니다. 1906년 영국의 한 가축 품평회에서 약 800명이 소 한 마리의 무게를 짐작해 적어 냈습니다. 정확히 맞힌 사람은 없었습니다. 그런데 무효표를 뺀 787장의 평균은 실제 무게와 거의 같았습니다.</p>
     <div class="nums"><div><b>1,197</b><span>짐작의 평균(파운드)</span></div><div><b>1,198</b><span>실제 소의 무게(파운드)</span></div></div>
@@ -176,7 +177,7 @@ header .in{position:static}
 .keeper ul{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);font-size:16px;color:var(--mute)}
 @media(max-width:760px){.keeper .in{grid-template-columns:1fr}.keeper img{max-width:300px}}
 </style>
-<section class="band keeper" id="keeper"><div class="in">
+<section class="band keeper" id="keeper" data-p="keeper"><div class="in">
   <img src="img_port.jpg" alt="북세통지기 박근오" width="489" height="562" loading="lazy" decoding="async">
   <div><h2>책을 덮고 나면<br>사람이 더 오래 남았습니다.</h2>
     <p>고등학교 2학년 때 교내 도서부 ‘보리수독서회’를 맡았습니다. “머리는 하늘을! 발은 땅에! 가슴은 이웃을!”이라는 좌우명도 그때 세웠습니다.</p>
@@ -194,7 +195,7 @@ header .in{position:static}
 .ease ol li{padding:18px 0;border-top:1px solid var(--line)}.ease ol b{display:block;font-size:19px}.ease ol span{color:var(--soft)}
 @media(max-width:760px){.kinds,.ease{grid-template-columns:1fr}.kinds li,.kinds li+li{padding:22px 0;border-left:0;border-bottom:1px solid var(--line)}}
 </style>
-<section class="band" id="how"><div class="in">
+<section class="band" id="how" data-p="how"><div class="in">
   <h2>혼자 읽다 덮으면 끝입니다.<br>같이 읽으면 이야기가 남습니다.</h2>
   <ul class="kinds">
     <li><small>매월 한 번</small><h3>독서토론</h3><p>한 권의 책을 각자 읽고 만납니다. 책 이야기로 시작해 저마다 사는 이야기로 넘어갑니다.</p></li>
@@ -213,7 +214,7 @@ header .in{position:static}
 .board{height:26px;margin:0 -50vw;background:#8b6a3c;box-shadow:inset 0 6px 0 #a5824f}
 @media(max-width:760px){.shelf i:nth-child(n+7){display:none}.shelf{gap:7px}.shelf b{width:68px}}
 </style>
-<section class="band shelfband"><div class="in">
+<section class="band shelfband" data-p="how"><div class="in">
   <h2 id="shelfTitle">북세통의 첫 권은 『프레임』입니다.</h2>
   <p class="lead">독서토론에서 함께 읽은 책을 한 권씩 꽂아 갑니다. 빈자리에는 앞으로 읽을 책이 들어옵니다.</p>
   <div class="shelf" id="shelf" role="img" aria-label="첫 권 『프레임』이 꽂혀 있고 나머지는 비어 있는 책꽂이"><b>프레임<small>최인철</small></b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -234,14 +235,14 @@ header .in{position:static}
 .when{margin-top:12px;font-weight:600}
 @media(max-width:760px){.desk{margin-top:36px;padding-block:32px 36px}.table{grid-template-columns:repeat(4,1fr);grid-template-rows:none;gap:14px 12px}.sheet{grid-area:auto/1/auto/-1;padding:16px 13px;margin-bottom:10px;order:-1}.sheet i{font-size:clamp(17px,5.2vw,24px)}.table>u{height:58px}}
 </style>
-<section class="band deskband"><div class="in">
+<section class="band deskband" data-p="how"><div class="in">
   <h2 id="topicTitle">북세통의 첫 주제는<br>「나에게 가장 소중한 것 하나」입니다.</h2>
   <p class="lead">주제토론에서는 책상 한가운데 주제 하나를 놓습니다. 저마다 빈 종이에 생각을 먼저 적고, 적은 것을 펼쳐 놓고 이야기합니다.</p>
   <p class="when" id="topicWhen">1월 16일 오픈행사에서 가볍게 나눕니다. 빈 종이 열두 장은 함께하실 열두 분의 자리입니다.</p>
   <div class="desk"><div class="table" id="topicTable" role="img" aria-label="책상 가운데 놓인 원고지에 첫 주제가 적혀 있습니다. 나에게 가장 소중한 것 하나. 둘레에는 빈 종이 열두 장이 놓여 있습니다."><u></u><u></u><div class="sheet"><div><i></i><i></i><i></i><i>첫</i><i></i><i>주</i><i>제</i><i></i><i></i><i></i></div><div><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div><i></i><i>나</i><i>에</i><i>게</i><i></i><i>가</i><i>장</i><i></i><i>소</i><i>중</i></div><div><i>한</i><i></i><i>것</i><i></i><i>하</i><i>나</i><i></i><i></i><i></i><i></i></div><div><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u></div></div>
 </div></section>
 
-<section class="band easeband"><div class="in">
+<section class="band easeband" data-p="how"><div class="in">
   <div class="ease">
     <div><h3>서로의 시간을 값지게,<br>저마다의 몫을 다합니다.</h3><p>모임은 한 사람 한 사람이 준비해 온 것으로 채워집니다. 내가 정성껏 읽어 온 한 대목이 옆 사람에게는 새로운 생각이 됩니다.</p><p>그래서 책을 읽고 생각을 정리해 오는 일을, 서로에게 지키는 약속으로 삼습니다.</p></div>
     <ol>
@@ -265,7 +266,7 @@ header .in{position:static}
 .twenty{margin-top:36px;font-weight:600}
 @media(max-width:760px){.meet{grid-template-columns:86px 1fr;gap:14px 18px;align-items:start}.meet .d{font-size:50px}.meet .btn{grid-column:1/-1}.facts{grid-template-columns:1fr;gap:20px}}
 </style>
-<section class="band" id="month"><div class="in">
+<section class="band" id="month" data-p="month"><div class="in">
   <h2 id="monthTitle"></h2>
   <div class="meets" id="meets"></div>
   <dl class="facts">
@@ -291,7 +292,7 @@ header .in{position:static}
 .say{margin-top:18px;color:var(--soft)}.say b{color:var(--muk);white-space:nowrap}
 @media(max-width:760px){.spread .btn{width:100%}.ways{grid-template-columns:1fr}.pick button{flex-basis:100%}}
 </style>
-<section class="band" id="join"><div class="in">
+<section class="band" id="join" data-p="join"><div class="in">
   <h2>참가 신청</h2>
   <p class="lead">참가할 모임을 고르시고, 편한 방법으로 알려 주십시오.</p>
   <div class="pick" id="pick" role="group" aria-label="참가할 모임"></div>
@@ -309,7 +310,7 @@ summary::after{content:"+";position:absolute;right:6px;top:12px;font-size:28px;f
 details p{padding:0 40px 22px 0;color:var(--soft)}
 @media(max-width:760px){.ask .in{grid-template-columns:1fr}}
 </style>
-<section class="band ask" id="ask"><div class="in">
+<section class="band ask" id="ask" data-p="ask"><div class="in">
   <div><h2>이런 분이 오십니다</h2>
     <ul class="come"><li>사 놓고 못 읽은 책이 쌓여 있는 분</li><li>함께 읽는 자리가 필요하신 분</li><li>한 권을 쓰고 계셔서 남의 책을 뜯어 보고 싶으신 분</li><li>AI활용교육을 마치고 이어서 만나고 싶으신 분</li></ul></div>
   <div>
@@ -353,7 +354,7 @@ details p{padding:0 40px 22px 0;color:var(--soft)}
 .house+.house{margin-top:20px}.house>p{margin-top:12px;color:var(--soft)}
 @media(max-width:860px){.town{grid-template-columns:1fr}.house{padding:26px 22px}.house .pic{width:calc(100% + 44px);margin:-26px -22px 22px}.house dl div{grid-template-columns:86px 1fr}}
 </style>
-<section class="band" id="town"><div class="in">
+<section class="band" id="town" data-p="town"><div class="in">
   <h2>우리동네 북세통</h2>
   <p class="lead">대구에서 1호를 시작해, 동네마다 하나씩 전국으로 문을 열어 갑니다. 지도에서 지역을 누르시면 그곳의 모임과 신청 방법이 나옵니다.</p>
   <div class="town">
@@ -423,10 +424,10 @@ details p{padding:0 40px 22px 0;color:var(--soft)}
 @media(max-width:900px){.cols.three{grid-template-columns:1fr}}
 @media(max-width:760px){.cols,.write{grid-template-columns:1fr}.write{margin:56px -20px 0;padding:36px 20px}}
 </style>
-<section class="band" id="talk"><div class="in">
-  <h2>소통공간</h2>
-  <p class="lead">모임이 끝나도 이야기는 이어집니다.</p>
-  <div class="room free" id="free"><h3>자유게시판</h3><p>책 이야기, 사는 이야기, 묻고 싶은 것을 자유롭게 적어 주십시오. 가입하지 않고 바로 올릴 수 있습니다.</p>
+<section class="band" id="talk" data-p="free news books review works"><div class="in">
+  <h2 data-p="free news">소통공간</h2>
+  <p class="lead" data-p="free news">모임이 끝나도 이야기는 이어집니다.</p>
+  <div class="room free" id="free" data-p="free"><h3>자유게시판</h3><p>책 이야기, 사는 이야기, 묻고 싶은 것을 자유롭게 적어 주십시오. 가입하지 않고 바로 올릴 수 있습니다.</p>
     <details class="rules" id="rules"></details>
     <details class="rules" id="appnote"></details>
     <a class="btn ink towrite" href="#freeForm">글 쓰기</a>
@@ -444,8 +445,8 @@ details p{padding:0 40px 22px 0;color:var(--soft)}
       <div><p class="none" id="f-none">책을 사랑하시는 분들의 소통공간입니다. 작은 관심과 격려가 큰 힘이 됩니다.</p><ul class="posts" id="f-list"></ul><button class="btn" type="button" id="f-more" hidden>지난 글 더 보기</button></div>
     </div>
   </div>
-  <div class="room newsroom" id="news" data-room="news"><h3>회원소식</h3><p>회원의 기쁜 일과 함께 알릴 일</p></div>
-  <div class="write" id="write">
+  <div class="room newsroom" id="news" data-room="news" data-p="news"><h3>회원소식</h3><p>회원의 기쁜 일과 함께 알릴 일</p></div>
+  <div class="write" id="write" data-p="news books review works">
     <div><h3>소식과 자료 보내기</h3><p>회원소식, 추천도서, 모임후기, 회원작품은 북세통지기에게 보내 주십시오. 읽고 이 누리집에 올립니다.</p><p>사진이나 작품은 문자나 메일에 붙여 보내 주십시오.</p></div>
     <form id="form">
       <label>어디에 실을까요<select id="w-kind"><option value="news">회원소식</option><option value="books">추천도서</option><option value="review">모임후기</option><option value="works">회원작품</option></select></label>
@@ -457,13 +458,13 @@ details p{padding:0 40px 22px 0;color:var(--soft)}
   </div>
 </div></section>
 
-<section class="band" id="library"><div class="in">
+<section class="band" id="library" data-p="books review works"><div class="in">
   <h2>자료실</h2>
   <p class="lead">함께 읽고 나눈 것을 모아 둡니다. 더 긴 글은 <a href="https://blog.naver.com/bravo_1963" target="_blank" rel="noopener">블로그</a>에 있습니다.</p>
   <div class="cols three">
-    <div class="room" id="books" data-room="books"><h3>추천도서</h3><p>함께 읽고 서로 권하는 책</p></div>
-    <div class="room" id="review" data-room="review"><h3>모임후기</h3><p>모임에서 오간 이야기</p></div>
-    <div class="room" id="works" data-room="works"><h3>회원작품</h3><p>회원이 쓰고 그리고 찍은 것</p></div>
+    <div class="room" id="books" data-room="books" data-p="books"><h3>추천도서</h3><p>함께 읽고 서로 권하는 책</p></div>
+    <div class="room" id="review" data-room="review" data-p="review"><h3>모임후기</h3><p>모임에서 오간 이야기</p></div>
+    <div class="room" id="works" data-room="works" data-p="works"><h3>회원작품</h3><p>회원이 쓰고 그리고 찍은 것</p></div>
   </div>
 </div></section>
 <dialog id="play" aria-labelledby="p-head"><h3 id="p-head"></h3><video id="p-v" controls playsinline preload="metadata"></video><button type="button" class="btn ink" id="p-ok">닫기</button></dialog>
@@ -499,13 +500,23 @@ footer .c a{display:inline-block;padding:9px 2px}
   .table{grid-template-columns:repeat(2,minmax(56px,1fr)) minmax(0,470px) repeat(2,minmax(56px,1fr));gap:16px}.table>u{height:76px}
 }
 </style>
+<style>
+/* v27: 메뉴마다 화면을 나눔. <html data-page="…">에 적힌 화면의 내용만 보입니다 */
+html[data-page="home"] [data-p]:not([data-p~="home"]),html[data-page="about"] [data-p]:not([data-p~="about"]),html[data-page="keeper"] [data-p]:not([data-p~="keeper"]),html[data-page="how"] [data-p]:not([data-p~="how"]),html[data-page="ask"] [data-p]:not([data-p~="ask"]),html[data-page="month"] [data-p]:not([data-p~="month"]),html[data-page="join"] [data-p]:not([data-p~="join"]),html[data-page="town"] [data-p]:not([data-p~="town"]),html[data-page="free"] [data-p]:not([data-p~="free"]),html[data-page="news"] [data-p]:not([data-p~="news"]),html[data-page="books"] [data-p]:not([data-p~="books"]),html[data-page="review"] [data-p]:not([data-p~="review"]),html[data-page="works"] [data-p]:not([data-p~="works"]){display:none!important}
+html[data-page="books"] main,html[data-page="review"] main,html[data-page="works"] main{display:flex;flex-direction:column}html[data-page="books"] #library,html[data-page="review"] #library,html[data-page="works"] #library{order:-1}
+#library .cols.three{grid-template-columns:1fr}
+.core button{padding:10px 15px;border:0;background:none;font:600 18px/1.72 var(--sans);color:var(--soft);white-space:nowrap;cursor:pointer}.core button:hover,.core button[aria-expanded=true]{color:var(--inju)}.core button[aria-current]{color:var(--inju);box-shadow:inset 0 -3px 0 var(--inju)}
+.map a[aria-current]{color:var(--inju);font-weight:700}
+@media(min-width:801px){.map>div{grid-template-columns:repeat(5,1fr);gap:26px 32px}}
+.map[data-g]>div{display:block;padding-block:22px 26px}.map[data-g]>div>div{display:none}.map[data-g="1"]>div>div:nth-child(1),.map[data-g="2"]>div>div:nth-child(2),.map[data-g="3"]>div>div:nth-child(3),.map[data-g="4"]>div>div:nth-child(4){display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 34px}.map[data-g] b{display:none}.map[data-g] a{padding:12px 4px;font-size:19px;font-weight:600;color:var(--muk)}
+@media(max-width:800px){.core button{padding:10px 7px;font-size:16px;color:var(--muk)}.map[data-g]>div{padding:6px 20px 14px}.map[data-g]>div>div{display:none!important}.map[data-g="1"]>div>div:nth-child(1),.map[data-g="2"]>div>div:nth-child(2),.map[data-g="3"]>div>div:nth-child(3),.map[data-g="4"]>div>div:nth-child(4){display:block!important}.map[data-g] a{padding:15px 4px;border-bottom:1px solid var(--line)}.map[data-g] a:last-child{border-bottom:0}}
+</style>
+<style>/* v27: 맨 아래에는 누리집 주소만(크리스, 2027-01-01) */footer{padding-block:30px 34px}@media(max-width:760px){footer{padding-bottom:104px}html[data-page="home"] footer,html[data-page="join"] footer{padding-bottom:34px}}footer .addr{font:600 17px/1.6 var(--sans);color:var(--mute)}footer .bye{font-size:19px;line-height:1.7}footer .bye+.addr{margin-top:6px}@media(min-width:761px){footer .bye br{display:none}}footer .addr a{display:inline-block;padding:9px 6px;text-decoration:none;color:inherit}</style>
 <footer>
-  <img src="img_logo.jpg" alt="북세통" width="640" height="189" loading="lazy" decoding="async">
-  <p class="bye">천천히 가도 좋습니다.<br>함께라서 즐거운 여정!</p>
-  <p class="c">북세통지기 박근오 · <a href="tel:01028369495">010-2836-9495</a><br><a href="mailto:info@waa.ai.kr">info@waa.ai.kr</a> · <a href="https://blog.naver.com/bravo_1963">블로그</a> · <a href="https://waa.ai.kr">With AI Academy</a></p>
-  <button class="btn" type="button" id="appBtn">북세통 앱 설치</button>
+  <p class="bye">천천히 가도 좋습니다.<br> 함께라서 즐거운 여정!</p>
+  <p class="addr"><a href="./">waa.ai.kr/bookclub</a></p>
 </footer>
-<div class="bar" id="bar"><a class="btn ink" href="#join">참가 신청</a><a class="btn" href="sms:01028369495">문자</a><a class="btn" href="tel:01028369495">전화</a></div>
+<div class="bar" id="bar"><a class="btn ink" href="join">참가 신청</a><a class="btn" href="sms:01028369495">문자</a><a class="btn" href="tel:01028369495">전화</a></div>
 
 <script>['schedule','board','branches'].forEach(function(f){document.write('<script src="'+f+'.js?t='+Math.floor(Date.now()/6e5)+'"><\/script>')})</script>
 <script>
@@ -519,11 +530,11 @@ const list=(typeof SCHEDULE==="undefined"?[]:SCHEDULE).map(m=>{const [y,mo,d]=m.
 const open=list.filter(m=>!m.past), next=open[0], label=m=>`${m.mo}월 ${m.d}일(${m.w})`;
 const start=m=>m.time.split('~')[0].trim();
 const where=typeof PLACE==='undefined'?'':PLACE, gap=next?Math.round((new Date(next.y,next.mo-1,next.d)-new Date().setHours(0,0,0,0))/864e5):0, left=gap<1?'오늘입니다':gap===1?'내일입니다':`${gap}일 남았습니다`;
-$('next').innerHTML=next?`<small>다음 모임 · ${left}</small><b>${label(next)} ${start(next)}</b><span>${next.name}</span><span>${where}</span><a class="btn red" href="#join" data-go="${next.date}">이 모임에 신청하기</a>`
-  :`<small>다음 모임</small><b>곧 알려 드립니다</b><span>매월 20일, 다음 달 일정을 올립니다.</span><a class="btn red" href="#join">소식 받기</a>`;
+$('next').innerHTML=next?`<small>다음 모임 · ${left}</small><b>${label(next)} ${start(next)}</b><span>${next.name}</span><span>${where}</span><a class="btn red" href="join?go=${next.date}" data-go="${next.date}">이 모임에 신청하기</a>`
+  :`<small>다음 모임</small><b>곧 알려 드립니다</b><span>매월 20일, 다음 달 일정을 올립니다.</span><a class="btn red" href="join">소식 받기</a>`;
 const now=new Date(), cur=next||list[list.length-1]||{y:now.getFullYear(),mo:now.getMonth()+1}, month=list.filter(m=>m.y===cur.y&&m.mo===cur.mo||!m.past);
 $('monthTitle').textContent=`${month[0]?month[0].mo:cur.mo}월의 북세통`;
-const row=m=>`<div class="meet${m.past?' past':''}"><div class="d">${m.d}<small>${m.mo}월 ${m.w}요일</small></div><div><h3>${m.name}</h3><p>${m.time}<br>${m.note}</p></div>${m.past?'<span>마쳤습니다</span>':`<a class="btn" href="#join" data-go="${m.date}" aria-label="${label(m)} ${m.name} 신청하기">신청하기</a>`}</div>`;
+const row=m=>`<div class="meet${m.past?' past':''}"><div class="d">${m.d}<small>${m.mo}월 ${m.w}요일</small></div><div><h3>${m.name}</h3><p>${m.time}<br>${m.note}</p></div>${m.past?'<span>마쳤습니다</span>':`<a class="btn" href="join?go=${m.date}" data-go="${m.date}" aria-label="${label(m)} ${m.name} 신청하기">신청하기</a>`}</div>`;
 /* 달마다 따로 묶어 보여 줍니다. 첫 달은 큰 제목, 다음 달은 그 아래 작은 제목 */
 const mons=[...new Set(month.map(m=>m.y*100+m.mo))], of=g=>month.filter(m=>m.y*100+m.mo===g).map(row).join('');
 $('meets').innerHTML=mons.map((g,k)=>k?`<h3 class="later">${g%100}월의 북세통 <small>미리 알려 드립니다</small></h3><div class="meets">${of(g)}</div>`:of(g)).join('');
@@ -601,7 +612,7 @@ const house=b=>{const mine=!b.meets, ms=mine?open:prep(b.meets), first=ms[0];
   <dl><div><dt>모이는 곳</dt><dd><b>${esc(b.place)}</b><br>${esc(b.addr)}</dd></div>
   <div><dt>다가오는 모임</dt><dd>${ms.length?ms.map(m=>`<p><b>${label(m)}</b> <span>${esc(m.time)}</span><br>${esc(m.name)}</p>`).join(''):'매월 20일에 알려 드립니다.'}</dd></div>
   <div><dt>북세통지기</dt><dd>${esc(b.keeper)}<br><a href="tel:${num(b.tel)}">${esc(b.tel)}</a></dd></div></dl>
-  ${mine?`<a class="btn red" href="#join"${first?` data-go="${first.date}"`:''}>이 모임에 신청하기</a>`:`<a class="btn red" href="${smsTo(b.tel,`[북세통 참가 신청]\n${b.no} ${b.name}\n모임: ${first?label(first)+' '+first.name:'다음 모임 소식'}\n성함: `)}">문자로 신청하기</a>`}
+  ${mine?`<a class="btn red" href="join${first?`?go=${first.date}" data-go="${first.date}`:''}">이 모임에 신청하기</a>`:`<a class="btn red" href="${smsTo(b.tel,`[북세통 참가 신청]\n${b.no} ${b.name}\n모임: ${first?label(first)+' '+first.name:'다음 모임 소식'}\n성함: `)}">문자로 신청하기</a>`}
   <div class="two"><a class="btn" href="https://map.naver.com/p/search/${encodeURIComponent(b.map||b.addr)}" target="_blank" rel="noopener">네이버 지도</a><a class="btn" href="tel:${num(b.tel)}">전화하기</a></div></article>`;};
 const wait=n=>`<article class="house"><h3>${n} 북세통을 기다립니다</h3><p>아직 문을 연 곳이 없습니다. 이 동네에서 함께 읽을 자리를 열어 주실 북세통지기를 모십니다.</p><a class="btn ink" href="${smsTo(TEL,`[우리동네 북세통]\n지역: ${n}\n성함: \n북세통지기에 관심이 있습니다.`)}">북세통지기 문의하기</a></article>`;
 const KRs=[...document.querySelectorAll('[data-sido]')], DGs=[...document.querySelectorAll('[data-gu]')];
@@ -719,15 +730,23 @@ document.addEventListener('click',async e=>{const ab=e.target.closest('#appBtn,[
   const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/i.test(ua),kakao=/KAKAOTALK/i.test(ua);
   tell('앱 설치 방법',(kakao?'지금은 카카오톡 안에서 열려 있습니다. 먼저 화면 구석의 메뉴(점 세 개)에서 ‘다른 브라우저로 열기’를 눌러 주십시오.\n\n':'')+(ios?'아이폰은 사파리(Safari)에서 이 누리집을 열고, 공유 단추(네모에서 화살표가 나가는 그림)를 누른 뒤 ‘홈 화면에 추가’를 고르십시오.'
     :'지금 쓰시는 앱의 메뉴(점 세 개 또는 줄 세 개)에서 ‘홈 화면에 추가’를 눌러 주십시오.\n\n크롬은 오른쪽 위의 점 세 개 → ‘홈 화면에 추가’ → ‘앱 설치’ 차례입니다.')+'\n\n주소: waa.ai.kr/bookclub',ab);});
-const menu=$('menu'),nav=$('nav'),fold=v=>{nav.hidden=!v;menu.setAttribute('aria-expanded',v);menu.lastElementChild.textContent=v?'닫기':'전체';};
-menu.addEventListener('click',()=>fold(nav.hidden));
+const menu=$('menu'),nav=$('nav'),tops=[...document.querySelectorAll('.core button')],fold=(v,g)=>{nav.hidden=!v;if(v&&g)nav.dataset.g=g;else delete nav.dataset.g;menu.setAttribute('aria-expanded',!!v&&!g);menu.lastElementChild.textContent=v&&!g?'닫기':'전체';tops.forEach(b=>b.setAttribute('aria-expanded',!!v&&b.dataset.g===g));};
+menu.addEventListener('click',()=>fold(nav.hidden||!!nav.dataset.g));
+tops.forEach(b=>b.addEventListener('click',()=>fold(nav.hidden||nav.dataset.g!==b.dataset.g,b.dataset.g)));
 document.addEventListener('click',e=>{if(!nav.hidden&&(e.target.closest('header a')||!e.target.closest('header')))fold(false);});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!nav.hidden){fold(false);menu.focus();}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!nav.hidden){const g=nav.dataset.g;fold(false);(g?tops[g-1]:menu).focus();}});
+/* 지금 보는 화면을 메뉴에 표시 */
+const EXT='';const mark=()=>{const pg=document.documentElement.dataset.page;tops.forEach(b=>b.removeAttribute('aria-current'));nav.querySelectorAll('a').forEach(a=>{const on=a.getAttribute('href')===pg+EXT;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on)tops[[...nav.firstElementChild.children].indexOf(a.parentElement)]?.setAttribute('aria-current','true');});document.querySelectorAll('.core a').forEach(a=>a.getAttribute('href')===pg+EXT?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));};mark();
+/* 참가 신청 화면으로 넘어올 때 고른 모임(join?go=날짜) */
+const pickGo=q=>{const d=new URLSearchParams(q).get('go');if(d&&open.some(m=>m.date===d)){sel=new Set([d]);paint();}};pickGo(location.search);
+/* 예전 주소(#join 처럼 한 화면 안의 자리)로 오면 새 화면으로 보냅니다 */
+const OLD={about:'about',keeper:'keeper',how:'how',ask:'ask',month:'month',join:'join',town:'town',talk:'free',free:'free',freeForm:'free',news:'news',write:'news',library:'books',books:'books',review:'review',works:'works'};
+if(BOARD_API!==''&&document.documentElement.dataset.page==='home'&&OLD[location.hash.slice(1)])location.replace(OLD[location.hash.slice(1)]+EXT);
+/* 시안(한 파일)에서만: 다른 화면으로 가는 단추를 누르면 파일을 옮기는 대신 화면만 바꿉니다 */
+if(BOARD_API===''){const show=(pg,q)=>{document.documentElement.dataset.page=pg;mark();if(pg==='join')pickGo(q||'');scrollTo(0,0);};
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href'),m=h==='./'?['','home','']:h.match(/^([a-z]+)\.html(\?.*)?$/);if(!m)return;e.preventDefault();history.pushState({pg:m[1],q:m[2]||''},'','#'+m[1]);show(m[1],m[2]);});
+  addEventListener('popstate',e=>show(e.state?e.state.pg:'home',e.state?e.state.q:''));}
 const seen={hero:true,join:false}, io=new IntersectionObserver(es=>{es.forEach(x=>seen[x.target.id==='join'?'join':'hero']=x.isIntersecting);$('bar').classList.toggle('on',!seen.hero&&!seen.join);});
-/* 위쪽 메뉴에 지금 보는 곳 표시 */
-let part='';const parts=[...document.querySelectorAll('main>section')].map(s=>{if(s.id==='about')part='about';else if(s.id)part=/^(month|join|talk)$/.test(s.id)?s.id:s.id==='keeper'||s.id==='how'?'about':'';s.dataset.part=part;return s;});
-const spy=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)document.querySelectorAll('.core a').forEach(a=>a.getAttribute('href')==='#'+x.target.dataset.part?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));}),{rootMargin:'-40% 0px -59% 0px'});
-parts.forEach(s=>spy.observe(s));
 io.observe(document.querySelector('.mark'));io.observe($('join'));
 }
 </script>
