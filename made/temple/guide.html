@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>청량사 회신 카드함</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:image" content="https://waa.ai.kr/made/img/og-temple-guide.jpg">
+<meta name="description" content="템플스테이 팀장용 — 상황별 회신 카드 10종과 복사용 문구">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="청량사 템플스테이 회신 카드함">
 <meta property="og:description" content="템플스테이 팀장용 — 상황별 회신 카드 10종과 복사용 문구">
@@ -147,6 +150,9 @@ body{font-family:var(--body);background:var(--page);color:var(--text);padding:28
 .usage li{font-size:14px;line-height:1.85;color:var(--note-ink);margin-left:18px}
 #photos{display:none}
 @media(max-width:360px){.grid{grid-template-columns:1fr}.card .scale b{font-size:20px}}
+/* 작은 화면 다듬기 */
+body{text-wrap:pretty}h1,h2,h3,h4,.head,.motto-say{text-wrap:balance}
+.rows{grid-template-columns:max-content 1fr;column-gap:14px}.rows .row{grid-column:1/-1;grid-template-columns:subgrid;column-gap:16px}.rows .row>span{white-space:nowrap}
 </style>
 </head>
 <body>
