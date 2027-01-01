@@ -290,7 +290,9 @@ section[id],div[id]{scroll-margin-top:86px}
 .sk .am{stroke:var(--amber)}.sk .co{stroke:var(--coral)}
 .sk b{display:block;font-weight:700;letter-spacing:-.02em}
 .sk p{margin-top:4px;font-size:.93rem;line-height:1.65;color:var(--ink-70);word-break:keep-all}
-@media(max-width:600px){.skrow{grid-template-columns:1fr;gap:20px}}</style>
+@media(max-width:600px){.skrow{grid-template-columns:1fr;gap:20px}}/* 여러 줄 본문 글: 책처럼 양쪽 끝을 맞춤(글자 단위로 줄바꿈). 짧은 글은 낱말 단위 그대로 */
+.prose>p,.essay>p{text-align:justify!important;word-break:break-all!important;line-break:strict}
+</style>
 </head>
 <body>
 

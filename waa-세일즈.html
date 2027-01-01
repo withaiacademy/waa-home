@@ -285,6 +285,8 @@ section[id],div[id]{scroll-margin-top:86px}
 .home-link a{font-weight:600;color:var(--ink);border-bottom:2px solid var(--amber);
   text-decoration:none;padding-bottom:1px}
 .home-link a:hover{color:var(--coral);border-bottom-color:var(--coral)}
+/* 여러 줄 본문 글: 책처럼 양쪽 끝을 맞춤(글자 단위로 줄바꿈). 짧은 글은 낱말 단위 그대로 */
+.ex>p.said,.ba p,.ask-box>p.ask-note{text-align:justify!important;word-break:break-all!important;line-break:strict}
 </style>
 </head>
 <body>

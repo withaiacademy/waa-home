@@ -300,7 +300,9 @@ section[id],div[id]{scroll-margin-top:86px}
 
 /* Q&A 단추 좌우 여백 — .nav a 의 padding 에 덮이지 않게 */
 @media (min-width:861px){ .nav a.ask{padding:10px 20px} }
-@media(max-width:480px){.pick button{flex:1 1 100%}}</style>
+@media(max-width:480px){.pick button{flex:1 1 100%}}/* 여러 줄 본문 글: 책처럼 양쪽 끝을 맞춤(글자 단위로 줄바꿈). 짧은 글은 낱말 단위 그대로 */
+.prose>p,.book>p.say,.ask-box>p.ask-note{text-align:justify!important;word-break:break-all!important;line-break:strict}
+</style>
 </head>
 <body>
 

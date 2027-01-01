@@ -168,6 +168,8 @@ footer.foot .motto{font-family:var(--display);font-size:21px;color:var(--deep-in
 
 @media(max-width:360px){.hero h1{font-size:32px}ol.flow{margin-left:5em}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+/* 여러 줄 본문 글: 책처럼 양쪽 끝을 맞춤(글자 단위로 줄바꿈). 짧은 글은 낱말 단위 그대로 */
+.note>p,.why>p{text-align:justify!important;word-break:break-all!important;line-break:strict}
 </style>
 <script>
 /* 카카오톡 안에서 열렸을 때, 휴대폰 기본 브라우저로 자동 전환 (전화·문자 버튼이 잘 되도록) */

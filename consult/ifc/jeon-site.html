@@ -170,6 +170,12 @@ footer .compl{margin-top:14px;padding-top:13px;border-top:1px solid var(--line);
   .door:first-child{border-right:none;border-bottom:1px solid var(--line)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* 낱말 가운데에서 줄이 끊기지 않게 */
+body{word-break:keep-all;overflow-wrap:break-word}
+/* 갈래 머리 위 여백 */
+section.pad{padding:36px 26px 6px}
+/* 여러 줄 본문 글: 책처럼 양쪽 끝을 맞춤(글자 단위로 줄바꿈). 짧은 글은 낱말 단위 그대로 */
+.pad>p.lead,.dark>p{text-align:justify!important;word-break:break-all!important;line-break:strict}
 </style>
 </head>
 <body>
