@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko">
-<!-- 북세통 홈페이지 v22 (2027-01-01) -->
+<!-- 북세통 홈페이지 v25 (2027-01-01) -->
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -20,6 +20,8 @@
 <meta name="apple-mobile-web-app-title" content="북세통">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Serif+KR:wght@900&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
 <style>
@@ -41,14 +43,14 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <style>
-/* 줄 맞춤 기준(2027-01-01, 책·WAA 누리집과 같음. v22부터 누리집 전체)
+/* 줄 맞춤 기준(2027-01-01, 책·WAA 누리집과 같음. v22부터 누리집 전체. v23: 전화번호도 예외 없이 기준 그대로. v24: 공지 속 주소만 예외, 남는 틈은 글자 사이에도 고루 나눔)
    문장으로 된 글(문단, 설명 글, 문답의 답, 공지, 게시판 글)은 양쪽 끝 맞춤 — 한 줄이면 왼쪽 맞춤과 똑같이 보이고, 여러 줄이 되면(휴대전화) 오른쪽 끝이 가지런해짐.
    제목, 단추, 날짜·장소·이름 같은 짧은 글, 짧은 목록, 가운데 맞춘 글은 왼쪽(또는 가운데) 그대로, 낱말 단위 줄바꿈. */
-main p,.ease ol span,.rules li .tx{text-align:justify;word-break:break-all;line-break:strict}
+main p,.ease ol span,.rules li .tx{text-align:justify;text-justify:inter-character;word-break:break-all;line-break:strict}
 .ease ol span,.rules li b,.rules li .tx{display:block}
 main .mark .sub,main .keeper .who,main .house dd p,main .src{text-align:start;word-break:keep-all;line-break:auto}
-main .say b{white-space:normal;word-break:keep-all}
-.rules .nb{white-space:nowrap}
+main .say b{white-space:normal}
+.rules .nb{white-space:nowrap} /* 공지 속 누리집 주소만 예외: 주소창에 그대로 적는 글이라 갈라지지 않게(크리스가 정함) */
 main .appbar p{text-align:center;word-break:keep-all;line-break:auto}
 </style>
 </head>
@@ -175,7 +177,7 @@ header .in{position:static}
 @media(max-width:760px){.keeper .in{grid-template-columns:1fr}.keeper img{max-width:300px}}
 </style>
 <section class="band keeper" id="keeper"><div class="in">
-  <img src="img_port.jpg" alt="북세통지기 박근오" width="489" height="562">
+  <img src="img_port.jpg" alt="북세통지기 박근오" width="489" height="562" loading="lazy" decoding="async">
   <div><h2>책을 덮고 나면<br>사람이 더 오래 남았습니다.</h2>
     <p>고등학교 2학년 때 교내 도서부 ‘보리수독서회’를 맡았습니다. “머리는 하늘을! 발은 땅에! 가슴은 이웃을!”이라는 좌우명도 그때 세웠습니다.</p>
     <p>그 뒤로 하는 일도 사는 곳도 여러 번 바뀌었지만, 책을 덮고 나면 늘 문장보다 사람이 더 오래 남았습니다. 책에 사람을 더해 읽고 싶어 북세통의 문을 엽니다.</p>
@@ -279,7 +281,10 @@ header .in{position:static}
 .pick{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .pick button{flex:1 1 240px;text-align:center;padding:18px 20px;border:1.5px solid #B9AD92;border-radius:4px;background:var(--paper);color:var(--muk);font:600 18px/1.5 var(--sans);cursor:pointer}
 .pick button[aria-pressed=true]{border-color:var(--muk);box-shadow:inset 0 0 0 1.5px var(--muk);background:#fff}
-.pick button::before{content:"○ ";color:var(--mute)}.pick button[aria-pressed=true]::before{content:"● ";color:var(--inju)}
+/* v25: 여러 모임을 함께 고를 수 있으므로 동그라미가 아니라 네모 칸(체크)으로 보임 */
+.pick button{display:flex;align-items:center;gap:12px;text-align:left}@media(max-width:760px){.pick button{padding-inline:14px}}
+.pick button::before{content:"";flex:none;width:22px;height:22px;border:2px solid var(--mute);border-radius:3px;background:#fff;color:#fff;font:700 16px/18px var(--sans);text-align:center}.pick button[aria-pressed=true]::before{content:"✓";background:var(--inju);border-color:var(--inju)}
+.picknote{margin-top:10px;font-size:16px;color:var(--mute)}.ways .btn.off{opacity:.45}
 .ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:22px}.ways .btn{min-height:66px}
 .spread{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin-top:30px;padding-top:24px;border-top:1px solid #C6BA9F}.spread p{font-weight:600}
 .say{margin-top:18px;color:var(--soft)}.say b{color:var(--muk);white-space:nowrap}
@@ -289,6 +294,7 @@ header .in{position:static}
   <h2>참가 신청</h2>
   <p class="lead">참가할 모임을 고르시고, 편한 방법으로 알려 주십시오.</p>
   <div class="pick" id="pick" role="group" aria-label="참가할 모임"></div>
+  <p class="picknote" id="pickNote" hidden>모임은 여러 개를 함께 고르실 수 있습니다.</p>
   <div class="ways" id="ways"></div>
   <p class="say" id="say" role="status"></p>
   <div class="spread"><p>함께 오고 싶은 분이 있으시면 이 모임을 알려 주십시오.</p><button class="btn" type="button" id="tellBtn">모임 알리기</button></div>
@@ -357,7 +363,7 @@ details p{padding:0 40px 22px 0;color:var(--soft)}
         <svg id="mapDg" viewBox="-4 -4 293 470" role="group" aria-label="대구 구·군 지도" hidden><g role="button" tabindex="0" data-gu="군위군"><path d="M63.1 9.6L70.6 12.2L75 15.2L80.6 15.1L82.5 17L86.3 16.2L90.4 17.9L92.1 21.4L95.4 20.1L100.5 22.6L104.3 33.7L113.2 33.6L116.2 30.3L125.9 31.7L128.5 36.3L133.4 35.9L147.5 42.1L149.8 44.6L148.8 50.8L150.2 52.8L145.9 56.7L148 63.5L145.8 65.1L147.6 66.2L145.2 71.1L147.1 75.7L149.2 76.6L154 69.9L156.2 70.5L159.7 67.7L162.3 69.3L166 76.2L167.5 73.3L171 72L175.5 73.6L177.6 72.5L180.5 75.8L178.7 80.1L182.7 81.9L189.4 81.2L191.4 82.6L193.8 80.9L195.9 82.2L198.7 81L204.4 85L206.3 84L207.9 79.6L210.6 79.6L216.8 85.6L219.4 84.7L229.5 87.4L234 80.8L233.2 77.7L235.1 77L234.5 75.2L239.3 74.7L246.1 69.8L250.1 72.1L255 71.5L263.1 76.8L269.3 78.1L271.8 82.3L275.5 82.5L274.2 87.7L276.5 91.7L279.2 93L279.5 96.6L284.3 105.5L280.2 110L279.8 117.6L262.7 116.7L258.6 121.5L260.1 127.2L258.8 133.8L252 137.1L249.3 144.2L243.9 145.1L240.9 150.4L233.5 154.4L226.9 154.2L225.8 152.1L214.5 145.1L208.4 151.3L206.9 150.7L207.3 143.5L204 139.5L203.2 144.2L198 149.1L192.5 151.7L195.8 156.5L194.5 160.1L192.4 162.5L187.8 161.1L186.6 166.4L182.5 172.3L182.7 181L178.8 187L180.5 191.1L177.5 197.8L178.3 199.1L164.8 200.9L155.2 204.8L149.9 202.7L147.9 198.6L139.8 193.3L140.5 185L144 175.7L143.5 171.2L145.7 166.7L143.9 165.4L145.1 161.2L143.5 159L141.9 157.9L140.3 159.9L127.7 161.5L127.5 166.6L125.9 169.2L122 168.7L120.2 166L112.7 171.9L110 164.8L112.7 152.8L112 148.3L109.5 145.7L110.1 135.3L108.9 133L105.4 131.6L102.1 125.6L104.4 120.4L102 119.4L102.1 112.5L99.2 110.5L97.7 106.3L100 103.2L104.1 103.9L106.4 96L102.2 95.6L95.9 84.7L88.8 80.6L85.2 81.6L83.9 86.4L80.6 90.7L78.5 91.1L76.4 84L74.6 83.7L73.4 81L73.5 75.6L70.6 71.5L71.3 68.5L69.2 65.9L66.3 65.8L69.5 62.1L69.2 60L65.8 59.2L62.2 62.8L60.1 62.1L46.4 69.7L42.8 59.4L37.5 57.8L34.3 52.1L35.5 47L33.5 44.5L35.8 43.2L36.1 38.1L38.9 33.7L30.5 25.6L33.7 18.3L39.6 18.1L42 14.3L45.1 14.2L44.8 8.4L48.5 5.7L51.9 0L61.9 4Z"/></g><g role="button" tabindex="0" data-gu="동구"><path d="M178.5 199.5L181.3 202.5L189.8 204.2L194.5 207.4L198.6 213.9L196.6 218.8L204.5 226.8L202.8 235.1L200.2 237.6L203.4 245.3L199.6 254.5L202.8 260.4L209.2 263.8L211.2 268.1L209.9 271.1L212.3 281.4L210.5 287.4L212 290.2L211.5 295.1L206.9 300.6L200.6 304.6L197.9 303.9L193.1 299.1L186.5 298.5L182.5 300.6L173 299.6L170.2 297.7L168 290.5L162.4 290.8L159.5 288.3L155.3 287.3L152.1 288.4L144.2 294.7L136.4 293.8L135.3 290.1L132.3 288.2L140.2 278.3L143.2 280.2L145.2 277.8L142.7 270.7L143.4 268.7L145.4 268.4L145.7 262.7L145.2 256.5L141.8 250.6L142.5 244.4L140.8 243.9L142.6 236.2L138.2 228.3L138.6 224.5L130.5 217.2L138.4 205.3L149.9 202.7L155.2 204.8L164.8 200.9Z"/></g><g role="button" tabindex="0" data-gu="북구"><path d="M130.5 217.2L139.1 226L138.2 228.3L142.6 236.2L140.8 243.9L142.5 244.4L141.8 250.6L145.2 256.5L145.4 268.4L143.4 268.7L142.7 270.7L145.2 277.2L143.2 280.2L140.2 278.3L137.6 280.6L132.4 287.8L134.3 289.5L131 290.2L118.4 286.8L119.4 283L105.4 279.3L103.8 275.2L98.1 277.6L94.5 282.6L83.8 277.8L79.5 278.9L80.9 269L85.7 265.9L92.2 258.3L94.8 250.8L93.8 241.1L95 236.1L92.8 233.8L90.8 225.1L91.9 222L99.5 225.6L101.1 231.4L104.6 234.5L106.5 227.2L110.5 226.8L114.7 223.3L120.1 224L123.7 222.7L125.1 220.1Z"/></g><g role="button" tabindex="0" data-gu="서구"><path d="M105.3 279.2L119.4 283L116.1 290.2L118.1 290.8L118.2 292.4L115.2 295.6L115.4 297.4L101.9 302.7L97.7 299.8L94.2 299.8L94.4 298.2L91.2 298L91.1 295.9L86.9 293L87.9 290.9L86.1 283.2L90.6 280.9L94.9 282.5L98.1 277.6L103.8 275.2Z"/></g><g role="button" tabindex="0" data-gu="중구"><path d="M117.2 286.5L135.3 290.1L136.4 293.8L133.3 298.5L133.1 302.3L119.9 301.4L115.5 299L115.2 295.6L118.2 292.4L118.1 290.8L116.1 290.6Z"/></g><g role="button" tabindex="0" data-gu="남구"><path d="M115.5 299L119.9 301.4L133.3 302.7L131.8 315.1L132.7 320.1L131.3 320.3L128.7 328L122.4 332.5L120.4 332.7L119.2 329.7L113.6 325L112.5 321.5L109.7 321.9L105.7 315.4L109.1 309.6L115.1 304.7Z"/></g><g role="button" tabindex="0" data-gu="수성구"><path d="M155.3 287.3L159.5 288.3L163.7 291.1L168 290.5L170.2 297.7L173.3 299.7L182.5 300.6L188.4 298.5L194 300.3L191.9 301L194.5 307.2L193.5 314.4L190.5 314.5L185 320.4L189.6 333L185.8 334.7L180.5 340.6L177.1 339.5L171.5 343.7L167.6 340.5L156.5 337.9L155.3 335.6L143.9 335.8L140.7 333.7L137.3 335.1L127.5 333.6L124.3 331.5L129.1 327.4L131.3 320.3L132.7 320.1L131.8 315.1L133 299.4L136.4 293.8L144.2 294.7L152.1 288.4Z"/></g><g role="button" tabindex="0" data-gu="달서구"><path d="M68 327.5L67.1 318.1L62.7 315.9L60.7 312.8L63 300.2L67.5 293.7L77.2 296.8L81 295.2L81.8 292.9L85.1 294.1L86.9 293L91.1 295.9L91.2 298L94.4 298.2L94.2 299.8L97.7 299.8L101.9 302.7L115.4 297.4L115.1 304.7L109.1 309.6L105.7 315.4L109.7 321.9L112.5 321.5L113.6 325L119.2 329.7L120.4 332.7L122.4 332.5L121.1 338.1L116.6 340L112.9 339.1L111.6 340.6L113.4 350.3L110.6 353.8L105.2 354.7L103.9 350.7L98.4 343.9L96.2 345.9L91.9 345L91.1 342L86 338.4L84.5 333.7L81 333.5L83.5 330.3L78.2 326.5L71.8 324.6Z"/></g><g role="button" tabindex="0" data-gu="달성군"><path d="M78.3 326.7L83.5 330.3L81 333.5L84.5 333.7L86 338.4L91.1 342L91.9 345L96.2 345.9L98.4 343.9L103.9 350.7L105.2 354.7L110.6 353.8L113.4 350.3L111.6 340.6L112.9 339.1L116.6 340L121.1 338.1L122.4 332.5L124.3 331.5L127.5 333.6L137.3 335.1L140.7 333.7L143.9 335.8L155.3 335.6L156.5 337.9L167.6 340.5L171.5 343.7L171 347.7L173.9 353.1L173.5 357.4L178.1 365L177.3 373.5L174.9 376L175.9 381.7L171.8 385.1L171.9 387.7L165.4 389.4L161.7 388.3L153.3 394.1L152.7 396.2L148.6 397.7L144.8 397.1L141.2 400L139 399.6L136 395.1L137.5 390.1L133.9 385.5L136.5 382L135.2 376.8L125.8 377.7L123.4 381.3L119.6 376.9L114.1 379.3L110.5 377.9L108.5 382.4L91.4 393.3L94.5 399.3L93.4 412.1L86.4 414.6L80.9 418.8L80.5 433.3L82.5 436.2L80.2 440.1L68 443L65.8 439.5L61.8 442L56.4 439.5L52.7 441.8L49.2 440.8L41.8 450.1L37 449.3L31.9 454.8L28.7 456.1L26.7 454.4L17.1 459.1L16 461.2L11 460L11.4 457.4L19.1 454L25.8 444.5L25.2 436.3L5.6 417.1L0.9 407.2L0.2 398.9L3.8 395.9L15.1 400.2L33.1 404L38.3 401.9L43.2 394.7L41.6 385L20.6 370.5L16.6 364.1L17.1 362L23.9 351.1L29.3 337.9L33.3 335.6L33.3 333.5L35.9 333.4L35.9 331.4L46.4 331.5L46.4 333.6L61.6 333.6L67.4 327.2L71.8 324.6ZM64.4 250.7L63.3 262.9L59 267.9L60.2 273.3L64.1 277L65.8 275.5L68.9 277.1L72.1 275L77.1 282.1L81.5 277.7L90.6 280.9L85.6 283.8L87.9 290.9L86.9 293L85.1 294.1L81.8 292.9L81 295.2L77.2 296.8L67.5 293.7L63 300.2L60.8 312.1L48.3 306.8L16.6 303.6L17 295.4L24.1 278.1L24.6 273.5L28.8 273L38 255.5L45.2 253.3L46.7 250.9L51.2 251L53.2 245.8Z"/></g><path class="ring" d=""/><text data-name="군위군" aria-hidden="true" x="150" y="95">군위군</text><text data-name="동구" aria-hidden="true" x="180" y="236">동구</text><text data-name="북구" aria-hidden="true" x="112" y="250">북구</text><text data-name="서구" aria-hidden="true" x="97" y="290">서구</text><text data-name="중구" aria-hidden="true" x="127" y="296">중구</text><text data-name="남구" aria-hidden="true" x="122" y="317">남구</text><text data-name="수성구" aria-hidden="true" x="168" y="319">수성구</text><text data-name="달서구" aria-hidden="true" x="82" y="323">달서구</text><text data-name="달성군" aria-hidden="true" x="70" y="392">달성군</text></svg>
       </div>
       <button class="btn back" id="mapBack" type="button">대구 구·군 보기</button>
-      <p class="src">붉은색은 북세통이 문을 연 곳입니다. 지도 자료: 통계청</p>
+      <p class="src">붉은색은 북세통이 문을 연 곳입니다. <span>지도 자료: 통계청</span></p>
     </div>
     <div id="house" aria-live="polite"></div>
   </div>
@@ -426,7 +432,7 @@ details p{padding:0 40px 22px 0;color:var(--soft)}
     <div class="freegrid">
       <form id="freeForm">
         <label>별명<input id="f-name" type="text" maxlength="20" autocomplete="off"></label>
-        <label>하고 싶은 말<textarea id="f-text" maxlength="1000"></textarea></label>
+        <label>하고 싶은 말 <small>1,000자까지 쓰실 수 있습니다</small><textarea id="f-text" maxlength="1000"></textarea><small class="cnt" aria-hidden="true">0 / 1,000자</small></label>
         <label>비밀번호 <small>네 자 이상. 글을 고치거나 지울 때 씁니다</small><input id="f-pw" type="password" maxlength="40" autocomplete="new-password"></label>
         <label class="trap" aria-hidden="true">누리집<input id="f-site" type="text" tabindex="-1" autocomplete="off"></label>
         <div id="f-guard"></div>
@@ -471,8 +477,29 @@ footer .bye{font:400 22px/1.8 var(--serif)}footer .c{margin-top:18px;font-size:1
 .bar .btn{min-height:50px;padding:6px;font-size:17px}
 @media(max-width:760px){.bar.on{display:grid}footer{padding-bottom:120px}}
 </style>
+<style>
+/* ===== v23 (2027-01-01) 평가하고 손본 것 — 글의 내용과 화면 차례는 그대로 ===== */
+.src span{display:inline-block}
+.room details .posts p{padding:0}
+.house .two .btn{padding-inline:8px}
+header .in>a:first-child{display:flex;align-items:center;min-height:44px}
+.facts dd a,.house dd a{display:inline-block;padding:9px 0}
+footer .c a{display:inline-block;padding:9px 2px}
+@media(max-width:760px){
+  .ask details p{padding-right:0}
+  .nums{grid-template-columns:auto 1fr}.nums div:first-child{padding-right:16px}.nums div+div{padding-left:16px}
+}
+#talk .cnt{display:block!important;margin-top:4px;text-align:right;font:500 16px/1.5 var(--sans)!important;color:var(--mute)}
+@media(min-width:761px){.keeper p{max-width:none}}
+@media(min-width:1100px){.rules ol{columns:2;column-gap:56px}.rules li{break-inside:avoid}}
+/* 태블릿 폭(761~1000): 첫 화면 책갈피의 글이 두 줄로 꺾이지 않게, 책상 그림의 빈 종이가 가늘게 눌리지 않게 */
+@media(min-width:761px) and (max-width:1000px){
+  .mark{padding-inline:26px}.mark .sub{font-size:17px}.next b{font-size:22px}
+  .table{grid-template-columns:repeat(2,minmax(56px,1fr)) minmax(0,470px) repeat(2,minmax(56px,1fr));gap:16px}.table>u{height:76px}
+}
+</style>
 <footer>
-  <img src="img_logo.jpg" alt="북세통" width="640" height="189">
+  <img src="img_logo.jpg" alt="북세통" width="640" height="189" loading="lazy" decoding="async">
   <p class="bye">천천히 가도 좋습니다.<br>함께라서 즐거운 여정!</p>
   <p class="c">북세통지기 박근오 · <a href="tel:01028369495">010-2836-9495</a><br><a href="mailto:info@waa.ai.kr">info@waa.ai.kr</a> · <a href="https://blog.naver.com/bravo_1963">블로그</a> · <a href="https://waa.ai.kr">With AI Academy</a></p>
   <button class="btn" type="button" id="appBtn">북세통 앱 설치</button>
@@ -500,21 +527,24 @@ const row=m=>`<div class="meet${m.past?' past':''}"><div class="d">${m.d}<small>
 const mons=[...new Set(month.map(m=>m.y*100+m.mo))], of=g=>month.filter(m=>m.y*100+m.mo===g).map(row).join('');
 $('meets').innerHTML=mons.map((g,k)=>k?`<h3 class="later">${g%100}월의 북세통 <small>미리 알려 드립니다</small></h3><div class="meets">${of(g)}</div>`:of(g)).join('');
 let sel=new Set(next?[next.date]:[]);
-$('pick').innerHTML=open.map(m=>`<button type="button" data-d="${m.date}">${label(m)} ${m.name}</button>`).join('');
+$('pick').innerHTML=open.map(m=>`<button type="button" data-d="${m.date}">${label(m)} ${m.name}</button>`).join('');$('pickNote').hidden=open.length<2;
 const paint=()=>{
   document.querySelectorAll('#pick button').forEach(b=>b.setAttribute('aria-pressed',sel.has(b.dataset.d)));
   const names=open.filter(m=>sel.has(m.date)).map(m=>`${label(m)} ${m.name}`);
   const body=`[북세통 참가 신청]\n모임: ${names.join(', ')||'다음 모임 소식'}\n성함: `;
   const sms=`sms:${TEL}${/iPhone|iPad|iPod/i.test(navigator.userAgent)?'&':'?'}body=${encodeURIComponent(body)}`;
-  $('ways').innerHTML=(FORM_URL?`<a class="btn red" href="${FORM_URL}" target="_blank" rel="noopener">신청서 쓰기</a><a class="btn ink" href="${sms}">문자로 신청하기</a>`
-    :`<a class="btn red" href="${sms}">문자로 신청하기</a>`)+`<a class="btn" href="tel:${TEL}">전화로 신청하기</a>`;
-  $('say').innerHTML=`문자를 누르시면 고르신 모임이 미리 적혀 있습니다. 성함만 적어 보내 주십시오.<br>컴퓨터로 보고 계시면 휴대전화에서 <b>${TEL_TEXT}</b>로 문자나 전화를 주십시오.`;
+  /* 고를 모임이 있는데 하나도 고르지 않았으면 문자 단추를 막고, 누르면 먼저 고르라고 알림 (v25) */
+  const none=open.length>0&&!names.length, smsBtn=c=>none?`<button type="button" class="btn ${c} off" data-need aria-disabled="true">문자로 신청하기</button>`:`<a class="btn ${c}" href="${sms}">문자로 신청하기</a>`;
+  $('ways').innerHTML=(FORM_URL?`<a class="btn red" href="${FORM_URL}" target="_blank" rel="noopener">신청서 쓰기</a>`+smsBtn('ink')
+    :smsBtn('red'))+`<a class="btn" href="tel:${TEL}">전화로 신청하기</a>`;
+  $('say').innerHTML=(none?'참가할 모임을 먼저 골라 주십시오.':'문자를 누르시면 고르신 모임이 미리 적혀 있습니다. 성함만 적어 보내 주십시오.')+`<br>컴퓨터로 보고 계시면 휴대전화에서 <b>${TEL_TEXT}</b>로 문자나 전화를 주십시오.`;
 };
 paint();
 document.addEventListener('click',e=>{
   const p=e.target.closest('#pick button'), g=e.target.closest('[data-go]');
   if(p){const d=p.dataset.d;sel.has(d)?sel.delete(d):sel.add(d);paint();}
   if(g){sel=new Set([g.dataset.go]);paint();}
+  if(e.target.closest('[data-need]'))tell('참가할 모임을 먼저 골라 주십시오','위에서 참가하실 모임을 누른 다음, 문자로 신청하기를 다시 눌러 주십시오.',document.querySelector('#pick button'));
 });
 /* 책꽂이와 이번 주제 — schedule.js의 SHELF, TOPIC */
 const safe=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -611,12 +641,15 @@ $('f-demo').hidden=!!BOARD_API;
 let posts=[],act=null,guard='',cw=null,fw=null,nick='';const opened=new Set(),shown=new Set(),SHOW=3;
 const when=t=>{const d=new Date(t);return `${d.getFullYear()}. ${d.getMonth()+1}. ${d.getDate()}. ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;};
 const linked=t=>esc(t).replace(/https?:\/\/[^\s<>"'「」『』()]+/g,u=>`<a href="${u}" target="_blank" rel="noopener noreferrer nofollow ugc">${u}</a>`);
+/* 글자 수 세기: 글 칸 바로 아래의 .cnt 에 '지금 / 한도'를 적음 */
+const count=t=>{const c=t&&t.nextElementSibling;if(c&&c.classList.contains('cnt')&&t.maxLength>0)c.textContent=t.value.length.toLocaleString('ko-KR')+' / '+t.maxLength.toLocaleString('ko-KR')+'자';};
+['input','focusin'].forEach(v=>document.addEventListener(v,e=>{if(e.target.tagName==='TEXTAREA')count(e.target);}));
 const PWL='<label class="pwline">비밀번호<input type="password" maxlength="40" autocomplete="off"></label>';
 /* 글 한 편이나 댓글 하나 — w는 '글' 또는 '댓글' */
 const body=(p,w)=>{const on=act&&act.id===p.id?act.do:'';
-  if(on==='edit')return `<textarea aria-label="${w} 고치기" maxlength="${w==='글'?1000:300}">${esc(p.text)}</textarea>${PWL}<p class="oops" role="alert" hidden></p><div class="own"><button class="btn ink" data-do="save">고친 ${w} 올리기</button><button class="btn" data-do="stop">그만두기</button></div>`;
+  if(on==='edit')return `<textarea aria-label="${w} 고치기" maxlength="${w==='글'?1000:300}">${esc(p.text)}</textarea><small class="cnt" aria-hidden="true"></small>${PWL}<p class="oops" role="alert" hidden></p><div class="own"><button class="btn ink" data-do="save">고친 ${w} 올리기</button><button class="btn" data-do="stop">그만두기</button></div>`;
   return `<p>${linked(p.text)}</p><div class="meta"><small>${p.staff?'<span class="staff">지기</span>':''}<b>${esc(p.name)}</b> · ${when(p.at)}${p.edited?' · 고침':''}</small>${on==='del'||(p.staff&&w==='글')?'':`<div class="own quiet">${w==='댓글'?'<button data-do="re">답글</button>':''}${p.staff?'':'<button data-do="edit">고치기</button><button data-do="del">지우기</button>'}</div>`}</div>${on==='del'?`${PWL}<p class="oops" role="alert" hidden></p><div class="own"><button class="btn ink" data-do="wipe">이 ${w} 지우기</button><button class="btn" data-do="stop">그만두기</button></div>`:''}`;};
-const REPLY=`<div class="reply"><label>별명<input class="rn" type="text" maxlength="20" autocomplete="off"></label><label>댓글<textarea class="rt" maxlength="300"></textarea></label>
+const REPLY=`<div class="reply"><label>별명<input class="rn" type="text" maxlength="20" autocomplete="off"></label><label>댓글 <small>300자까지 쓰실 수 있습니다</small><textarea class="rt" maxlength="300"></textarea><small class="cnt" aria-hidden="true">0 / 300자</small></label>
   <label>비밀번호 <small>네 자 이상. 댓글을 고치거나 지울 때 씁니다</small><input class="rp" type="password" maxlength="40" autocomplete="new-password"></label><div class="rg"></div>
   <p class="oops" role="alert" hidden></p><div class="own"><button class="btn ink" data-do="send">댓글 올리기</button><button class="btn" data-do="stop">그만두기</button></div></div>`;
 const talk=p=>{const cs=p.comments||[],cut=opened.has(p.id)||cs.length<=SHOW?0:cs.length-SHOW,mine=act&&act.do==='reply'&&act.id===p.id;
@@ -653,7 +686,7 @@ $('freeForm').addEventListener('submit',async e=>{e.preventDefault();const name=
   $('f-go').disabled=false;if(guard&&window.turnstile)turnstile.reset(fw);
   if(!r.ok){const twin=/^같은 글/.test(r.msg),m=twin?'한 번만 올리시면 됩니다. 글이 보이지 않으면 북세통지기의 확인을 기다리는 글일 수 있습니다.':r.msg;
     $('f-say').textContent=(twin?'이미 받은 글입니다. ':'')+m;tell(twin?'이미 받은 글입니다':NO,m,$('f-text'));return;}
-  nick=name;$('f-text').value='';$('f-pw').value='';if(r.state==='hold')tell('글을 잘 받았습니다',held(text),$('f-go'));$('f-say').textContent=r.state==='hold'?'글을 잘 받았습니다. '+held(text):'글을 올렸습니다. 고치거나 지우실 때는 글 아래 단추를 누르고 비밀번호를 적어 주십시오.';await load();
+  nick=name;$('f-text').value='';count($('f-text'));$('f-pw').value='';if(r.state==='hold')tell('글을 잘 받았습니다',held(text),$('f-go'));$('f-say').textContent=r.state==='hold'?'글을 잘 받았습니다. '+held(text):'글을 올렸습니다. 고치거나 지우실 때는 글 아래 단추를 누르고 비밀번호를 적어 주십시오.';await load();
   if(r.state!=='hold'&&matchMedia('(max-width:760px)').matches)$('f-list').firstElementChild?.scrollIntoView({block:'start'});});
 $('f-list').addEventListener('click',async e=>{const b=e.target.closest('[data-do]');if(!b)return;const l=b.closest('li'),id=+l.dataset.id,k=b.dataset.do,w=l.parentElement.closest('li')?'댓글':'글';
   if(k==='stop'){act=null;draw();return;}
